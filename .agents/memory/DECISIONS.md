@@ -27,3 +27,10 @@
 - **Contexto**: La Fundación requiere habilitar simultáneamente el botón embebido de Cajita de Pagos PayPhone y un botón de enlace directo de donación en el portal publicado en GitHub Pages, manteniendo un LCP rápido y estricto control de datos.
 - **Decisión**: Separar las acciones de PayPhone en `Botón de Donación PayPhone (Cajita Web)` y `Link Directo de Donación PayPhone`, cargando el SDK oficial `cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.{css,js}` únicamente bajo demanda cuando el donante abre el modal de Cajita Web y destruyendo la instancia al cerrar el diálogo. Se evita completar parciales de `StoreId` desde capturas de pantalla hasta recibir el UUID íntegro verificado.
 - **Consecuencias**: Cero bloqueo de renderizado inicial, soporte simultáneo de ambas vías de recaudo y trazabilidad completa de retornos en `#donar`.
+
+## ADR-005: Monto Libre en Donaciones, Contacto WhatsApp +593985288465 y Vista Exclusiva de Presidencia
+- **Estado**: Aceptado
+- **Fecha**: 2026-12-15
+- **Contexto**: La Fundación solicitó eliminar montos sugeridos predeterminados para que cada donante digite libremente su aporte, actualizar el canal telefónico y botón WhatsApp oficial al `+593985288465`, y mostrar en la vista pública de representación únicamente a la Presidenta Nacional.
+- **Decisión**: Vaciar `presetAmountsUsd`, iniciar el monto en `0` con validación accesible (`>= $1.00 USD`) y foco automático al campo si está vacío, implementar `.btn-whatsapp` en verde `#15803d` (contraste >= 5.1:1 WCAG 2.2 AA) apuntando a `https://wa.me/593985288465`, y limitar la tabla pública de representación a Carmen Cristina Rivero Reina manteniendo los PDFs oficiales como respaldo documental.
+- **Consecuencias**: Experiencia directa sin montos impuestos, contacto inmediato por WhatsApp conforme a accesibilidad y menor exposición de datos personales de terceros en HTML plano (ISO/IEC 27001 / LOPDP).

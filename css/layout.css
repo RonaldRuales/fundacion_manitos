@@ -46,6 +46,11 @@
   color: var(--btn-donate-bg-hover);
 }
 
+.btn-donate-2d--outline .btn-donate-2d__tag {
+  background: var(--btn-donate-soft-bg);
+  border-color: var(--btn-donate-soft-border);
+}
+
 .btn-donate-2d--sm {
   min-height: 2.5rem;
   padding: 0.5rem 1rem;
@@ -88,6 +93,48 @@
   background-color: var(--color-bg-muted);
   border-color: var(--color-text-primary);
   color: var(--color-text-primary);
+}
+
+/* Botón 2D de WhatsApp (Contraste WCAG 2.2 AA >= 5.1:1 con texto blanco) */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #14532d;
+  border-radius: var(--radius-md);
+  background-color: #15803d;
+  color: #ffffff;
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #14532d;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  background-color: #166534;
+  border-color: #052e16;
+  color: #ffffff;
+}
+
+.btn-whatsapp:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #14532d;
+}
+
+.btn-whatsapp--sm {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: var(--text-sm);
+}
+
+.btn-whatsapp__icon {
+  flex-shrink: 0;
 }
 
 /* ---- Barra Superior Legal (ISO 9001 Transparencia) ---- */

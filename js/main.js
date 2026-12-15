@@ -23,7 +23,7 @@ const PAYPHONE_BOX_JS_URL =
   "https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.js";
 
 const state = {
-  selectedAmount: 25,
+  selectedAmount: 0,
   selectedPurpose: PAYMENTS_CONFIG.purposes[0],
   activeFilter: "all",
   lightboxIndex: 0,
@@ -340,7 +340,7 @@ function renderDonationControls() {
   const customInput = document.getElementById("custom-amount");
   const purposeSelect = document.getElementById("donation-purpose");
 
-  if (amountsContainer) {
+  if (amountsContainer && Array.isArray(PAYMENTS_CONFIG.presetAmountsUsd)) {
     amountsContainer.replaceChildren();
     PAYMENTS_CONFIG.presetAmountsUsd.forEach((amt) => {
       const btn = el("button", "amount-chip", `$${amt}`);
@@ -359,7 +359,7 @@ function renderDonationControls() {
   }
 
   if (customInput) {
-    customInput.value = String(state.selectedAmount);
+    customInput.value = state.selectedAmount >= 1 ? String(state.selectedAmount) : "";
     customInput.addEventListener("input", () => {
       const val = Number(customInput.value);
       state.selectedAmount = Number.isFinite(val) ? val : 0;
@@ -578,6 +578,7 @@ function handleGatewayClick(gateway, mode = "auto") {
 
   if (result.status === "INVALID_AMOUNT") {
     if (statusBox) statusBox.textContent = result.message;
+    document.getElementById("custom-amount")?.focus();
     return;
   }
 
@@ -622,7 +623,7 @@ function handleGatewayClick(gateway, mode = "auto") {
       const contactList = el("ul");
       const liPhone = el("li");
       liPhone.appendChild(document.createTextNode("Teléfono / WhatsApp oficial: "));
-      const waLink = el("a", "", FOUNDATION_INFO.contact.phoneDisplay);
+      const waLink = el("a", "btn-whatsapp btn-whatsapp--sm", `WhatsApp ${FOUNDATION_INFO.contact.phoneDisplay}`);
       waLink.href = FOUNDATION_INFO.contact.whatsappUrl;
       waLink.target = "_blank";
       waLink.rel = "noopener noreferrer";

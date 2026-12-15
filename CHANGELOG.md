@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.2.0] - 2026-12-15
+### Actualizado y Configurado
+- Activada la **Cajita Web de PayPhone** con el `StoreId` completo `e0434985-57e5-4ff2-aace-61ec6ee7a6e6` y `Token` Web del RUC `1591727784001` en `js/config/payments.config.js`.
+- Eliminados los montos sugeridos predefinidos (`presetAmountsUsd: []`) y el valor inicial prellenado para que cada donante ingrese libremente la cantidad en USD (`$`).
+- Actualizado el teléfono oficial a `+593985288465` (`0985288465`) e incorporado el botón accesible 2D de WhatsApp hacia `https://wa.me/593985288465` en encabezado, portada, pie de página y diálogo de contacto.
+- Actualizada la vista pública de representación legal dejando únicamente a la Presidenta Nacional y Representante Legal (`Carmen Cristina Rivero Reina`).
+
 ## [1.1.0] - 2026-12-15
 ### Agregado y Actualizado
 - Confirmada la publicación en vivo de GitHub Pages en `https://ronaldruales.github.io/fundacion_manitos/` (`HTTP 200`).

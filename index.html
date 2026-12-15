@@ -27,7 +27,7 @@
     "taxID": "1591727784001",
     "foundingDate": "2019-07-29",
     "email": "manitosayudan-01@hotmail.com",
-    "telephone": "+593991709144",
+    "telephone": "+593985288465",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Avenida del Chofer No. 495, intersección Llanganates, barrio Vista Hermosa",
@@ -55,7 +55,8 @@
         <span class="topbar__item"><strong>Sede:</strong> Tena, Napo — Ecuador</span>
       </div>
       <div class="topbar__meta">
-        <a href="tel:+593991709144">Tel: 0991709144</a>
+        <a href="tel:+593985288465">Tel: +593 98 528 8465</a>
+        <a href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:manitosayudan-01@hotmail.com">manitosayudan-01@hotmail.com</a>
       </div>
     </div>
@@ -125,6 +126,12 @@
             <a class="btn-donate-2d" href="#donar">
               <span>Donar con PayPhone / Nuvei</span>
               <span class="btn-donate-2d__tag">USD</span>
+            </a>
+            <a class="btn-whatsapp" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-whatsapp__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>WhatsApp</span>
             </a>
             <a class="btn-secondary" href="#documentos">Ver Respaldo Legal (PDF)</a>
           </div>
@@ -226,9 +233,9 @@
 
             <ul id="president-milestones" class="bio-milestones" aria-label="Hitos documentados de la Presidenta Nacional"></ul>
 
-            <h3>Directiva Oficial Registrada (Período 2024–2029)</h3>
+            <h3>Presidencia y Representación Legal (Período 2024–2029)</h3>
             <p class="section__lead">
-              Aprobada en Asamblea General Ordinaria del 28 de octubre de 2024 y registrada mediante Oficio Nro. MIES-CZ-2-2024-1145-OF. Conforme a buenas prácticas de privacidad ISO/IEC 27001 y LOPDP Ecuador, los números de cédula se muestran parcialmente enmascarados en la web pública.
+              Representación legal vigente aprobada en Asamblea General Ordinaria del 28 de octubre de 2024 y registrada mediante Oficio Nro. MIES-CZ-2-2024-1145-OF. Conforme a buenas prácticas de privacidad ISO/IEC 27001 y LOPDP Ecuador, el número de cédula se muestra parcialmente enmascarado en la web pública.
             </p>
 
             <div class="table-wrap">
@@ -243,11 +250,6 @@
                 <tbody id="board-table-body"></tbody>
               </table>
             </div>
-
-            <details style="margin-top: 1rem;">
-              <summary style="cursor: pointer; font-weight: 700;">Ver los 6 Miembros Fundadores (Acta Constitutiva 2019)</summary>
-              <ul id="founders-list" style="margin-top: 0.75rem;"></ul>
-            </details>
           </div>
         </div>
       </div>
@@ -355,12 +357,10 @@
         <div class="donation-hub">
           <!-- Panel Donante -->
           <div class="donation-panel">
-            <h3 style="margin-top: 0;">1. Selecciona tu aporte en USD</h3>
-
-            <div id="preset-amounts" class="amount-grid" role="group" aria-label="Montos sugeridos en dólares"></div>
+            <h3 style="margin-top: 0;">1. Ingresa la cantidad de tu donación (USD)</h3>
 
             <div class="form-field">
-              <label for="custom-amount">Monto personalizado (USD)</label>
+              <label for="custom-amount">Monto de donación en dólares (USD)</label>
               <input
                 id="custom-amount"
                 class="form-input"
@@ -368,7 +368,7 @@
                 min="1"
                 step="0.01"
                 inputmode="decimal"
-                placeholder="Ej. 25.00"
+                placeholder="Escribe el monto en USD (mínimo $1.00)"
               >
             </div>
 
@@ -380,17 +380,17 @@
             <div class="gateway-buttons">
               <button id="btn-donate-payphone" class="btn-donate-2d btn-donate-2d--block" type="button">
                 <span>Botón de Donación PayPhone (Cajita Web)</span>
-                <span id="btn-payphone-amount" class="btn-donate-2d__tag">$25.00 USD</span>
+                <span id="btn-payphone-amount" class="btn-donate-2d__tag">USD</span>
               </button>
 
               <button id="btn-donate-payphone-link" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--block" type="button">
                 <span>Link Directo de Donación PayPhone</span>
-                <span id="btn-payphone-link-amount" class="btn-donate-2d__tag">$25.00 USD</span>
+                <span id="btn-payphone-link-amount" class="btn-donate-2d__tag">USD</span>
               </button>
 
               <button id="btn-donate-nuvei" class="btn-donate-2d btn-donate-2d--block" type="button">
                 <span>Donar con Nuvei (Tarjetas Crédito / Débito)</span>
-                <span id="btn-nuvei-amount" class="btn-donate-2d__tag">$25.00 USD</span>
+                <span id="btn-nuvei-amount" class="btn-donate-2d__tag">USD</span>
               </button>
             </div>
 
@@ -431,7 +431,7 @@
                 </p>
                 <div class="form-field">
                   <label for="admin-payphone-storeid">StoreId completo de PayPhone (UUID de tienda)</label>
-                  <input id="admin-payphone-storeid" class="form-input" type="text" placeholder="e0434985-57e5-...">
+                  <input id="admin-payphone-storeid" class="form-input" type="text" placeholder="e0434985-57e5-4ff2-aace-61ec6ee7a6e6 (ya configurado)">
                 </div>
                 <div class="form-field">
                   <label for="admin-payphone-url">Link directo de donación PayPhone (https://...)</label>
@@ -483,8 +483,16 @@
         <div>
           <h3>Contacto Directo Verificado</h3>
           <p>
-            <strong>Celular / WhatsApp:</strong><br>
-            <a href="tel:+593991709144">0991709144 (+593 99 170 9144)</a>
+            <strong>Teléfono:</strong><br>
+            <a href="tel:+593985288465">0985288465 (+593 98 528 8465)</a>
+          </p>
+          <p>
+            <a class="btn-whatsapp btn-whatsapp--sm" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-whatsapp__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Escribir por WhatsApp (+593 98 528 8465)</span>
+            </a>
           </p>
           <p>
             <strong>Correo Institucional:</strong><br>

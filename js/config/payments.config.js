@@ -11,7 +11,7 @@
 
 export const PAYMENTS_CONFIG = {
   currency: "USD",
-  presetAmountsUsd: [5, 10, 25, 50, 100],
+  presetAmountsUsd: [],
   purposes: [
     "Proyecto Centro del Día \"Manitos que Ayudan\"",
     "Apoyo a Guerreros con Enfermedades Catastróficas y Discapacidad",
@@ -21,7 +21,7 @@ export const PAYMENTS_CONFIG = {
   payphone: {
     displayName: "PayPhone Ecuador",
     merchantStatus:
-      "Token Web vinculado al RUC 1591727784001 activo — pendiente StoreId completo y enlace directo de cobro",
+      "Cajita Web PayPhone activa (RUC 1591727784001 · Tienda Fundacion Manitos Que Ayudan) — pendiente opcional enlace directo PayPhone Business",
     /**
      * Opción A (Más rápida, 0 backend): Enlace directo de cobro / botón PayPhone del comercio.
      * Ejemplo esperado: "https://payp.page.link/..." o URL oficial de cobro PayPhone Business.
@@ -29,10 +29,10 @@ export const PAYMENTS_CONFIG = {
     paymentLinkUrl: "",
     /**
      * Opción B (Cajita de Pagos PayPhone v1.1 embebida en la web):
-     * Requiere StoreID completo (UUID) y Token público de la app web en PayPhone Developers.
+     * StoreID completo y Token público de la app web en PayPhone Developers.
      */
     cajita: {
-      storeId: "", // Pendiente recibir el UUID completo (en captura se vio parcial: e0434985-57e5-4...)
+      storeId: "e0434985-57e5-4ff2-aace-61ec6ee7a6e6",
       publicToken:
         "uh5Cv6rE4eaPkx2nh-OYSzJz92xGBH9P7jsXDZuoicNcoGtmdigbfvKI-LWvVVAXpuUimIqdG7pZqv0GYuCCNyw1YkVEeLKEorWV_3tef2VLv2QN9VTDoLjp7DfPl7YMVltcQJpU5Jol_L1mNZrYIPjp7z3YkDHy7fZ6Qg8Ph-N-G-gS3OG6YO2IVyijgPQ-oQw8BaWPEgo_E4hNjuYFsL97OhPpDgsiDytvCkDd_UspIHFLLckoK-cse8I9V2-7RstxnTVU5R7R3v6I2eYd4dynd4PFXbny4p6V2BSpd5B7EnKF-do7zOTbX1amw4D_q9UnDw",
       referencePrefix: "MQA-PP",

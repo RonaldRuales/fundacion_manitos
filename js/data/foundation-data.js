@@ -25,9 +25,9 @@ export const FOUNDATION_INFO = {
   activeEstablishments: 2,
   jurisdiction: "Zona 2 / Napo / Tena, Ecuador",
   contact: {
-    phoneDisplay: "0991709144",
-    phoneInternational: "+593991709144",
-    whatsappUrl: "https://wa.me/593991709144",
+    phoneDisplay: "0985288465",
+    phoneInternational: "+593985288465",
+    whatsappUrl: "https://wa.me/593985288465",
     email: "manitosayudan-01@hotmail.com"
   },
   addresses: [
@@ -102,20 +102,14 @@ export const PRESIDENT_BIO = {
 };
 
 export const BOARD_2024_2029 = [
-  { role: "Presidente/a", name: "Carmen Cristina Rivero Reina", idMasked: "080299***-* (verificable en Oficio MIES)" },
-  { role: "Vicepresidente/a", name: "Erick Paul Pazmiño Ramírez", idMasked: "080250***-* (verificable en Oficio MIES)" },
-  { role: "Secretario/a", name: "Juan Eduardo Ramírez Rivero", idMasked: "080269***-* (verificable en Oficio MIES)" },
-  { role: "Tesorero/a", name: "Leonel Isidro Arreaga Portez", idMasked: "080210***-* (verificable en Oficio MIES)" }
+  {
+    role: "Presidenta Nacional y Representante Legal",
+    name: "Carmen Cristina Rivero Reina",
+    idMasked: "080299***-* (verificable en Oficio MIES)"
+  }
 ];
 
-export const FOUNDING_MEMBERS_2019 = [
-  "Carmen Cristina Rivero Reina",
-  "Jessica del Rocío Capurro Vera",
-  "Leonel Isidro Arreaga Portez",
-  "Juan Eduardo Ramírez Rivero",
-  "Erik Eduardo Pazmiño Ramírez",
-  "Yolanda Susana Lujano Santana"
-];
+export const FOUNDING_MEMBERS_2019 = [];
 
 export const TIMELINE_HISTORY = [
   {
