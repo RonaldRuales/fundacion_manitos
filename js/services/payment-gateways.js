@@ -57,11 +57,26 @@ export function getGatewayCapabilities(overrides = {}) {
   const payphoneLink = overrides.payphoneLink || PAYMENTS_CONFIG.payphone.paymentLinkUrl;
   const nuveiLink = overrides.nuveiLink || PAYMENTS_CONFIG.nuvei.linkToPayUrl;
   const ppCajita = PAYMENTS_CONFIG.payphone.cajita;
+  const effectiveStoreId = (overrides.payphoneStoreId || ppCajita.storeId || "").trim();
+  const effectiveToken = (ppCajita.publicToken || "").trim();
   const nvCheckout = PAYMENTS_CONFIG.nuvei.checkout;
 
-  const payphoneReady =
-    isSafeHttpsUrl(payphoneLink) ||
-    Boolean(ppCajita.storeId && ppCajita.publicToken);
+  const payphoneLinkReady = isSafeHttpsUrl(payphoneLink);
+  const payphoneCajitaReady = Boolean(effectiveStoreId && effectiveToken);
+  const payphoneReady = payphoneLinkReady || payphoneCajitaReady;
+
+  const payphoneMissingLink = [
+    "Enlace directo de cobro HTTPS generado en PayPhone Business (https://...)"
+  ];
+  const payphoneMissingCajita = [];
+  if (!effectiveStoreId) {
+    payphoneMissingCajita.push(
+      "Identificador completo de tienda (StoreId UUID copiado con el botón de portapapeles en PayPhone Developers)"
+    );
+  }
+  if (!effectiveToken) {
+    payphoneMissingCajita.push("Token público de la aplicación Web en PayPhone Developers");
+  }
 
   const nuveiReady =
     isSafeHttpsUrl(nuveiLink) ||
@@ -70,15 +85,20 @@ export function getGatewayCapabilities(overrides = {}) {
   return {
     payphone: {
       ready: payphoneReady,
-      mode: isSafeHttpsUrl(payphoneLink)
-        ? "link"
-        : ppCajita.storeId && ppCajita.publicToken
-          ? "cajita"
-          : "unconfigured",
-      missingFields: [
-        "Enlace directo de cobro PayPhone (https://...)",
-        "o Identificador de Tienda (StoreID) y Token público de Cajita de Pagos PayPhone"
-      ]
+      linkReady: payphoneLinkReady,
+      cajitaReady: payphoneCajitaReady,
+      tokenConfigured: Boolean(effectiveToken),
+      mode:
+        payphoneLinkReady && payphoneCajitaReady
+          ? "dual"
+          : payphoneCajitaReady
+            ? "cajita"
+            : payphoneLinkReady
+              ? "link"
+              : "unconfigured",
+      missingFields: [...payphoneMissingCajita, ...payphoneMissingLink],
+      missingLinkFields: payphoneMissingLink,
+      missingCajitaFields: payphoneMissingCajita
     },
     nuvei: {
       ready: nuveiReady,
@@ -99,7 +119,13 @@ export function getGatewayCapabilities(overrides = {}) {
  * Prepara la ejecución real para PayPhone o Nuvei.
  * Nunca simula una transacción aprobada si faltan credenciales reales.
  */
-export function prepareGatewayDonation({ gateway, amount, purpose, overrides = {} }) {
+export function prepareGatewayDonation({
+  gateway,
+  mode = "auto",
+  amount,
+  purpose,
+  overrides = {}
+}) {
   const amountCheck = validateDonationAmount(amount);
   if (!amountCheck.valid) {
     return { status: "INVALID_AMOUNT", message: amountCheck.error };
@@ -109,32 +135,65 @@ export function prepareGatewayDonation({ gateway, amount, purpose, overrides = {
 
   if (gateway === "payphone") {
     const directUrl = overrides.payphoneLink || PAYMENTS_CONFIG.payphone.paymentLinkUrl;
-    if (isSafeHttpsUrl(directUrl)) {
-      return {
-        status: "REDIRECT_READY",
-        gatewayName: "PayPhone",
-        url: directUrl.trim(),
-        amount: amountCheck.amount,
-        purpose
-      };
+    const { storeId, publicToken, referencePrefix, confirmEndpoint } =
+      PAYMENTS_CONFIG.payphone.cajita;
+    const effectiveStoreId = (overrides.payphoneStoreId || storeId || "").trim();
+
+    const buildCajitaReady = () => ({
+      status: "SDK_PAYLOAD_READY",
+      gatewayName: "PayPhone Cajita de Pagos",
+      confirmEndpoint: confirmEndpoint || "",
+      payload: {
+        token: publicToken,
+        storeId: effectiveStoreId,
+        amount: amountCheck.amountCents,
+        amountWithoutTax: amountCheck.amountCents,
+        amountWithTax: 0,
+        tax: 0,
+        currency: PAYMENTS_CONFIG.currency,
+        clientTransactionId: createClientTransactionId(referencePrefix || "MQA-PP"),
+        reference: purpose,
+        lang: "es",
+        defaultMethod: "card"
+      }
+    });
+
+    const buildLinkReady = () => ({
+      status: "REDIRECT_READY",
+      gatewayName: "PayPhone (Enlace Directo)",
+      url: directUrl.trim(),
+      amount: amountCheck.amount,
+      purpose
+    });
+
+    if (mode === "link") {
+      return isSafeHttpsUrl(directUrl)
+        ? buildLinkReady()
+        : {
+            status: "CONFIGURATION_REQUIRED",
+            gatewayName: "PayPhone — Link Directo de Donación",
+            missingFields: caps.payphone.missingLinkFields,
+            amount: amountCheck.amount,
+            purpose,
+            directContact: FOUNDATION_INFO.contact
+          };
     }
 
-    const { storeId, publicToken, referencePrefix } = PAYMENTS_CONFIG.payphone.cajita;
-    if (storeId && publicToken) {
-      return {
-        status: "SDK_PAYLOAD_READY",
-        gatewayName: "PayPhone Cajita de Pagos",
-        payload: {
-          token: publicToken,
-          storeId,
-          amount: amountCheck.amountCents,
-          amountWithoutTax: amountCheck.amountCents,
-          currency: PAYMENTS_CONFIG.currency,
-          clientTransactionId: createClientTransactionId(referencePrefix || "MQA-PP"),
-          reference: purpose
-        }
-      };
+    if (mode === "cajita") {
+      return effectiveStoreId && publicToken
+        ? buildCajitaReady()
+        : {
+            status: "CONFIGURATION_REQUIRED",
+            gatewayName: "PayPhone — Cajita de Pagos",
+            missingFields: caps.payphone.missingCajitaFields,
+            amount: amountCheck.amount,
+            purpose,
+            directContact: FOUNDATION_INFO.contact
+          };
     }
+
+    if (effectiveStoreId && publicToken) return buildCajitaReady();
+    if (isSafeHttpsUrl(directUrl)) return buildLinkReady();
 
     return {
       status: "CONFIGURATION_REQUIRED",

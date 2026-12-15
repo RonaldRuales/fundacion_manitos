@@ -20,3 +20,10 @@
 - **Contexto**: La Fundación dispone de cuentas comerciales activas en PayPhone y Nuvei, y exige cero datos simulados ni valores falsos, además de botones azules 2D para recaudar aportes en dólares.
 - **Decisión**: Diseñar componentes `.btn-donate-2d` (`#0057B8`) conectados a un adaptador (`payment-gateways.js`) con validación de monto en USD y estado transparente: si faltan credenciales reales en `payments.config.js`, informa exactamente qué parámetros faltan y muestra los canales directos verificados, sin simular pagos aprobados. Asimismo, la llave privada de Nuvei queda reservada exclusivamente para un servidor seguro futuro.
 - **Consecuencias**: Cumplimiento estricto de seguridad PCI e ISO/IEC 27001 desde el inicio y activación inmediata al ingresar los enlaces o credenciales del comercio.
+
+## ADR-004: Modalidad Dual de PayPhone (Cajita Web v1.1 + Link Directo) con Carga Bajo Demanda
+- **Estado**: Aceptado
+- **Fecha**: 2026-12-15
+- **Contexto**: La Fundación requiere habilitar simultáneamente el botón embebido de Cajita de Pagos PayPhone y un botón de enlace directo de donación en el portal publicado en GitHub Pages, manteniendo un LCP rápido y estricto control de datos.
+- **Decisión**: Separar las acciones de PayPhone en `Botón de Donación PayPhone (Cajita Web)` y `Link Directo de Donación PayPhone`, cargando el SDK oficial `cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.{css,js}` únicamente bajo demanda cuando el donante abre el modal de Cajita Web y destruyendo la instancia al cerrar el diálogo. Se evita completar parciales de `StoreId` desde capturas de pantalla hasta recibir el UUID íntegro verificado.
+- **Consecuencias**: Cero bloqueo de renderizado inicial, soporte simultáneo de ambas vías de recaudo y trazabilidad completa de retornos en `#donar`.

@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.1.0] - 2026-12-15
+### Agregado y Actualizado
+- Confirmada la publicación en vivo de GitHub Pages en `https://ronaldruales.github.io/fundacion_manitos/` (`HTTP 200`).
+- Integrado el `Token` público de la aplicación Web de **PayPhone Developers** vinculado al RUC `1591727784001` en `js/config/payments.config.js`.
+- Implementados dos botones azules 2D independientes para **PayPhone** en `index.html`, `js/services/payment-gateways.js` y `js/main.js`: **Botón de Donación PayPhone (Cajita Web `PPaymentButtonBox` v1.1)** y **Link Directo de Donación PayPhone**, además del lector de retorno (`id` y `clientTransactionId`) y configurador en sesión de `StoreId` completo.
+
 ## [1.0.2] - 2026-12-15
 ### Sincronizado
 - Confirmada la vinculación y autenticación automática de la rama `main` con `https://github.com/RonaldRuales/fundacion_manitos.git` (commit base `ac71555`).

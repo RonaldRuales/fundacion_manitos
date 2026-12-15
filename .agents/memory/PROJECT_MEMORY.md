@@ -17,7 +17,8 @@
 - **Contacto verificado**: Teléfono/WhatsApp `0991709144` · Correo `manitosayudan-01@hotmail.com`.
 - **Misión literal (`1186257.jpg`)**: *"Apoyar a todos nuestros guerreros, quienes presentan enfermedades catastróficas y discapacidades, para que puedan desarrollarse dentro de un ámbito integral y de esta manera mejorar sus condiciones de vida."*
 - **Proyecto Social (`proyecto.jpg`)**: Centro del Día "Manitos que Ayudan" con 8 áreas: Psicología, Talleres, Clases para Niños, Centro Diurno, Piscina, Comedor, Espacio de Terapia Física y Bienestar & Ayuda.
-- **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`).
+- **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`, público).
+- **Sitio Web Publicado (GitHub Pages)**: `https://ronaldruales.github.io/fundacion_manitos/` (`HTTP 200` verificado).
 
 ## 2. Inventario de Activos Reales
 - `assets/img/logo-fundacion.jpg` <- `logo.jpg` (1440x1440)
@@ -44,8 +45,11 @@
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
-| MQA-06 | PENDIENTE_DATOS_COMERCIO | Activar credenciales o enlaces reales de PayPhone y Nuvei | Esperando datos del comercio de PayPhone y Nuvei |
+| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Publicado en GitHub Pages; Token Web PayPhone integrado y soporte dual Cajita Web + Link Directo implementado; pendiente `StoreId` completo de PayPhone, enlace directo PayPhone Business y credenciales de Nuvei |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
-- **PayPhone**: Pendiente de recibir enlace directo de cobro o (`Identificador de Tienda / StoreID` + `Token` público de aplicación web).
+- **PayPhone**:
+  - `Token` de aplicación Web (`1591727784001`): **Integrado**.
+  - Tienda registrada: `Fundacion Manitos Que Ayudan` (`Av. 15 de Noviembre y Calle Tena, Sector Centro, Tena`).
+  - **Pendiente**: UUID completo de `StoreId` (en captura se vio parcial `e0434985-57e5-4...`), enlace directo de cobro de PayPhone Business (`https://...`) y confirmación final de endpoint backend (`V2/Confirm`) si se usa Cajita Web en producción.
 - **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).

@@ -17,14 +17,22 @@ import {
   prepareGatewayDonation
 } from "./services/payment-gateways.js";
 
+const PAYPHONE_BOX_CSS_URL =
+  "https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.css";
+const PAYPHONE_BOX_JS_URL =
+  "https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.js";
+
 const state = {
   selectedAmount: 25,
   selectedPurpose: PAYMENTS_CONFIG.purposes[0],
   activeFilter: "all",
   lightboxIndex: 0,
   filteredGallery: [...GALLERY_ITEMS],
+  activePayphoneBox: null,
+  payphoneSdkPromise: null,
   sessionOverrides: {
     payphoneLink: "",
+    payphoneStoreId: "",
     nuveiLink: ""
   }
 };
@@ -385,8 +393,10 @@ function updateDonateButtonLabels() {
   const amountText =
     state.selectedAmount >= 1 ? `$${state.selectedAmount.toFixed(2)} USD` : "USD";
   const ppLabel = document.getElementById("btn-payphone-amount");
+  const ppLinkLabel = document.getElementById("btn-payphone-link-amount");
   const nvLabel = document.getElementById("btn-nuvei-amount");
   if (ppLabel) ppLabel.textContent = amountText;
+  if (ppLinkLabel) ppLinkLabel.textContent = amountText;
   if (nvLabel) nvLabel.textContent = amountText;
 }
 
@@ -396,12 +406,22 @@ function refreshGatewayBadges() {
   const nvBadge = document.getElementById("nuvei-status-badge");
 
   if (ppBadge) {
-    ppBadge.textContent = caps.payphone.ready
-      ? "Enlace / Credencial Activa"
-      : "Listo para enlazar credenciales";
-    ppBadge.className = caps.payphone.ready
-      ? "pill-badge pill-badge--ok"
-      : "pill-badge";
+    if (caps.payphone.mode === "dual") {
+      ppBadge.textContent = "Cajita Web y Link Activos";
+      ppBadge.className = "pill-badge pill-badge--ok";
+    } else if (caps.payphone.cajitaReady) {
+      ppBadge.textContent = "Cajita Web Activa (falta Link Directo)";
+      ppBadge.className = "pill-badge pill-badge--ok";
+    } else if (caps.payphone.linkReady) {
+      ppBadge.textContent = "Link Directo Activo (falta StoreId)";
+      ppBadge.className = "pill-badge pill-badge--ok";
+    } else if (caps.payphone.tokenConfigured) {
+      ppBadge.textContent = "Token Web activo — falta StoreId y Link";
+      ppBadge.className = "pill-badge";
+    } else {
+      ppBadge.textContent = "Listo para enlazar credenciales";
+      ppBadge.className = "pill-badge";
+    }
   }
 
   if (nvBadge) {
@@ -414,19 +434,105 @@ function refreshGatewayBadges() {
   }
 }
 
+function loadPayphoneBoxSdk() {
+  if (window.PPaymentButtonBox) {
+    return Promise.resolve(window.PPaymentButtonBox);
+  }
+  if (state.payphoneSdkPromise) {
+    return state.payphoneSdkPromise;
+  }
+
+  state.payphoneSdkPromise = new Promise((resolve, reject) => {
+    if (!document.querySelector(`link[href="${PAYPHONE_BOX_CSS_URL}"]`)) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = PAYPHONE_BOX_CSS_URL;
+      document.head.appendChild(link);
+    }
+
+    const existingScript = document.querySelector(`script[src="${PAYPHONE_BOX_JS_URL}"]`);
+    if (existingScript) {
+      existingScript.addEventListener("load", () => {
+        if (window.PPaymentButtonBox) resolve(window.PPaymentButtonBox);
+        else reject(new Error("El SDK de PayPhone no expuso PPaymentButtonBox."));
+      });
+      existingScript.addEventListener("error", () => {
+        reject(new Error("No se pudo cargar el script oficial de PayPhone Cajita de Pagos."));
+      });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = PAYPHONE_BOX_JS_URL;
+    script.async = true;
+    script.addEventListener("load", () => {
+      if (window.PPaymentButtonBox) resolve(window.PPaymentButtonBox);
+      else reject(new Error("El SDK de PayPhone no expuso PPaymentButtonBox."));
+    });
+    script.addEventListener("error", () => {
+      state.payphoneSdkPromise = null;
+      reject(new Error("No se pudo cargar el script oficial de PayPhone Cajita de Pagos."));
+    });
+    document.head.appendChild(script);
+  });
+
+  return state.payphoneSdkPromise;
+}
+
+function destroyActivePayphoneBox() {
+  if (state.activePayphoneBox && typeof state.activePayphoneBox.destroy === "function") {
+    try {
+      state.activePayphoneBox.destroy();
+    } catch {
+      // Ignorar errores de limpieza si el nodo ya fue desmontado
+    }
+  }
+  state.activePayphoneBox = null;
+}
+
+function checkPayphoneReturnParams() {
+  const params = new URLSearchParams(window.location.search);
+  const txId = params.get("id");
+  const clientTxId = params.get("clientTransactionId");
+  const statusBox = document.getElementById("gateway-status-box");
+  if (!txId && !clientTxId) return;
+  if (!statusBox) return;
+
+  statusBox.replaceChildren();
+  const strong = el("strong", "", "Retorno recibido desde PayPhone: ");
+  statusBox.appendChild(strong);
+  statusBox.appendChild(
+    document.createTextNode(
+      `ID transacción: ${txId || "N/D"} · Referencia: ${clientTxId || "N/D"}. `
+    )
+  );
+  const confirmUrl = PAYMENTS_CONFIG.payphone.cajita.confirmEndpoint;
+  if (!isSafeHttpsUrl(confirmUrl)) {
+    statusBox.appendChild(
+      document.createTextNode(
+        "Para validar y consolidar pagos de la Cajita Web dentro de los 5 minutos reglamentarios, conecta el endpoint seguro de confirmación (V2/Confirm) en servidor."
+      )
+    );
+  }
+}
+
 function setupGatewayActions() {
   const ppBtn = document.getElementById("btn-donate-payphone");
+  const ppLinkBtn = document.getElementById("btn-donate-payphone-link");
   const nvBtn = document.getElementById("btn-donate-nuvei");
   const adminForm = document.getElementById("gateway-link-builder");
   const adminFeedback = document.getElementById("builder-feedback");
 
-  ppBtn?.addEventListener("click", () => handleGatewayClick("payphone"));
-  nvBtn?.addEventListener("click", () => handleGatewayClick("nuvei"));
+  ppBtn?.addEventListener("click", () => handleGatewayClick("payphone", "cajita"));
+  ppLinkBtn?.addEventListener("click", () => handleGatewayClick("payphone", "link"));
+  nvBtn?.addEventListener("click", () => handleGatewayClick("nuvei", "auto"));
 
   adminForm?.addEventListener("submit", (e) => {
     e.preventDefault();
+    const ppStoreInput = document.getElementById("admin-payphone-storeid");
     const ppInput = document.getElementById("admin-payphone-url");
     const nvInput = document.getElementById("admin-nuvei-url");
+    const ppStoreId = ppStoreInput?.value.trim() || "";
     const ppUrl = ppInput?.value.trim() || "";
     const nvUrl = nvInput?.value.trim() || "";
 
@@ -445,19 +551,21 @@ function setupGatewayActions() {
       return;
     }
 
+    state.sessionOverrides.payphoneStoreId = ppStoreId;
     state.sessionOverrides.payphoneLink = ppUrl;
     state.sessionOverrides.nuveiLink = nvUrl;
     refreshGatewayBadges();
     if (adminFeedback) {
       adminFeedback.textContent =
-        "Enlaces aplicados a los botones azules 2D en esta sesión. Para hacerlos permanentes, cópialos en js/config/payments.config.js.";
+        "Datos aplicados en esta sesión. Para hacerlos permanentes en GitHub, compártelos para guardarlos en js/config/payments.config.js.";
     }
   });
 }
 
-function handleGatewayClick(gateway) {
+function handleGatewayClick(gateway, mode = "auto") {
   const result = prepareGatewayDonation({
     gateway,
+    mode,
     amount: state.selectedAmount,
     purpose: state.selectedPurpose,
     overrides: state.sessionOverrides
@@ -482,13 +590,18 @@ function handleGatewayClick(gateway) {
   }
 
   if (dialog && dialogTitle && dialogBody) {
+    destroyActivePayphoneBox();
     dialogTitle.textContent = `Donación vía ${result.gatewayName}`;
     dialogBody.replaceChildren();
 
+    const formattedUsd =
+      typeof result.amount === "number"
+        ? `$${result.amount.toFixed(2)} USD`
+        : `$${(result.payload.amount / 100).toFixed(2)} USD`;
     const pIntro = el(
       "p",
       "",
-      `Aporte seleccionado: $${result.amount.toFixed(2)} USD · Destino: ${result.purpose}.`
+      `Aporte seleccionado: ${formattedUsd} · Destino: ${result.purpose || result.payload?.reference}.`
     );
     dialogBody.appendChild(pIntro);
 
@@ -496,16 +609,16 @@ function handleGatewayClick(gateway) {
       const pNotice = el(
         "p",
         "",
-        `El botón azul 2D de ${result.gatewayName} está preparado en arquitectura limpia, pero aún no se han ingresado sus credenciales o enlace comercial real (regla ISO: cero pagos simulados).`
+        `Esta opción de ${result.gatewayName} está preparada en arquitectura limpia, pero aún falta completar el dato comercial real (regla ISO: cero pagos simulados).`
       );
       dialogBody.appendChild(pNotice);
 
-      dialogBody.appendChild(el("h4", "", "Para activar este botón en producción se requiere:"));
+      dialogBody.appendChild(el("h4", "", "Para activar esta opción se requiere:"));
       const ul = el("ul");
       result.missingFields.forEach((field) => ul.appendChild(el("li", "", field)));
       dialogBody.appendChild(ul);
 
-      dialogBody.appendChild(el("h4", "", "Canales oficiales directos verificados mientras se conecta la pasarela:"));
+      dialogBody.appendChild(el("h4", "", "Canales oficiales directos verificados mientras se completa la activación:"));
       const contactList = el("ul");
       const liPhone = el("li");
       liPhone.appendChild(document.createTextNode("Teléfono / WhatsApp oficial: "));
@@ -525,13 +638,28 @@ function handleGatewayClick(gateway) {
       contactList.appendChild(liMail);
       dialogBody.appendChild(contactList);
     } else if (result.status === "SDK_PAYLOAD_READY") {
-      dialogBody.appendChild(
-        el(
-          "p",
-          "",
-          `Credenciales públicas de ${result.gatewayName} detectadas. Transacción preparada: ${result.payload.clientTransactionId}.`
-        )
+      const mount = el("div", "payphone-box-wrap");
+      mount.id = "payphone-box-mount";
+      mount.textContent = "Cargando Cajita de Pagos oficial de PayPhone...";
+      dialogBody.appendChild(mount);
+
+      const metaNote = el(
+        "p",
+        "gateway-meta-note",
+        `Referencia de transacción: ${result.payload.clientTransactionId} · Base sin IVA (0%): ${formattedUsd}.`
       );
+      dialogBody.appendChild(metaNote);
+
+      loadPayphoneBoxSdk()
+        .then((PPaymentButtonBox) => {
+          mount.replaceChildren();
+          const box = new PPaymentButtonBox(result.payload);
+          state.activePayphoneBox = box;
+          box.render("payphone-box-mount");
+        })
+        .catch((err) => {
+          mount.textContent = `No se pudo inicializar la Cajita de Pagos PayPhone: ${err.message}`;
+        });
     } else if (result.status === "BACKEND_SESSION_READY") {
       dialogBody.appendChild(
         el(
@@ -551,6 +679,7 @@ function setupGatewayDialog() {
   const closeBtn = document.getElementById("gateway-dialog-close");
   if (!dialog) return;
   closeBtn?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => destroyActivePayphoneBox());
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
   });
@@ -568,4 +697,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDonationControls();
   setupGatewayActions();
   setupGatewayDialog();
+  checkPayphoneReturnParams();
 });

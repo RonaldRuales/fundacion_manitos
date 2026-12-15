@@ -379,8 +379,13 @@
 
             <div class="gateway-buttons">
               <button id="btn-donate-payphone" class="btn-donate-2d btn-donate-2d--block" type="button">
-                <span>Donar con PayPhone</span>
+                <span>Botón de Donación PayPhone (Cajita Web)</span>
                 <span id="btn-payphone-amount" class="btn-donate-2d__tag">$25.00 USD</span>
+              </button>
+
+              <button id="btn-donate-payphone-link" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--block" type="button">
+                <span>Link Directo de Donación PayPhone</span>
+                <span id="btn-payphone-link-amount" class="btn-donate-2d__tag">$25.00 USD</span>
               </button>
 
               <button id="btn-donate-nuvei" class="btn-donate-2d btn-donate-2d--block" type="button">
@@ -390,7 +395,7 @@
             </div>
 
             <div id="gateway-status-box" class="gateway-status-box" role="status" aria-live="polite">
-              Selecciona PayPhone o Nuvei. Si el enlace comercial aún no ha sido ingresado en la configuración, el sistema mostrará los datos necesarios para activarlo y los canales oficiales directos de la Fundación.
+              Selecciona el Botón de Donación PayPhone (Cajita Web), el Link Directo de PayPhone o Nuvei. Si aún falta algún dato comercial, el sistema mostrará exactamente qué se requiere sin simular pagos.
             </div>
           </div>
 
@@ -418,14 +423,18 @@
 
             <details class="gateway-card" style="margin-bottom: 0;">
               <summary style="cursor: pointer; font-weight: 700;">
-                Configurar enlaces reales en los botones azules 2D (Administrador)
+                Configurar enlaces y StoreId en los botones azules 2D (Administrador)
               </summary>
               <form id="gateway-link-builder" style="margin-top: 1rem;">
                 <p style="font-size: 0.875rem; color: var(--color-text-muted);">
-                  Pega aquí tus direcciones web HTTPS reales de PayPhone y Nuvei para probar los botones azules 2D en vivo en esta sesión, o guárdalas permanentemente en <code>js/config/payments.config.js</code>.
+                  Pega aquí el <code>StoreId</code> completo de PayPhone o tus enlaces HTTPS reales de PayPhone y Nuvei para probar ambas opciones en esta sesión, o guárdalos permanentemente en <code>js/config/payments.config.js</code>.
                 </p>
                 <div class="form-field">
-                  <label for="admin-payphone-url">Enlace oficial PayPhone (https://...)</label>
+                  <label for="admin-payphone-storeid">StoreId completo de PayPhone (UUID de tienda)</label>
+                  <input id="admin-payphone-storeid" class="form-input" type="text" placeholder="e0434985-57e5-...">
+                </div>
+                <div class="form-field">
+                  <label for="admin-payphone-url">Link directo de donación PayPhone (https://...)</label>
                   <input id="admin-payphone-url" class="form-input" type="url" placeholder="https://payp.page.link/...">
                 </div>
                 <div class="form-field">
@@ -433,7 +442,7 @@
                   <input id="admin-nuvei-url" class="form-input" type="url" placeholder="https://...">
                 </div>
                 <button class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="submit">
-                  Aplicar enlaces a botones 2D
+                  Aplicar datos a botones 2D
                 </button>
                 <p id="builder-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin: 0.75rem 0 0;"></p>
               </form>

@@ -20,20 +20,23 @@ export const PAYMENTS_CONFIG = {
   ],
   payphone: {
     displayName: "PayPhone Ecuador",
-    merchantStatus: "Cuenta comercial activa — pendiente de enlace o credenciales web",
+    merchantStatus:
+      "Token Web vinculado al RUC 1591727784001 activo — pendiente StoreId completo y enlace directo de cobro",
     /**
      * Opción A (Más rápida, 0 backend): Enlace directo de cobro / botón PayPhone del comercio.
-     * Ejemplo esperado: "https://payp.page.link/..." o URL oficial de cobro PayPhone.
+     * Ejemplo esperado: "https://payp.page.link/..." o URL oficial de cobro PayPhone Business.
      */
     paymentLinkUrl: "",
     /**
-     * Opción B (Cajita de Pagos PayPhone embebida en la web):
-     * Requiere StoreID y Token público de la app web generada en PayPhone Developers.
+     * Opción B (Cajita de Pagos PayPhone v1.1 embebida en la web):
+     * Requiere StoreID completo (UUID) y Token público de la app web en PayPhone Developers.
      */
     cajita: {
-      storeId: "",
-      publicToken: "",
-      referencePrefix: "MQA-PP"
+      storeId: "", // Pendiente recibir el UUID completo (en captura se vio parcial: e0434985-57e5-4...)
+      publicToken:
+        "uh5Cv6rE4eaPkx2nh-OYSzJz92xGBH9P7jsXDZuoicNcoGtmdigbfvKI-LWvVVAXpuUimIqdG7pZqv0GYuCCNyw1YkVEeLKEorWV_3tef2VLv2QN9VTDoLjp7DfPl7YMVltcQJpU5Jol_L1mNZrYIPjp7z3YkDHy7fZ6Qg8Ph-N-G-gS3OG6YO2IVyijgPQ-oQw8BaWPEgo_E4hNjuYFsL97OhPpDgsiDytvCkDd_UspIHFLLckoK-cse8I9V2-7RstxnTVU5R7R3v6I2eYd4dynd4PFXbny4p6V2BSpd5B7EnKF-do7zOTbX1amw4D_q9UnDw",
+      referencePrefix: "MQA-PP",
+      confirmEndpoint: "" // Opcional: endpoint backend seguro para POST api/button/V2/Confirm
     }
   },
   nuvei: {
