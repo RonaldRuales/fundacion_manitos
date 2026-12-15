@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.2.1] - 2026-12-15
+### Configurado
+- Integrado el enlace directo oficial de cobro **PayPhone** (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) en `js/config/payments.config.js`, dejando activas ambas opciones de PayPhone (Cajita Web + Link Directo). Solo queda pendiente configurar **Nuvei Ecuador**.
+
 ## [1.2.0] - 2026-12-15
 ### Actualizado y Configurado
 - Activada la **Cajita Web de PayPhone** con el `StoreId` completo `e0434985-57e5-4ff2-aace-61ec6ee7a6e6` y `Token` Web del RUC `1591727784001` en `js/config/payments.config.js`.

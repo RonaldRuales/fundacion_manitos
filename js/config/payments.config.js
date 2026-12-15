@@ -21,12 +21,11 @@ export const PAYMENTS_CONFIG = {
   payphone: {
     displayName: "PayPhone Ecuador",
     merchantStatus:
-      "Cajita Web PayPhone activa (RUC 1591727784001 · Tienda Fundacion Manitos Que Ayudan) — pendiente opcional enlace directo PayPhone Business",
+      "Cajita Web y Link Directo PayPhone configurados (RUC 1591727784001 · Tienda Fundacion Manitos Que Ayudan)",
     /**
      * Opción A (Más rápida, 0 backend): Enlace directo de cobro / botón PayPhone del comercio.
-     * Ejemplo esperado: "https://payp.page.link/..." o URL oficial de cobro PayPhone Business.
      */
-    paymentLinkUrl: "",
+    paymentLinkUrl: "https://ppls.me/a06js4HRicPmoVQQEA964Q",
     /**
      * Opción B (Cajita de Pagos PayPhone v1.1 embebida en la web):
      * StoreID completo y Token público de la app web en PayPhone Developers.

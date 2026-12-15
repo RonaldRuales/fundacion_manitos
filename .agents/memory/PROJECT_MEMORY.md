@@ -45,11 +45,12 @@
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
-| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Cajita Web PayPhone activa (`StoreId` `e0434985-57e5-4ff2-aace-61ec6ee7a6e6` + `Token` Web); donación de monto libre sin presets; WhatsApp `+593985288465`; pendiente enlace directo PayPhone Business y credenciales de Nuvei |
+| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | PayPhone configurado en modalidad dual (`StoreId` `e0434985-57e5-4ff2-aace-61ec6ee7a6e6`, `Token` Web y Link Directo `https://ppls.me/a06js4HRicPmoVQQEA964Q`); pendiente solo Nuvei y endpoint opcional `V2/Confirm` para Cajita Web |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
 - **PayPhone**:
   - `Token` de aplicación Web (`1591727784001`): **Integrado**.
   - `StoreId` de tienda (`Fundacion Manitos Que Ayudan` — Av. 15 de Noviembre y Calle Tena, Sector Centro, Tena): **`e0434985-57e5-4ff2-aace-61ec6ee7a6e6` Integrado**.
-  - **Pendiente**: enlace directo de cobro de PayPhone Business (`https://...`) para el segundo botón y confirmación opcional de endpoint backend (`V2/Confirm`) si se requiere conciliación automática dentro de 5 minutos.
+  - Link directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`): **Integrado** (operativo sin backend).
+  - **Nota operativa**: Si se recauda mediante la Cajita Web embebida, requiere agregar un probador para pruebas y conectar un endpoint backend seguro (`V2/Confirm`) dentro de 5 minutos para no reversar cobros.
 - **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).
