@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.0.2] - 2026-12-15
+### Sincronizado
+- Confirmada la vinculación y autenticación automática de la rama `main` con `https://github.com/RonaldRuales/fundacion_manitos.git` (commit base `ac71555`).
+- Actualizado el registro de tareas en `.agents/memory/PROJECT_MEMORY.md`.
+
 ## [1.0.1] - 2026-12-15
 ### Corregido y Estandarizado
 - Estandarización integral de textos visibles, documentación, memoria e historial exclusivamente al idioma español.

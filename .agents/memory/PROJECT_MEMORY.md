@@ -43,7 +43,8 @@
 | MQA-02 | COMPLETADO | Auditar PDFs oficiales e imágenes reales de la Fundación | `foundation-data.js`, `docs/pdf/`, `assets/img/` |
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
-| MQA-05 | PENDIENTE_DATOS_COMERCIO | Activar credenciales o enlaces reales de PayPhone y Nuvei | Esperando datos del comercio de PayPhone y Nuvei |
+| MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
+| MQA-06 | PENDIENTE_DATOS_COMERCIO | Activar credenciales o enlaces reales de PayPhone y Nuvei | Esperando datos del comercio de PayPhone y Nuvei |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
 - **PayPhone**: Pendiente de recibir enlace directo de cobro o (`Identificador de Tienda / StoreID` + `Token` público de aplicación web).
