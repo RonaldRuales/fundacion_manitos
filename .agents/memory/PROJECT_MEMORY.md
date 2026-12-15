@@ -1,0 +1,50 @@
+# Memoria Persistente del Proyecto — Fundación Manitos Que Ayudan
+
+> Este archivo constituye la memoria oficial del proyecto y debe consultarse al iniciar cualquier sesión de desarrollo o mantenimiento.
+
+## 1. Hechos Institucionales Verificados (Cero Datos Simulados)
+- **Razón Social**: FUNDACIÓN MANITOS QUE AYUDAN
+- **RUC**: `1591727784001` (Estado: `ACTIVO`, Régimen: `GENERAL`, Obligado a llevar contabilidad: `SI`, Establecimientos abiertos: `2`, Inicio de actividades: `21/09/2021`, Emisión certificado SRI: `10/09/2026`, Código verificación: `RCR1789055355037513`).
+- **Personería Jurídica**: `Resolución Nro. 0007-2019-CZ-2-DDT-MIES` (`29/07/2019`), remitida con `Oficio Nro. MIES-CZ-2-DDT-2019-0446-OF` (`30/07/2019`).
+- **Directiva Vigente (01/11/2024 – 01/11/2029)**: `Oficio Nro. MIES-CZ-2-2024-1145-OF` (`22/11/2024`, Asamblea del `28/10/2024`):
+  - Presidenta / Representante Legal: `Carmen Cristina Rivero Reina`
+  - Vicepresidente: `Erick Paul Pazmiño Ramírez`
+  - Secretario: `Juan Eduardo Ramírez Rivero`
+  - Tesorero: `Leonel Isidro Arreaga Portez`
+- **Domicilios registrados**:
+  - MIES (2024): Av. del Chofer No. 495, intersección Llanganates, barrio Vista Hermosa, Parroquia Tena, Provincia de Napo.
+  - Tributario SRI: Barrio Gil Ramírez Dávalos, Calle Augusto Ruedas e intersección 12 de Febrero (diagonal a Cooperativa OSCUS), Tena, Napo.
+- **Contacto verificado**: Teléfono/WhatsApp `0991709144` · Correo `manitosayudan-01@hotmail.com`.
+- **Misión literal (`1186257.jpg`)**: *"Apoyar a todos nuestros guerreros, quienes presentan enfermedades catastróficas y discapacidades, para que puedan desarrollarse dentro de un ámbito integral y de esta manera mejorar sus condiciones de vida."*
+- **Proyecto Social (`proyecto.jpg`)**: Centro del Día "Manitos que Ayudan" con 8 áreas: Psicología, Talleres, Clases para Niños, Centro Diurno, Piscina, Comedor, Espacio de Terapia Física y Bienestar & Ayuda.
+- **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`).
+
+## 2. Inventario de Activos Reales
+- `assets/img/logo-fundacion.jpg` <- `logo.jpg` (1440x1440)
+- `assets/img/presidenta-carmen-rivero.jpg` <- `rivero.jpg` (640x640)
+- `assets/img/proyecto-centro-del-dia.jpg` <- `proyecto.jpg` (1080x1637)
+- `assets/img/mision-socios-afiche.jpg` <- `1186257.jpg` (945x1431)
+- `assets/img/galeria-01-reunion-comunitaria.jpg` <- `1.jpg` (2048x1536)
+- `assets/img/galeria-02-inspeccion-infraestructura.jpg` <- `2.jpg` (1040x780)
+- `assets/img/galeria-03-visita-institucional.jpg` <- `3.jpg` (1600x1200)
+- `assets/img/galeria-04-entrega-kit-centro-dia.jpg` <- `4.jpg` (1200x1600)
+- `assets/img/galeria-05-entrega-solidaria.jpg` <- `5.jpg` (960x1280)
+- `assets/img/galeria-06-encuentro-inclusivo.jpg` <- `6.jpg` (1280x960)
+- `assets/img/galeria-07-voluntarios-viveres.jpg` <- `7.jpg` (2048x1536)
+- `assets/img/galeria-08-jornada-maqueta-centro-dia.jpg` <- `8.jpg` (1600x946)
+- `docs/pdf/MIES-CZ-2-2024-1145-OF.pdf`
+- `docs/pdf/RESOLUCION-0007-2019-MIES.pdf`
+- `docs/pdf/RUC-1591727784001-SRI.pdf`
+
+## 3. Registro de Tareas
+| ID | Estado | Objetivo | Evidencia / Artefactos |
+| :--- | :--- | :--- | :--- |
+| MQA-01 | COMPLETADO | Configurar skills y reglas por defecto en `C:\Users\Ronald\Downloads\skills_ia` y `~/.gemini/config` | `skills.json`, `GEMINI.md`, 12 skills, 5 reglas |
+| MQA-02 | COMPLETADO | Auditar PDFs oficiales e imágenes reales de la Fundación | `foundation-data.js`, `docs/pdf/`, `assets/img/` |
+| MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
+| MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
+| MQA-05 | PENDIENTE_DATOS_COMERCIO | Activar credenciales o enlaces reales de PayPhone y Nuvei | Esperando datos del comercio de PayPhone y Nuvei |
+
+## 4. Integraciones Pendientes de Datos del Comercio
+- **PayPhone**: Pendiente de recibir enlace directo de cobro o (`Identificador de Tienda / StoreID` + `Token` público de aplicación web).
+- **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).

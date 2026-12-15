@@ -1,0 +1,11 @@
+# Archivos sensibles y temporales excluidos del control de versiones (ISO/IEC 27001)
+.env
+.env.*
+*.local.js
+*.secret.*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+node_modules/
+a11y-reports/

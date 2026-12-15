@@ -1,0 +1,571 @@
+import {
+  FOUNDATION_INFO,
+  MISSION_AND_VISION,
+  PRESIDENT_BIO,
+  BOARD_2024_2029,
+  FOUNDING_MEMBERS_2019,
+  TIMELINE_HISTORY,
+  CENTRO_DEL_DIA_AREAS,
+  OFFICIAL_DOCUMENTS,
+  GALLERY_ITEMS,
+  ISO_COMPLIANCE_ITEMS
+} from "./data/foundation-data.js";
+import { PAYMENTS_CONFIG } from "./config/payments.config.js";
+import {
+  getGatewayCapabilities,
+  isSafeHttpsUrl,
+  prepareGatewayDonation
+} from "./services/payment-gateways.js";
+
+const state = {
+  selectedAmount: 25,
+  selectedPurpose: PAYMENTS_CONFIG.purposes[0],
+  activeFilter: "all",
+  lightboxIndex: 0,
+  filteredGallery: [...GALLERY_ITEMS],
+  sessionOverrides: {
+    payphoneLink: "",
+    nuveiLink: ""
+  }
+};
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function setupMobileNav() {
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    nav.classList.toggle("is-open", !expanded);
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", "false");
+      nav.classList.remove("is-open");
+    });
+  });
+}
+
+function renderMissionAndActivities() {
+  const missionEl = document.getElementById("mission-text");
+  const missionSourceEl = document.getElementById("mission-source");
+  const visionEl = document.getElementById("vision-text");
+  const visionSourceEl = document.getElementById("vision-source");
+  const ciiuContainer = document.getElementById("ciiu-list");
+
+  if (missionEl) missionEl.textContent = `"${MISSION_AND_VISION.mission.text}"`;
+  if (missionSourceEl) missionSourceEl.textContent = MISSION_AND_VISION.mission.source;
+  if (visionEl) visionEl.textContent = MISSION_AND_VISION.vision.text;
+  if (visionSourceEl) visionSourceEl.textContent = MISSION_AND_VISION.vision.source;
+
+  if (ciiuContainer) {
+    ciiuContainer.replaceChildren();
+    MISSION_AND_VISION.sriActivities.forEach((act) => {
+      const card = el("article", "card");
+      card.appendChild(el("span", "ciiu-code", `CIIU ${act.code}`));
+      card.appendChild(el("h3", "card__title", act.title));
+      card.appendChild(el("p", "", act.detail));
+      ciiuContainer.appendChild(card);
+    });
+  }
+}
+
+function renderPresidentAndBoard() {
+  const bioSummary = document.getElementById("president-summary");
+  const bioMilestones = document.getElementById("president-milestones");
+  const boardBody = document.getElementById("board-table-body");
+  const foundersList = document.getElementById("founders-list");
+
+  if (bioSummary) bioSummary.textContent = PRESIDENT_BIO.summary;
+
+  if (bioMilestones) {
+    bioMilestones.replaceChildren();
+    PRESIDENT_BIO.verifiedMilestones.forEach((item) => {
+      const li = el("li");
+      const strong = el("strong", "", `${item.period}: `);
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(item.text));
+      bioMilestones.appendChild(li);
+    });
+  }
+
+  if (boardBody) {
+    boardBody.replaceChildren();
+    BOARD_2024_2029.forEach((member) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", "", member.role));
+      tr.appendChild(el("td", "", member.name));
+      tr.appendChild(el("td", "", member.idMasked));
+      boardBody.appendChild(tr);
+    });
+  }
+
+  if (foundersList) {
+    foundersList.replaceChildren();
+    FOUNDING_MEMBERS_2019.forEach((name) => {
+      foundersList.appendChild(el("li", "", name));
+    });
+  }
+}
+
+function renderTimelineAndProject() {
+  const timelineEl = document.getElementById("history-timeline");
+  const areasEl = document.getElementById("project-areas");
+
+  if (timelineEl) {
+    timelineEl.replaceChildren();
+    TIMELINE_HISTORY.forEach((step) => {
+      const card = el("article", "timeline__item");
+      card.appendChild(el("span", "timeline__date", step.date));
+      card.appendChild(el("h3", "timeline__title", step.title));
+      card.appendChild(el("p", "timeline__desc", step.desc));
+      card.appendChild(el("p", "timeline__ref", step.ref));
+      timelineEl.appendChild(card);
+    });
+  }
+
+  if (areasEl) {
+    areasEl.replaceChildren();
+    CENTRO_DEL_DIA_AREAS.forEach((area) => {
+      const card = el("article", "area-card");
+      card.appendChild(el("h4", "area-card__title", area.title));
+      card.appendChild(el("p", "area-card__desc", area.desc));
+      areasEl.appendChild(card);
+    });
+  }
+}
+
+function renderGallery(filter = "all") {
+  state.activeFilter = filter;
+  state.filteredGallery =
+    filter === "all"
+      ? [...GALLERY_ITEMS]
+      : GALLERY_ITEMS.filter((item) => item.category === filter);
+
+  const grid = document.getElementById("gallery-grid");
+  if (!grid) return;
+  grid.replaceChildren();
+
+  state.filteredGallery.forEach((item, idx) => {
+    const article = el("article", "gallery-item");
+    const trigger = el("button", "gallery-item__trigger");
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", `Ampliar fotografía: ${item.title}`);
+
+    const img = document.createElement("img");
+    img.className = "gallery-item__img";
+    img.src = item.src;
+    img.alt = `${item.title} — ${item.desc}`;
+    img.width = item.width;
+    img.height = item.height;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    trigger.appendChild(img);
+    trigger.addEventListener("click", () => openLightbox(idx));
+
+    const body = el("div", "gallery-item__body");
+    body.appendChild(el("span", "gallery-item__cat", item.categoryLabel));
+    body.appendChild(el("h3", "gallery-item__title", item.title));
+    body.appendChild(el("p", "gallery-item__desc", item.desc));
+
+    article.appendChild(trigger);
+    article.appendChild(body);
+    grid.appendChild(article);
+  });
+}
+
+function setupGalleryFilters() {
+  const buttons = document.querySelectorAll("[data-gallery-filter]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-gallery-filter") || "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      renderGallery(filter);
+    });
+  });
+
+  const posterBtn = document.getElementById("project-poster-zoom");
+  if (posterBtn) {
+    posterBtn.addEventListener("click", () => {
+      openSingleLightbox({
+        src: "./assets/img/proyecto-centro-del-dia.jpg",
+        title: "Lámina oficial: Proyecto Social Centro del Día Manitos que Ayudan",
+        desc: "Distribución oficial del proyecto: Psicología, Talleres, Clases para niños, Centro Diurno, Piscina, Comedor, Espacio de Terapia Física y Bienestar & Ayuda."
+      });
+    });
+  }
+}
+
+function openLightbox(index) {
+  state.lightboxIndex = index;
+  const dialog = document.getElementById("lightbox-dialog");
+  if (!dialog) return;
+  updateLightboxSlide();
+  dialog.showModal();
+}
+
+function openSingleLightbox(customItem) {
+  const dialog = document.getElementById("lightbox-dialog");
+  if (!dialog) return;
+  const img = document.getElementById("lightbox-image");
+  const title = document.getElementById("lightbox-title");
+  const desc = document.getElementById("lightbox-desc");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+
+  if (img) {
+    img.src = customItem.src;
+    img.alt = customItem.title;
+  }
+  if (title) title.textContent = customItem.title;
+  if (desc) desc.textContent = customItem.desc;
+  if (prevBtn) prevBtn.hidden = true;
+  if (nextBtn) nextBtn.hidden = true;
+  dialog.showModal();
+}
+
+function updateLightboxSlide() {
+  const item = state.filteredGallery[state.lightboxIndex];
+  if (!item) return;
+  const img = document.getElementById("lightbox-image");
+  const title = document.getElementById("lightbox-title");
+  const desc = document.getElementById("lightbox-desc");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+
+  if (img) {
+    img.src = item.src;
+    img.alt = item.title;
+  }
+  if (title) title.textContent = item.title;
+  if (desc) desc.textContent = item.desc;
+  if (prevBtn) prevBtn.hidden = state.filteredGallery.length <= 1;
+  if (nextBtn) nextBtn.hidden = state.filteredGallery.length <= 1;
+}
+
+function setupLightboxDialog() {
+  const dialog = document.getElementById("lightbox-dialog");
+  const closeBtn = document.getElementById("lightbox-close");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+  if (!dialog) return;
+
+  closeBtn?.addEventListener("click", () => dialog.close());
+  prevBtn?.addEventListener("click", () => {
+    state.lightboxIndex =
+      (state.lightboxIndex - 1 + state.filteredGallery.length) %
+      state.filteredGallery.length;
+    updateLightboxSlide();
+  });
+  nextBtn?.addEventListener("click", () => {
+    state.lightboxIndex = (state.lightboxIndex + 1) % state.filteredGallery.length;
+    updateLightboxSlide();
+  });
+
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+
+function renderDocumentsAndIso() {
+  const docsGrid = document.getElementById("docs-grid");
+  const isoGrid = document.getElementById("iso-grid");
+
+  if (docsGrid) {
+    docsGrid.replaceChildren();
+    OFFICIAL_DOCUMENTS.forEach((doc) => {
+      const card = el("article", "doc-card");
+      const top = el("div");
+      top.appendChild(el("span", "doc-card__code", doc.code));
+      top.appendChild(el("h3", "doc-card__title", doc.title));
+
+      const ul = el("ul", "doc-card__meta");
+      ul.appendChild(el("li", "", `Emisor: ${doc.issuer}`));
+      ul.appendChild(el("li", "", `Fecha: ${doc.date}`));
+      ul.appendChild(el("li", "", `Autoridad: ${doc.signer}`));
+      top.appendChild(ul);
+      top.appendChild(el("p", "", doc.summary));
+
+      const actions = el("div", "doc-card__actions");
+      const openLink = el("a", "btn-secondary", "Ver PDF oficial");
+      openLink.href = doc.pdfUrl;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+
+      const dlLink = el("a", "btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm", "Descargar");
+      dlLink.href = doc.pdfUrl;
+      dlLink.download = "";
+
+      actions.appendChild(openLink);
+      actions.appendChild(dlLink);
+
+      card.appendChild(top);
+      card.appendChild(actions);
+      docsGrid.appendChild(card);
+    });
+  }
+
+  if (isoGrid) {
+    isoGrid.replaceChildren();
+    ISO_COMPLIANCE_ITEMS.forEach((iso) => {
+      const card = el("article", "iso-card");
+      card.appendChild(el("span", "iso-card__code", iso.standard));
+      card.appendChild(el("h3", "timeline__title", iso.title));
+      card.appendChild(el("p", "timeline__desc", iso.detail));
+      isoGrid.appendChild(card);
+    });
+  }
+}
+
+function renderDonationControls() {
+  const amountsContainer = document.getElementById("preset-amounts");
+  const customInput = document.getElementById("custom-amount");
+  const purposeSelect = document.getElementById("donation-purpose");
+
+  if (amountsContainer) {
+    amountsContainer.replaceChildren();
+    PAYMENTS_CONFIG.presetAmountsUsd.forEach((amt) => {
+      const btn = el("button", "amount-chip", `$${amt}`);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(amt === state.selectedAmount));
+      btn.addEventListener("click", () => {
+        state.selectedAmount = amt;
+        if (customInput) customInput.value = String(amt);
+        amountsContainer.querySelectorAll(".amount-chip").forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(chip === btn));
+        });
+        updateDonateButtonLabels();
+      });
+      amountsContainer.appendChild(btn);
+    });
+  }
+
+  if (customInput) {
+    customInput.value = String(state.selectedAmount);
+    customInput.addEventListener("input", () => {
+      const val = Number(customInput.value);
+      state.selectedAmount = Number.isFinite(val) ? val : 0;
+      amountsContainer?.querySelectorAll(".amount-chip").forEach((chip) => {
+        chip.setAttribute(
+          "aria-pressed",
+          String(chip.textContent === `$${state.selectedAmount}`)
+        );
+      });
+      updateDonateButtonLabels();
+    });
+  }
+
+  if (purposeSelect) {
+    purposeSelect.replaceChildren();
+    PAYMENTS_CONFIG.purposes.forEach((purpose) => {
+      const opt = el("option", "", purpose);
+      opt.value = purpose;
+      purposeSelect.appendChild(opt);
+    });
+    purposeSelect.addEventListener("change", () => {
+      state.selectedPurpose = purposeSelect.value;
+    });
+  }
+
+  updateDonateButtonLabels();
+  refreshGatewayBadges();
+}
+
+function updateDonateButtonLabels() {
+  const amountText =
+    state.selectedAmount >= 1 ? `$${state.selectedAmount.toFixed(2)} USD` : "USD";
+  const ppLabel = document.getElementById("btn-payphone-amount");
+  const nvLabel = document.getElementById("btn-nuvei-amount");
+  if (ppLabel) ppLabel.textContent = amountText;
+  if (nvLabel) nvLabel.textContent = amountText;
+}
+
+function refreshGatewayBadges() {
+  const caps = getGatewayCapabilities(state.sessionOverrides);
+  const ppBadge = document.getElementById("payphone-status-badge");
+  const nvBadge = document.getElementById("nuvei-status-badge");
+
+  if (ppBadge) {
+    ppBadge.textContent = caps.payphone.ready
+      ? "Enlace / Credencial Activa"
+      : "Listo para enlazar credenciales";
+    ppBadge.className = caps.payphone.ready
+      ? "pill-badge pill-badge--ok"
+      : "pill-badge";
+  }
+
+  if (nvBadge) {
+    nvBadge.textContent = caps.nuvei.ready
+      ? "Enlace / Credencial Activa"
+      : "Listo para enlazar credenciales";
+    nvBadge.className = caps.nuvei.ready
+      ? "pill-badge pill-badge--ok"
+      : "pill-badge";
+  }
+}
+
+function setupGatewayActions() {
+  const ppBtn = document.getElementById("btn-donate-payphone");
+  const nvBtn = document.getElementById("btn-donate-nuvei");
+  const adminForm = document.getElementById("gateway-link-builder");
+  const adminFeedback = document.getElementById("builder-feedback");
+
+  ppBtn?.addEventListener("click", () => handleGatewayClick("payphone"));
+  nvBtn?.addEventListener("click", () => handleGatewayClick("nuvei"));
+
+  adminForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ppInput = document.getElementById("admin-payphone-url");
+    const nvInput = document.getElementById("admin-nuvei-url");
+    const ppUrl = ppInput?.value.trim() || "";
+    const nvUrl = nvInput?.value.trim() || "";
+
+    if (ppUrl && !isSafeHttpsUrl(ppUrl)) {
+      if (adminFeedback) {
+        adminFeedback.textContent =
+          "La URL de PayPhone debe iniciar obligatoriamente con https://";
+      }
+      return;
+    }
+    if (nvUrl && !isSafeHttpsUrl(nvUrl)) {
+      if (adminFeedback) {
+        adminFeedback.textContent =
+          "La URL de Nuvei debe iniciar obligatoriamente con https://";
+      }
+      return;
+    }
+
+    state.sessionOverrides.payphoneLink = ppUrl;
+    state.sessionOverrides.nuveiLink = nvUrl;
+    refreshGatewayBadges();
+    if (adminFeedback) {
+      adminFeedback.textContent =
+        "Enlaces aplicados a los botones azules 2D en esta sesión. Para hacerlos permanentes, cópialos en js/config/payments.config.js.";
+    }
+  });
+}
+
+function handleGatewayClick(gateway) {
+  const result = prepareGatewayDonation({
+    gateway,
+    amount: state.selectedAmount,
+    purpose: state.selectedPurpose,
+    overrides: state.sessionOverrides
+  });
+
+  const statusBox = document.getElementById("gateway-status-box");
+  const dialog = document.getElementById("gateway-dialog");
+  const dialogTitle = document.getElementById("gateway-dialog-title");
+  const dialogBody = document.getElementById("gateway-dialog-body");
+
+  if (result.status === "INVALID_AMOUNT") {
+    if (statusBox) statusBox.textContent = result.message;
+    return;
+  }
+
+  if (result.status === "REDIRECT_READY") {
+    if (statusBox) {
+      statusBox.textContent = `Redirigiendo de forma segura a ${result.gatewayName} por $${result.amount.toFixed(2)} USD...`;
+    }
+    window.open(result.url, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  if (dialog && dialogTitle && dialogBody) {
+    dialogTitle.textContent = `Donación vía ${result.gatewayName}`;
+    dialogBody.replaceChildren();
+
+    const pIntro = el(
+      "p",
+      "",
+      `Aporte seleccionado: $${result.amount.toFixed(2)} USD · Destino: ${result.purpose}.`
+    );
+    dialogBody.appendChild(pIntro);
+
+    if (result.status === "CONFIGURATION_REQUIRED") {
+      const pNotice = el(
+        "p",
+        "",
+        `El botón azul 2D de ${result.gatewayName} está preparado en arquitectura limpia, pero aún no se han ingresado sus credenciales o enlace comercial real (regla ISO: cero pagos simulados).`
+      );
+      dialogBody.appendChild(pNotice);
+
+      dialogBody.appendChild(el("h4", "", "Para activar este botón en producción se requiere:"));
+      const ul = el("ul");
+      result.missingFields.forEach((field) => ul.appendChild(el("li", "", field)));
+      dialogBody.appendChild(ul);
+
+      dialogBody.appendChild(el("h4", "", "Canales oficiales directos verificados mientras se conecta la pasarela:"));
+      const contactList = el("ul");
+      const liPhone = el("li");
+      liPhone.appendChild(document.createTextNode("Teléfono / WhatsApp oficial: "));
+      const waLink = el("a", "", FOUNDATION_INFO.contact.phoneDisplay);
+      waLink.href = FOUNDATION_INFO.contact.whatsappUrl;
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      liPhone.appendChild(waLink);
+
+      const liMail = el("li");
+      liMail.appendChild(document.createTextNode("Correo oficial: "));
+      const mailLink = el("a", "", FOUNDATION_INFO.contact.email);
+      mailLink.href = `mailto:${FOUNDATION_INFO.contact.email}`;
+      liMail.appendChild(mailLink);
+
+      contactList.appendChild(liPhone);
+      contactList.appendChild(liMail);
+      dialogBody.appendChild(contactList);
+    } else if (result.status === "SDK_PAYLOAD_READY") {
+      dialogBody.appendChild(
+        el(
+          "p",
+          "",
+          `Credenciales públicas de ${result.gatewayName} detectadas. Transacción preparada: ${result.payload.clientTransactionId}.`
+        )
+      );
+    } else if (result.status === "BACKEND_SESSION_READY") {
+      dialogBody.appendChild(
+        el(
+          "p",
+          "",
+          `Endpoint backend de ${result.gatewayName} configurado (${result.endpoint}). Referencia: ${result.payload.reference}.`
+        )
+      );
+    }
+
+    dialog.showModal();
+  }
+}
+
+function setupGatewayDialog() {
+  const dialog = document.getElementById("gateway-dialog");
+  const closeBtn = document.getElementById("gateway-dialog-close");
+  if (!dialog) return;
+  closeBtn?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupMobileNav();
+  renderMissionAndActivities();
+  renderPresidentAndBoard();
+  renderTimelineAndProject();
+  renderGallery("all");
+  setupGalleryFilters();
+  setupLightboxDialog();
+  renderDocumentsAndIso();
+  renderDonationControls();
+  setupGatewayActions();
+  setupGatewayDialog();
+});

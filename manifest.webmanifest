@@ -1,0 +1,17 @@
+{
+  "name": "Fundación Manitos Que Ayudan",
+  "short_name": "Manitos que Ayudan",
+  "description": "Organización social sin fines de lucro legalmente constituida en Ecuador (Res. MIES 0007-2019, RUC 1591727784001).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#B91C1C",
+  "lang": "es-EC",
+  "icons": [
+    {
+      "src": "./assets/img/logo-fundacion.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}
