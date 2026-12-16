@@ -46,6 +46,7 @@
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
 | MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | PayPhone configurado en modalidad dual (`StoreId` `e0434985-57e5-4ff2-aace-61ec6ee7a6e6`, `Token` Web y Link Directo `https://ppls.me/a06js4HRicPmoVQQEA964Q`); pendiente solo Nuvei y endpoint opcional `V2/Confirm` para Cajita Web |
+| MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
 - **PayPhone**:

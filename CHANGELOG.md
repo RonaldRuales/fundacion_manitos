@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.3.0] - 2026-12-16
+### Actualizado (SEO Nacional y Datos Estructurados)
+- Actualizadas las etiquetas `<head>` de `index.html` con enfoque nacional en Ecuador: `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, Open Graph (`og:*` con `es_EC` e imagen real `assets/img/galeria-08-jornada-maqueta-centro-dia.jpg`) y tarjetas de Twitter.
+- Actualizado el esquema JSON-LD (`@type: "NGO"`) incorporando `url`, `logo`, `image` y `areaServed` para todo Ecuador junto a los datos legales verificados (RUC SRI `1591727784001`, MIES, domicilios y Representante Legal).
+- Optimizados los encabezados (`<h1>`, `<h2>`) y textos visibles en español con palabras clave nacionales naturales sin alterar ni simular datos.
+
 ## [1.2.1] - 2026-12-15
 ### Configurado
 - Integrado el enlace directo oficial de cobro **PayPhone** (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) en `js/config/payments.config.js`, dejando activas ambas opciones de PayPhone (Cajita Web + Link Directo). Solo queda pendiente configurar **Nuvei Ecuador**.
