@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.manitosqueayudan.org.ec/sitemap.xml
