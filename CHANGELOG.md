@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.6.0] - 2026-12-26
+### Agregado y Verificado
+- Incorporado el bloque explicativo de emergencia real en Esmeraldas (`¿Qué pasó en Esmeraldas y por qué tu ayuda es urgente?`) y el detalle de cantones y comunidades afectadas (Esmeraldas capital, Atacames, Muisne, Rioverde, Quinindé y Eloy Alfaro) respaldado en reportes oficiales de Gestión de Riesgos.
+- Añadido eslogan destacado de campaña (`“Esmeraldas Nos Necesita: Juntos devolvemos agua segura, alimento y abrigo a quienes el agua les quitó todo.”`) y collage visual interactivo de 6 piezas (`assets/img/campana-esmeraldas-calles-inundadas.jpg`, `campana-esmeraldas-albergue-solidario.jpg`, banner, kits y fotografía documental real en Esmeraldas) en grilla simétrica `3×3` ampliable en visor accesible.
+- Corregido el desbordamiento horizontal de `11px` en vista móvil (`375px`) en `.president-layout` y verificado `0` desbordamiento en escritorio y móvil mediante Playwright.
+
 ## [1.5.0] - 2026-12-26
 ### Agregado, Optimizado y Verificado
 - Incorporadas 3 ilustraciones editoriales de campaña (`assets/img/campana-esmeraldas-banner.jpg`, `campana-esmeraldas-alimentos-kit.jpg`, `campana-esmeraldas-aseo-abrigo.jpg`) claramente identificadas como material ilustrativo de campaña, junto a narrativa humanitaria y bloque de 3 pasos en `#campana-esmeraldas`.

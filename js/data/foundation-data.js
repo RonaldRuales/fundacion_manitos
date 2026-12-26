@@ -334,8 +334,93 @@ export const ISO_COMPLIANCE_ITEMS = [
 export const ESMERALDAS_CAMPAIGN = {
   eyebrow: "Campaña Humanitaria Activa · Emergencia Invernal en Ecuador",
   title: "Esmeraldas Nos Necesita: Ayuda Urgente a Familias Damnificadas",
-  lead: "La etapa invernal y las inundaciones han provocado daños graves en Esmeraldas: 17 personas fallecidas y cientos de familias damnificadas que hoy necesitan agua segura, alimentos, abrigo e insumos básicos. Cada aporte voluntario —del monto que esté a tu alcance— se suma para llevar alivio directo y digno a las familias afectadas.",
+  slogan:
+    "“Esmeraldas Nos Necesita: Juntos devolvemos agua segura, alimento y abrigo a quienes el agua les quitó todo.”",
+  lead: "Las intensas lluvias invernales provocaron el desbordamiento de ríos y deslizamientos de tierra en la provincia de Esmeraldas, dejando al menos 17 personas fallecidas, vías cerradas en la red E15 y cientos de familias damnificadas que perdieron sus víveres, colchones, ropa y acceso a agua segura. Tu aporte voluntario —del valor que nazca de tu solidaridad— permite llevar alivio inmediato.",
   purposeLabel: "Campaña Humanitaria: Esmeraldas Nos Necesita (Inundaciones)",
+  whatHappened: [
+    "Desbordamiento de los ríos Esmeraldas, Teaone, Atacames, San Francisco y Sucio, inundando barrios enteros y comunidades rurales.",
+    "Deslizamientos de tierra y colapso de estructuras que dejaron víctimas mortales y bloqueos temporales en la vía principal E15 (sectores como Colope, Winchele y Atacames).",
+    "Cortes de agua potable y energía eléctrica, obligando a habilitar alojamientos temporales para niñas, niños, adultos mayores y personas con discapacidad."
+  ],
+  affectedZones: [
+    {
+      canton: "Cantón Esmeraldas (Capital)",
+      detail:
+        "Anegamientos por crecida de los ríos Esmeraldas y Teaone en sectores como La Tolita 1 y 2, La Propicia, Gatazo, 50 Casas, Las Acacias, San Pedro, El Embudo, Parroquia 5 de Agosto e Isla Luis Vargas Torres."
+    },
+    {
+      canton: "Atacames",
+      detail:
+        "Desbordamiento del río Atacames y deslaves viales que afectaron viviendas y zonas costeras como Same, Súa y Tonsupa."
+    },
+    {
+      canton: "Muisne",
+      detail:
+        "Crecida de los ríos San Francisco y Sucio con inundaciones en comunidades rurales, pérdida de enseres domésticos e interrupción de servicios básicos."
+    },
+    {
+      canton: "Rioverde, Quinindé y Eloy Alfaro",
+      detail:
+        "Activación de Comités de Operaciones de Emergencia (COE) por comunidades ribereñas aisladas, daños agrícolas y afectación en puentes y vías rurales."
+    }
+  ],
+  collage: [
+    {
+      title: "Asistencia en lancha hacia sectores anegados",
+      badge: "Ilustración de campaña",
+      desc: "Brigadas solidarias trasladando agua embotellada y cajas de víveres por calles inundadas en comunidades costeras de Esmeraldas.",
+      src: "./assets/img/campana-esmeraldas-calles-inundadas.jpg",
+      width: 1152,
+      height: 864,
+      featured: true
+    },
+    {
+      title: "Entrega ribereña de agua y alimentos",
+      badge: "Ilustración de campaña",
+      desc: "Distribución de paquetes alimentarios y botellones de agua segura directamente en viviendas ribereñas.",
+      src: "./assets/img/campana-esmeraldas-banner.jpg",
+      width: 1344,
+      height: 756,
+      featured: false
+    },
+    {
+      title: "Colchonetas, cobijas y abrigo en albergues",
+      badge: "Ilustración de campaña",
+      desc: "Atención a madres, niñas, niños y adultos mayores desplazados en alojamientos temporales con frazadas y colchonetas limpias.",
+      src: "./assets/img/campana-esmeraldas-albergue-solidario.jpg",
+      width: 1152,
+      height: 864,
+      featured: false
+    },
+    {
+      title: "Raciones de víveres no perecibles",
+      badge: "Ilustración de campaña",
+      desc: "Arroz, lentejas, fréjol, aceite, avena, atún y agua segura listos para distribución familiar.",
+      src: "./assets/img/campana-esmeraldas-alimentos-kit.jpg",
+      width: 1152,
+      height: 864,
+      featured: false
+    },
+    {
+      title: "Kits de higiene, pañales y repelente",
+      badge: "Ilustración de campaña",
+      desc: "Protección sanitaria frente a humedad y mosquitos para familias en recuperación.",
+      src: "./assets/img/campana-esmeraldas-aseo-abrigo.jpg",
+      width: 1152,
+      height: 864,
+      featured: false
+    },
+    {
+      title: "Trabajo previo de la Fundación en Esmeraldas",
+      badge: "Fotografía real",
+      desc: "Registro documental real de entregas solidarias realizadas por la Presidenta Carmen Rivero junto a aliados cívicos en Esmeraldas.",
+      src: "./assets/img/galeria-05-entrega-solidaria.jpg",
+      width: 960,
+      height: 1280,
+      featured: false
+    }
+  ],
   banner: {
     src: "./assets/img/campana-esmeraldas-banner.jpg",
     width: 1344,

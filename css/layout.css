@@ -481,6 +481,135 @@
   color: var(--color-text-muted);
 }
 
+.campaign-slogan {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-brand-red);
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-brand-red-dark);
+}
+
+.campaign-context-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.zones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.zone-card {
+  background: var(--color-bg-warm);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.zone-card h4 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-brand-red-dark);
+}
+
+.zone-card p {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.campaign-collage-wrap {
+  margin-bottom: var(--space-8);
+}
+
+.campaign-collage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.campaign-collage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 14rem;
+  gap: var(--space-3);
+}
+
+.collage-tile {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-ink);
+}
+
+.collage-tile--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.collage-tile__btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.collage-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-fast);
+}
+
+.collage-tile__btn:hover .collage-tile__img {
+  transform: scale(1.03);
+}
+
+.collage-tile__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-3);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0) 0%, rgba(17, 24, 39, 0.88) 45%);
+  color: #ffffff;
+}
+
+.collage-tile__badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-red);
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.collage-tile__title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 .campaign-story-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -563,10 +692,29 @@
 }
 
 @media (max-width: 960px) {
+  .campaign-context-grid,
   .campaign-story-grid,
   .campaign-steps,
   .campaign-grid {
     grid-template-columns: 1fr;
+  }
+
+  .campaign-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 12rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .zones-grid,
+  .campaign-collage {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 14rem;
+  }
+
+  .collage-tile--featured {
+    grid-column: span 1;
+    grid-row: span 1;
   }
 }
 
@@ -738,9 +886,13 @@
 /* ---- Biografía de la Presidenta Nacional ---- */
 .president-layout {
   display: grid;
-  grid-template-columns: 20rem 1fr;
+  grid-template-columns: 20rem minmax(0, 1fr);
   gap: var(--space-8);
   align-items: start;
+}
+
+.president-layout > * {
+  min-width: 0;
 }
 
 .president-card {
@@ -829,10 +981,11 @@
 
 @media (max-width: 900px) {
   .president-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .president-card {
+    width: 100%;
     max-width: 22rem;
   }
 }

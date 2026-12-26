@@ -413,9 +413,13 @@ function setupBankCopyButton(buttonId, feedbackId) {
 
 function renderEsmeraldasCampaign() {
   const eyebrow = document.getElementById("campaign-eyebrow");
+  const slogan = document.getElementById("campaign-slogan");
   const lead = document.getElementById("campaign-lead");
   const bannerImg = document.getElementById("campaign-banner-img");
   const bannerCaption = document.getElementById("campaign-banner-caption");
+  const whatHappenedEl = document.getElementById("campaign-what-happened");
+  const affectedZonesEl = document.getElementById("campaign-affected-zones");
+  const collageEl = document.getElementById("campaign-collage");
   const storyCardsEl = document.getElementById("campaign-story-cards");
   const stepsEl = document.getElementById("campaign-steps");
   const postersEl = document.getElementById("campaign-posters");
@@ -423,6 +427,7 @@ function renderEsmeraldasCampaign() {
   const donateCta = document.getElementById("btn-campaign-donate");
 
   if (eyebrow) eyebrow.textContent = ESMERALDAS_CAMPAIGN.eyebrow;
+  if (slogan) slogan.textContent = ESMERALDAS_CAMPAIGN.slogan;
   if (lead) lead.textContent = ESMERALDAS_CAMPAIGN.lead;
 
   if (bannerImg && ESMERALDAS_CAMPAIGN.banner) {
@@ -433,6 +438,62 @@ function renderEsmeraldasCampaign() {
   }
   if (bannerCaption && ESMERALDAS_CAMPAIGN.banner) {
     bannerCaption.textContent = ESMERALDAS_CAMPAIGN.banner.caption;
+  }
+
+  if (whatHappenedEl && Array.isArray(ESMERALDAS_CAMPAIGN.whatHappened)) {
+    whatHappenedEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.whatHappened.forEach((fact) => {
+      whatHappenedEl.appendChild(el("li", "", fact));
+    });
+  }
+
+  if (affectedZonesEl && Array.isArray(ESMERALDAS_CAMPAIGN.affectedZones)) {
+    affectedZonesEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.affectedZones.forEach((zone) => {
+      const card = el("article", "zone-card");
+      card.appendChild(el("h4", "", zone.canton));
+      card.appendChild(el("p", "", zone.detail));
+      affectedZonesEl.appendChild(card);
+    });
+  }
+
+  if (collageEl && Array.isArray(ESMERALDAS_CAMPAIGN.collage)) {
+    collageEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.collage.forEach((tile) => {
+      const fig = el(
+        "figure",
+        tile.featured ? "collage-tile collage-tile--featured" : "collage-tile"
+      );
+      const btn = el("button", "collage-tile__btn");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Ampliar imagen del collage: ${tile.title}`);
+
+      const img = document.createElement("img");
+      img.className = "collage-tile__img";
+      img.src = tile.src;
+      img.alt = `${tile.title} (${tile.badge}) — ${tile.desc}`;
+      img.width = tile.width;
+      img.height = tile.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const overlay = el("figcaption", "collage-tile__overlay");
+      overlay.appendChild(el("span", "collage-tile__badge", tile.badge));
+      overlay.appendChild(el("span", "collage-tile__title", tile.title));
+
+      btn.appendChild(img);
+      btn.appendChild(overlay);
+      btn.addEventListener("click", () =>
+        openSingleLightbox({
+          src: tile.src,
+          title: `${tile.title} (${tile.badge})`,
+          desc: tile.desc
+        })
+      );
+
+      fig.appendChild(btn);
+      collageEl.appendChild(fig);
+    });
   }
 
   if (storyCardsEl) {
