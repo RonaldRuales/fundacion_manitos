@@ -459,9 +459,89 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
+.campaign-hero-banner {
+  margin: 0 0 var(--space-8);
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+}
+
+.campaign-banner-img {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.campaign-banner-caption {
+  margin: var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.campaign-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.campaign-visual-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-visual-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.campaign-visual-card__body {
+  padding: var(--space-5);
+}
+
+.campaign-visual-card__caption {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.campaign-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.campaign-step-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  border-top: 4px solid var(--btn-donate-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.campaign-step-card h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.campaign-step-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .campaign-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: var(--space-8);
   align-items: start;
 }
@@ -474,12 +554,20 @@
 }
 
 .campaign-list {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
   padding-left: 1.15rem;
   display: grid;
   gap: var(--space-1);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .campaign-story-grid,
+  .campaign-steps,
+  .campaign-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .campaign-actions {
@@ -570,12 +658,6 @@
   margin: var(--space-2) 0 0;
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
-}
-
-@media (max-width: 960px) {
-  .campaign-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {

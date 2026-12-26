@@ -131,12 +131,38 @@ export function prepareGatewayDonation({
   purpose,
   overrides = {}
 }) {
+  const caps = getGatewayCapabilities(overrides);
+
+  if (gateway === "payphone" && mode === "link") {
+    const directUrl = overrides.payphoneLink || PAYMENTS_CONFIG.payphone.paymentLinkUrl;
+    const parsedAmount = Number(amount);
+    const validOptionalAmount =
+      Number.isFinite(parsedAmount) && parsedAmount > 0
+        ? Math.round(parsedAmount * 100) / 100
+        : null;
+
+    return isSafeHttpsUrl(directUrl)
+      ? {
+          status: "REDIRECT_READY",
+          gatewayName: "PayPhone (Enlace Directo)",
+          url: directUrl.trim(),
+          amount: validOptionalAmount,
+          purpose
+        }
+      : {
+          status: "CONFIGURATION_REQUIRED",
+          gatewayName: "PayPhone — Link Directo de Donación",
+          missingFields: caps.payphone.missingLinkFields,
+          amount: validOptionalAmount || 0,
+          purpose,
+          directContact: FOUNDATION_INFO.contact
+        };
+  }
+
   const amountCheck = validateDonationAmount(amount);
   if (!amountCheck.valid) {
     return { status: "INVALID_AMOUNT", message: amountCheck.error };
   }
-
-  const caps = getGatewayCapabilities(overrides);
 
   if (gateway === "payphone") {
     const directUrl = overrides.payphoneLink || PAYMENTS_CONFIG.payphone.paymentLinkUrl;
@@ -170,19 +196,6 @@ export function prepareGatewayDonation({
       amount: amountCheck.amount,
       purpose
     });
-
-    if (mode === "link") {
-      return isSafeHttpsUrl(directUrl)
-        ? buildLinkReady()
-        : {
-            status: "CONFIGURATION_REQUIRED",
-            gatewayName: "PayPhone — Link Directo de Donación",
-            missingFields: caps.payphone.missingLinkFields,
-            amount: amountCheck.amount,
-            purpose,
-            directContact: FOUNDATION_INFO.contact
-          };
-    }
 
     if (mode === "cajita") {
       return effectiveStoreId && publicToken

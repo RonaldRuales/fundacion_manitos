@@ -21,7 +21,7 @@
 - **Sitio Web Publicado (Dominio Propio)**: `https://www.manitosqueayudan.org.ec/` (`HTTP 200` activo vía GitHub Pages + Cloudflare DNS).
 - **Pago Directo PayPhone Verificado**: Cobros directos (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y cobros app PayPhone aprobados en producción (`$1.94 USD` de saldo real confirmado en reporte PayPhone Business).
 - **Cuenta Bancaria Oficial Verificada (Afiches Esmeraldas)**: BanEcuador · Cuenta corriente `3001704037` · Titular: `Fundación Manitos Que Ayudan`.
-- **Campaña Activa (2026-12-26)**: `Esmeraldas Nos Necesita` (afiches en `assets/img/campana-esmeraldas-*.jpg` originados desde `C:\Users\Ronald\Downloads\manitos\camesme\`).
+- **Campaña Activa (2026-12-26)**: `Esmeraldas Nos Necesita` (afiches en `assets/img/campana-esmeraldas-*.jpg` desde `C:\Users\Ronald\Downloads\manitos\camesme\` + ilustraciones editoriales `campana-esmeraldas-banner.jpg`, `campana-esmeraldas-alimentos-kit.jpg` y `campana-esmeraldas-aseo-abrigo.jpg`). Donación voluntaria de monto abierto sin valor predefinido.
 
 ## 2. Inventario de Activos Reales
 - `assets/img/logo-fundacion.jpg` <- `logo.jpg` (1440x1440)

@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.5.0] - 2026-12-26
+### Agregado, Optimizado y Verificado
+- Incorporadas 3 ilustraciones editoriales de campaña (`assets/img/campana-esmeraldas-banner.jpg`, `campana-esmeraldas-alimentos-kit.jpg`, `campana-esmeraldas-aseo-abrigo.jpg`) claramente identificadas como material ilustrativo de campaña, junto a narrativa humanitaria y bloque de 3 pasos en `#campana-esmeraldas`.
+- Eliminadas todas las referencias de monto fijo de `$1 USD` en botones, portada, campaña y preguntas frecuentes, dejando el aporte voluntario 100% abierto en USD; además `Link Directo de Donación PayPhone` ahora abre directamente el formulario oficial de monto abierto (`AmountEdit`) incluso sin escribir cantidad previa.
+- Actualizada la skill `humanitarian-campaign-ux` en `C:\Users\Ronald\Downloads\skills_ia\skills\humanitarian-campaign-ux\SKILL.md` con directrices visuales y de transparencia ISO.
+- Verificados en navegador real (Playwright): carga limpia de las 29 imágenes visibles, cero desbordamiento en escritorio y móvil (`375px`), Cajita Web de PayPhone renderizando formulario real, y Link Directo abriendo `Check out - PayPhone` a nombre de `Fundacion Manitos Que Ayudan`.
+
 ## [1.4.0] - 2026-12-26
 ### Agregado y Actualizado
 - Incorporada la sección de campaña humanitaria **"Esmeraldas Nos Necesita"** (`#campana-esmeraldas`) con los 3 afiches oficiales (`assets/img/campana-esmeraldas-*.jpg`), desglose tangible de alimentos y artículos de primera necesidad, botón directo de donación desde `$1.00 USD` en PayPhone, copia en un clic de la Cuenta Corriente oficial **BanEcuador `3001704037`**, coordinación y compartición por WhatsApp (`+593985288465`) y preguntas frecuentes de transparencia.

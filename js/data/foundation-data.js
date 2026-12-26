@@ -332,44 +332,93 @@ export const ISO_COMPLIANCE_ITEMS = [
 ];
 
 export const ESMERALDAS_CAMPAIGN = {
-  eyebrow: "Campaña Humanitaria Activa · Emergencia Invernal",
+  eyebrow: "Campaña Humanitaria Activa · Emergencia Invernal en Ecuador",
   title: "Esmeraldas Nos Necesita: Ayuda Urgente a Familias Damnificadas",
-  lead: "La etapa invernal ha provocado daños terribles en Esmeraldas: 17 fallecidos y cientos de familias damnificadas. Un dólar tuyo, sumado al de otros, puede llevar agua y alimentos a una familia.",
+  lead: "La etapa invernal y las inundaciones han provocado daños graves en Esmeraldas: 17 personas fallecidas y cientos de familias damnificadas que hoy necesitan agua segura, alimentos, abrigo e insumos básicos. Cada aporte voluntario —del monto que esté a tu alcance— se suma para llevar alivio directo y digno a las familias afectadas.",
   purposeLabel: "Campaña Humanitaria: Esmeraldas Nos Necesita (Inundaciones)",
-  foodItems: [
-    "Arroz, lentejas y fréjol",
-    "Aceite, mantequilla y avena",
-    "Harinas para coladas y máchica",
-    "Fideo, atún y sardinas",
-    "Azúcar, sal, leche, galletas y café",
-    "Agua y alimentos enlatados (cualquier tipo)"
+  banner: {
+    src: "./assets/img/campana-esmeraldas-banner.jpg",
+    width: 1344,
+    height: 756,
+    alt: "Ilustración de campaña solidaria mostrando entrega de víveres y agua segura en canoa a familias afectadas por inundaciones en Esmeraldas",
+    caption: "Ilustración editorial de campaña solidaria: entrega de víveres y agua segura a familias afectadas por las inundaciones."
+  },
+  storyCards: [
+    {
+      title: "1. Alimentos y Agua Segura",
+      subtitle: "Canastas básicas para familias que perdieron sus despensas",
+      description:
+        "Las crecidas de ríos dejaron hogares incomunicados y sin acceso a alimentos ni agua potable. Tu donación ayuda a armar raciones completas no perecibles de entrega inmediata.",
+      image: {
+        src: "./assets/img/campana-esmeraldas-alimentos-kit.jpg",
+        width: 1152,
+        height: 864,
+        alt: "Ilustración referencial de caja de ayuda humanitaria con arroz, lentejas, aceite, avena, enlatados y agua embotellada",
+        caption: "Ilustración referencial de kit alimentario."
+      },
+      items: [
+        "Arroz, lentejas y fréjol",
+        "Aceite, mantequilla y avena",
+        "Harinas para coladas y máchica",
+        "Fideo, atún y sardinas",
+        "Azúcar, sal, leche, galletas y café",
+        "Agua embotellada y alimentos enlatados (cualquier tipo)"
+      ]
+    },
+    {
+      title: "2. Aseo, Abrigo y Primera Necesidad",
+      subtitle: "Higiene, descanso y protección para niñez y adultos",
+      description:
+        "El agua estancada incrementa riesgos de salud y humedad en los albergues y viviendas. Recolectamos insumos urgentes de higiene, ropa seca y descanso para cada hogar.",
+      image: {
+        src: "./assets/img/campana-esmeraldas-aseo-abrigo.jpg",
+        width: 1152,
+        height: 864,
+        alt: "Ilustración referencial de kit de primera necesidad con frazadas dobladas, almohadas, jabones, cepillos dentales y repelente",
+        caption: "Ilustración referencial de kit de aseo y abrigo."
+      },
+      items: [
+        "Pasta de dientes, cepillos dentales y jabón de olor",
+        "Toallas sanitarias y pañales para niños y adultos",
+        "Leche de fórmula para lactantes",
+        "Ropa, sábanas, cobijas y calzado en buen estado",
+        "Toallas, colchones, almohadas y juguetes",
+        "Repelente para mosquitos"
+      ]
+    }
   ],
-  essentialsItems: [
-    "Pasta de dientes, cepillos dentales y jabón de olor",
-    "Toallas sanitarias y pañales para niños y adultos",
-    "Leche de fórmula para lactantes",
-    "Ropa, sábanas, cobijas y calzado en buen estado",
-    "Toallas, colchones, almohadas y juguetes",
-    "Repelente para mosquitos"
+  howItWorks: [
+    {
+      step: "Paso 1 · Aporta el monto que desees",
+      detail: "Elige tu aporte económico abierto en dólares (USD) con tarjeta o saldo PayPhone, o transfiere directamente a nuestra cuenta corriente oficial en BanEcuador."
+    },
+    {
+      step: "Paso 2 · Conversión en víveres e insumos reales",
+      detail: "Los recursos recaudados se destinan a la adquisición y logística de alimentos no perecibles, agua segura y artículos de higiene y abrigo para las familias damnificadas."
+    },
+    {
+      step: "Paso 3 · Coordinación directa y transparencia",
+      detail: "Si deseas entregar donaciones físicas o enviar tu comprobante bancario, coordina de inmediato por nuestro canal oficial de WhatsApp (+593 98 528 8465)."
+    }
   ],
   posters: [
     {
-      title: "Lista oficial de alimentos y primera necesidad",
-      desc: "Detalle completo de víveres, artículos de aseo y enseres urgentes para Esmeraldas.",
+      title: "Afiche oficial: Lista completa de alimentos y primera necesidad",
+      desc: "Detalle de víveres, artículos de aseo y enseres urgentes para Esmeraldas.",
       src: "./assets/img/campana-esmeraldas-alimentos-aseo.jpg",
       width: 864,
       height: 1152
     },
     {
-      title: "Dona desde $1 USD — Familias afectadas por inundaciones",
-      desc: "Afiche de campaña solidaria Esmeraldas Nos Necesita (gráfica con imagen ilustrativa oficial de campaña).",
+      title: "Afiche oficial: Ayuda por inundaciones en Esmeraldas",
+      desc: "Gráfica oficial de campaña con imagen ilustrativa y canales verificados de donación.",
       src: "./assets/img/campana-esmeraldas-que-donar.jpg",
       width: 1122,
       height: 1402
     },
     {
-      title: "Un dólar tuyo lleva agua y alimentos a una familia",
-      desc: "Llamado comunitario de aporte solidario desde $1 USD (gráfica con imagen ilustrativa oficial de campaña).",
+      title: "Afiche oficial: Aporte solidario para agua y alimentos",
+      desc: "Gráfica oficial de campaña comunitaria (imagen ilustrativa) con cuenta BanEcuador y WhatsApp.",
       src: "./assets/img/campana-esmeraldas-dona-1-dolar.jpg",
       width: 1122,
       height: 1402
@@ -378,15 +427,15 @@ export const ESMERALDAS_CAMPAIGN = {
   faqs: [
     {
       question: "¿Quién respalda y administra los aportes de esta campaña?",
-      answer: "Fundación Manitos Que Ayudan (RUC 1591727784001, Personería Jurídica MIES Res. Nro. 0007-2019-CZ-2-DDT-MIES). Todos los depósitos van directamente a la cuenta corriente institucional BanEcuador 3001704037 o mediante PayPhone."
+      answer: "Fundación Manitos Que Ayudan (RUC 1591727784001, Personería Jurídica MIES Res. Nro. 0007-2019-CZ-2-DDT-MIES). Todos los aportes ingresan directamente a la cuenta corriente institucional BanEcuador 3001704037 o mediante la pasarela PayPhone de la Fundación."
     },
     {
-      question: "¿Puedo donar desde $1.00 USD sin suscripciones?",
-      answer: "Sí. Toda donación en línea es voluntaria y de monto libre desde $1.00 USD mediante PayPhone (Cajita Web o Link Directo), sin cobros recurrentes ocultos ni registro obligatorio."
+      question: "¿Existe un monto fijo o alguna suscripción oculta para donar?",
+      answer: "No. Tu donación es totalmente abierta y voluntaria: puedes aportar el valor en USD que esté a tu alcance mediante PayPhone o transferencia directa a BanEcuador, sin cobros recurrentes ni registro obligatorio."
     },
     {
       question: "¿Cómo coordino la entrega de víveres, ropa o envío mi comprobante?",
-      answer: "Escríbenos directamente por WhatsApp oficial al +593 98 528 8465 para coordinar puntos de recepción, donaciones en especie o confirmar tu transferencia BanEcuador."
+      answer: "Escríbenos directamente por WhatsApp oficial al +593 98 528 8465 para coordinar recepción de donaciones en especie o confirmar tu aporte."
     }
   ]
 };

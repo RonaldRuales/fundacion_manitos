@@ -414,8 +414,10 @@ function setupBankCopyButton(buttonId, feedbackId) {
 function renderEsmeraldasCampaign() {
   const eyebrow = document.getElementById("campaign-eyebrow");
   const lead = document.getElementById("campaign-lead");
-  const foodList = document.getElementById("campaign-food-list");
-  const essentialsList = document.getElementById("campaign-essentials-list");
+  const bannerImg = document.getElementById("campaign-banner-img");
+  const bannerCaption = document.getElementById("campaign-banner-caption");
+  const storyCardsEl = document.getElementById("campaign-story-cards");
+  const stepsEl = document.getElementById("campaign-steps");
   const postersEl = document.getElementById("campaign-posters");
   const faqsEl = document.getElementById("campaign-faqs");
   const donateCta = document.getElementById("btn-campaign-donate");
@@ -423,17 +425,50 @@ function renderEsmeraldasCampaign() {
   if (eyebrow) eyebrow.textContent = ESMERALDAS_CAMPAIGN.eyebrow;
   if (lead) lead.textContent = ESMERALDAS_CAMPAIGN.lead;
 
-  if (foodList) {
-    foodList.replaceChildren();
-    ESMERALDAS_CAMPAIGN.foodItems.forEach((item) => {
-      foodList.appendChild(el("li", "", item));
+  if (bannerImg && ESMERALDAS_CAMPAIGN.banner) {
+    bannerImg.src = ESMERALDAS_CAMPAIGN.banner.src;
+    bannerImg.alt = ESMERALDAS_CAMPAIGN.banner.alt;
+    bannerImg.width = ESMERALDAS_CAMPAIGN.banner.width;
+    bannerImg.height = ESMERALDAS_CAMPAIGN.banner.height;
+  }
+  if (bannerCaption && ESMERALDAS_CAMPAIGN.banner) {
+    bannerCaption.textContent = ESMERALDAS_CAMPAIGN.banner.caption;
+  }
+
+  if (storyCardsEl) {
+    storyCardsEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.storyCards.forEach((story) => {
+      const card = el("article", "campaign-visual-card");
+      const img = document.createElement("img");
+      img.className = "campaign-visual-card__img";
+      img.src = story.image.src;
+      img.alt = story.image.alt;
+      img.width = story.image.width;
+      img.height = story.image.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+      card.appendChild(img);
+
+      const body = el("div", "campaign-visual-card__body");
+      body.appendChild(el("h3", "card__title", story.title));
+      body.appendChild(el("p", "", story.description));
+
+      const ul = el("ul", "campaign-list");
+      story.items.forEach((item) => ul.appendChild(el("li", "", item)));
+      body.appendChild(ul);
+      body.appendChild(el("p", "campaign-visual-card__caption", story.image.caption));
+      card.appendChild(body);
+      storyCardsEl.appendChild(card);
     });
   }
 
-  if (essentialsList) {
-    essentialsList.replaceChildren();
-    ESMERALDAS_CAMPAIGN.essentialsItems.forEach((item) => {
-      essentialsList.appendChild(el("li", "", item));
+  if (stepsEl) {
+    stepsEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.howItWorks.forEach((item) => {
+      const card = el("article", "campaign-step-card");
+      card.appendChild(el("h3", "", item.step));
+      card.appendChild(el("p", "", item.detail));
+      stepsEl.appendChild(card);
     });
   }
 
@@ -741,7 +776,10 @@ function handleGatewayClick(gateway, mode = "auto") {
 
   if (result.status === "REDIRECT_READY") {
     if (statusBox) {
-      statusBox.textContent = `Redirigiendo de forma segura a ${result.gatewayName} por $${result.amount.toFixed(2)} USD...`;
+      statusBox.textContent =
+        typeof result.amount === "number"
+          ? `Redirigiendo de forma segura a ${result.gatewayName} por $${result.amount.toFixed(2)} USD...`
+          : `Redirigiendo de forma segura a ${result.gatewayName} para que ingreses tu aporte voluntario...`;
     }
     window.open(result.url, "_blank", "noopener,noreferrer");
     return;

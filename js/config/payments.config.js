@@ -24,8 +24,7 @@ export const PAYMENTS_CONFIG = {
     accountType: "Cuenta corriente",
     accountNumber: "3001704037",
     accountHolder: "Fundación Manitos Que Ayudan",
-    ruc: "1591727784001",
-    minimumOnlineUsd: 1
+    ruc: "1591727784001"
   },
   payphone: {
     displayName: "PayPhone Ecuador",
