@@ -51,9 +51,11 @@
 | MQA-06 | COMPLETADO_PAYPHONE | Activar credenciales y enlaces reales de PayPhone y desactivar Nuvei temporalmente | PayPhone Cajita Web + Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev`) + Link Directo (`ppls.me`) + BanEcuador `3001704037` activos; Nuvei deshabilitado temporalmente (`nuvei.enabled: false`) |
 | MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
 | MQA-08 | COMPLETADO | Integrar campaña humanitaria Esmeraldas Nos Necesita y skill `humanitarian-campaign-ux` | `#campana-esmeraldas`, `assets/img/campana-esmeraldas-*.jpg`, copia cuenta BanEcuador, botón compartir WhatsApp, FAQ transparencia y skill en `skills_ia` |
+| MQA-09 | COMPLETADO | Migrar Cajita de Pagos PayPhone a `v2.0`, crear `respuesta-pago.html`, soportar retorno en `hash` y actualizar Worker a `/api/confirm` | `index.html`, `respuesta-pago.html`, `js/respuesta-pago.js`, `js/services/payment-gateways.js`, `js/main.js`, `workers/payphone-confirm-worker.js` |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:
-  - `Token` Web (`1591727784001`), `StoreId` (`e0434985-57e5-4ff2-aace-61ec6ee7a6e6`), Link Directo (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev` con `Secret` encriptado `PAYPHONE_TOKEN`): **Integrados y verificados**.
+  - `Token` Web (`1591727784001`), `StoreId` (`e0434985-57e5-4ff2-aace-61ec6ee7a6e6`), Link Directo (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y Cajita Web `v2.0`: **Integrados y verificados en código**.
+  - **Confirmación `/api/confirm`**: Worker `https://young-lake-d61a.ronaldruales.workers.dev` actualizado en repositorio (`workers/payphone-confirm-worker.js`); requiere pegar/desplegar la versión actualizada en Cloudflare Workers y cambiar `Url de respuesta` en PayPhone Developers a `https://www.manitosqueayudan.org.ec/respuesta-pago.html` (aunque `#donar?id=...` ya también queda soportado).
 - **BanEcuador**: Cuenta corriente `3001704037` activa en portal y campaña Esmeraldas.
 - **Nuvei**: **Deshabilitado temporalmente** (`nuvei.enabled: false`) a solicitud del usuario hasta completar credenciales comerciales.

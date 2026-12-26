@@ -48,3 +48,11 @@
 - **Contexto**: Se requiere lanzar la campaña solidaria de emergencia invernal para Esmeraldas maximizando conversiones reales desde $1.00 USD con cero datos inventados, y deshabilitar temporalmente el botón de Nuvei mientras solo opera PayPhone y BanEcuador.
 - **Decisión**: Incorporar la sección `#campana-esmeraldas` en la parte superior tras la portada con los 3 afiches oficiales reales (`assets/img/campana-esmeraldas-*.jpg`), desglose tangible de víveres/aseo, copia en un clic de BanEcuador (`3001704037`), preselección directa de campaña hacia `#donar`, botón de compartición en WhatsApp, FAQ de respaldo institucional y la skill `humanitarian-campaign-ux`; asimismo deshabilitar Nuvei mediante `nuvei.enabled: false` con estado transparente en UI.
 - **Consecuencias**: Menor fricción para donantes en emergencia manteniendo estricto cumplimiento ISO 9001, WCAG 2.2 AA e ISO/IEC 27001.
+
+## ADR-008: Migración de Cajita de Pagos PayPhone a v2.0, Retorno Limpio y Endpoint `/api/confirm` (2026-12-26)
+- **Contexto**: Transacciones reales en producción (`95249140`, `95248889`, `95247988`, `95246537`) se reversaron entre 5 y 12 minutos tras aprobarse en `VENTAS WEB` porque PayPhone Developers tenía `Url de respuesta: https://www.manitosqueayudan.org.ec/#donar`, dejando `?id=...&clientTransactionId=...` dentro de `window.location.hash` (ignorados por `window.location.search` y sin disparar `DOMContentLoaded`), sumado al uso de CDN `v1.1` y `/api/button/V2/Confirm`.
+- **Decisión**:
+  1. Migrar el cargador en `js/main.js` al CDN oficial `v2.0` (`type="module"`) y declarar `<meta name="referrer" content="origin-when-cross-origin">` en `index.html` y `respuesta-pago.html`.
+  2. Crear `respuesta-pago.html` + `js/respuesta-pago.js` sin `#` para `Url de respuesta`, y paralelamente extraer parámetros de `search` y `hash` (`extractPayphoneReturnParams` + `hashchange`) en `js/services/payment-gateways.js` y `js/main.js`.
+  3. Actualizar `workers/payphone-confirm-worker.js` para priorizar `https://paymentbox.payphonetodoesposible.com/api/confirm` con respaldo a `button/V2/Confirm`.
+- **Consecuencias**: Tanto retornos antiguos a `#donar?id=...` como retornos nuevos a `respuesta-pago.html?id=...` ejecutan la confirmación automática dentro de los 5 minutos exigidos por PayPhone, manteniendo el `PAYPHONE_TOKEN` aislado en Cloudflare Secrets.

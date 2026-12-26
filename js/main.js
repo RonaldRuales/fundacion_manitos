@@ -14,15 +14,18 @@ import {
 import { PAYMENTS_CONFIG } from "./config/payments.config.js";
 import {
   confirmPayphoneTransaction,
+  extractPayphoneReturnParams,
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
 } from "./services/payment-gateways.js";
 
 const PAYPHONE_BOX_CSS_URL =
-  "https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.css";
+  "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
 const PAYPHONE_BOX_JS_URL =
-  "https://cdn.payphonetodoesposible.com/box/v1.1/payphone-payment-box.js";
+  "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.js";
+
+let lastConfirmedReturnKey = "";
 
 const state = {
   selectedAmount: 0,
@@ -675,6 +678,7 @@ function loadPayphoneBoxSdk() {
 
     const script = document.createElement("script");
     script.src = PAYPHONE_BOX_JS_URL;
+    script.type = "module";
     script.async = true;
     script.addEventListener("load", () => {
       if (window.PPaymentButtonBox) resolve(window.PPaymentButtonBox);
@@ -702,13 +706,19 @@ function destroyActivePayphoneBox() {
 }
 
 async function checkPayphoneReturnParams() {
-  const params = new URLSearchParams(window.location.search);
-  const txId = params.get("id");
-  const clientTxId = params.get("clientTransactionId");
+  const { id: txId, clientTransactionId: clientTxId } = extractPayphoneReturnParams(
+    window.location.search,
+    window.location.hash
+  );
   const statusBox = document.getElementById("gateway-status-box");
   if (!txId && !clientTxId) return;
   if (!statusBox) return;
 
+  const returnKey = `${txId}:${clientTxId}`;
+  if (lastConfirmedReturnKey === returnKey) return;
+  lastConfirmedReturnKey = returnKey;
+
+  statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   statusBox.replaceChildren();
   statusBox.appendChild(el("strong", "", "Retorno recibido desde PayPhone: "));
   statusBox.appendChild(
@@ -966,4 +976,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupGatewayActions();
   setupGatewayDialog();
   checkPayphoneReturnParams();
+  window.addEventListener("hashchange", () => {
+    checkPayphoneReturnParams();
+  });
 });

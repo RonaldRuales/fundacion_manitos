@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Donación PayPhone | Fundación Manitos Que Ayudan Ecuador</title>
+  <meta name="description" content="Verificación en tiempo real del estado de tu donación realizada mediante PayPhone Cajita Web a Fundación Manitos Que Ayudan Ecuador.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="origin-when-cross-origin">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-fundacion.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Fundación Manitos Que Ayudan — Volver al inicio">
+        <img
+          src="assets/img/logo-fundacion.jpg"
+          alt="Logotipo oficial de Fundación Manitos Que Ayudan"
+          width="52"
+          height="52"
+          decoding="async"
+        >
+        <div class="brand-text">
+          <span class="brand-title">Fundación Manitos Que Ayudan</span>
+          <span class="brand-sub">RUC 1591727784001 · Tena, Napo — Ecuador</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación de confirmación">
+        <ul class="nav-list">
+          <li><a href="./#campana-esmeraldas">Campaña Esmeraldas</a></li>
+          <li><a href="./#donar">Nueva Donación</a></li>
+          <li><a href="./">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="section">
+    <div class="container">
+      <div class="return-receipt-wrap">
+        <p class="eyebrow">Confirmación Oficial de Pasarela</p>
+        <h1 class="return-receipt-title">Estado de tu Donación con PayPhone</h1>
+        <p class="lead">
+          Esta página verifica automáticamente tu transacción ante PayPhone para evitar el reverso automático a los 5 minutos y mostrar el estado real reportado por la pasarela.
+        </p>
+
+        <article class="card return-receipt-card" aria-live="polite" aria-atomic="true">
+          <div id="payment-return-badge" class="pill-verify">Verificando estado</div>
+          <h2 id="payment-return-heading">Consultando confirmación de PayPhone…</h2>
+          <p id="payment-return-summary">
+            Leyendo los parámetros de retorno enviados por PayPhone. Por favor espera un momento sin cerrar esta ventana.
+          </p>
+
+          <dl id="payment-return-details" class="legal-list return-receipt-details" hidden></dl>
+
+          <div class="actions-row">
+            <a class="btn-donate-2d" href="./#donar">Volver a Donaciones</a>
+            <a class="btn-secondary-2d" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <a class="btn-secondary-2d" href="./">Ir a la Portada</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© Fundación Manitos Que Ayudan — RUC 1591727784001 · Resolución MIES Nro. 0007-2019-CZ-2-DDT-MIES.</span>
+      <a href="./">Volver al portal oficial</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/respuesta-pago.js"></script>
+</body>
+</html>

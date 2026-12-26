@@ -1,5 +1,7 @@
 /**
- * Cloudflare Worker para confirmación segura de PayPhone Cajita Web (V2/Confirm).
+ * Cloudflare Worker para confirmación segura de PayPhone Cajita de Pagos.
+ * Prioriza el endpoint oficial de Cajita de Pagos (`/api/confirm`) y mantiene
+ * respaldo automático hacia `button/V2/Confirm` si la transacción corresponde a ese flujo.
  *
  * Cumplimiento ISO/IEC 27001:
  *  - NO incluir el token en este archivo.
@@ -7,7 +9,8 @@
  *    (Settings -> Variables and Secrets -> Add -> Secret).
  */
 
-const PAYPHONE_CONFIRM_URL = "https://pay.payphonetodoesposible.com/api/button/V2/Confirm";
+const PAYPHONE_BOX_CONFIRM_URL = "https://paymentbox.payphonetodoesposible.com/api/confirm";
+const PAYPHONE_BUTTON_CONFIRM_URL = "https://pay.payphonetodoesposible.com/api/button/V2/Confirm";
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.manitosqueayudan.org.ec",
@@ -76,8 +79,8 @@ export default {
       );
     }
 
-    try {
-      const ppResponse = await fetch(PAYPHONE_CONFIRM_URL, {
+    async function callPayphoneConfirm(url) {
+      const ppResponse = await fetch(url, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${env.PAYPHONE_TOKEN}`,
@@ -88,16 +91,25 @@ export default {
           clientTxId
         })
       });
+      const payload = await ppResponse.json().catch(() => ({}));
+      return { response: ppResponse, payload };
+    }
 
-      const data = await ppResponse.json().catch(() => ({}));
-      return new Response(JSON.stringify(data), {
-        status: ppResponse.status,
+    try {
+      let result = await callPayphoneConfirm(PAYPHONE_BOX_CONFIRM_URL);
+
+      if (result.response.status === 404 || result.payload?.errorCode === 20) {
+        result = await callPayphoneConfirm(PAYPHONE_BUTTON_CONFIRM_URL);
+      }
+
+      return new Response(JSON.stringify(result.payload), {
+        status: result.response.status,
         headers: corsHeaders
       });
     } catch {
       return new Response(
         JSON.stringify({
-          error: "No fue posible comunicarse con el servicio V2/Confirm de PayPhone."
+          error: "No fue posible comunicarse con el servicio de confirmación de PayPhone."
         }),
         { status: 502, headers: corsHeaders }
       );

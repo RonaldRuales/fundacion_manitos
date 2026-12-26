@@ -278,6 +278,39 @@ export function prepareGatewayDonation({
 }
 
 /**
+ * Extrae `id` y `clientTransactionId` tanto desde `window.location.search` (?id=...)
+ * como desde un fragmento con query (`#donar?id=...`), escenario típico cuando la URL
+ * de respuesta configurada en PayPhone incluye `#donar`.
+ * @param {string} search
+ * @param {string} hash
+ * @returns {{ id: string, clientTransactionId: string }}
+ */
+export function extractPayphoneReturnParams(search = "", hash = "") {
+  const cleanSearch = String(search || "").replace(/^\?/, "");
+  const cleanHash = String(hash || "");
+  const hashQueryIndex = cleanHash.indexOf("?");
+  const hashQuery = hashQueryIndex >= 0 ? cleanHash.slice(hashQueryIndex + 1) : "";
+
+  const searchParams = new URLSearchParams(cleanSearch);
+  const hashParams = new URLSearchParams(hashQuery);
+
+  const pickParam = (keys) => {
+    for (const key of keys) {
+      const fromSearch = searchParams.get(key);
+      if (fromSearch && String(fromSearch).trim()) return String(fromSearch).trim();
+      const fromHash = hashParams.get(key);
+      if (fromHash && String(fromHash).trim()) return String(fromHash).trim();
+    }
+    return "";
+  };
+
+  return {
+    id: pickParam(["id", "transactionId"]),
+    clientTransactionId: pickParam(["clientTransactionId", "clientTxId"])
+  };
+}
+
+/**
  * Envía la confirmación real al endpoint seguro configurado para PayPhone V2/Confirm.
  * @param {{ confirmEndpoint: string, id: string|number, clientTransactionId: string }} params
  */

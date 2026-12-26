@@ -1504,3 +1504,28 @@ dialog.app-dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Página dedicada de confirmación de pago (respuesta-pago.html) ---- */
+.return-receipt-wrap {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.return-receipt-title {
+  margin-top: var(--space-2);
+}
+
+.return-receipt-card {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.return-receipt-card h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+}
+
+.return-receipt-details {
+  margin: 0;
+}

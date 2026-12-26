@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.7.0] - 2026-12-26
+### Corregido y Actualizado (Cajita de Pagos PayPhone v2.0)
+- Diagnosticada la causa raíz de los reversos automáticos a los 5–12 minutos en `VENTAS WEB` (`95249140`, `95248889`, `95247988`, `95246537`): la `Url de respuesta` terminada en `#donar` dejaba `?id=...&clientTransactionId=...` dentro de `window.location.hash` en vez de `window.location.search`, además del uso previo del script `v1.1` y de `/api/button/V2/Confirm`.
+- Actualizado el SDK oficial de **PayPhone Cajita de Pagos** en `js/main.js` a **`v2.0`** (`box/v2.0/payphone-payment-box.css` y `box/v2.0/payphone-payment-box.js` con `type="module"`) y agregada la etiqueta `<meta name="referrer" content="origin-when-cross-origin">` en `index.html` y `respuesta-pago.html`.
+- Implementado `extractPayphoneReturnParams` en `js/services/payment-gateways.js` y escucha de `hashchange` en `js/main.js` para procesar retornos tanto por query (`?id=...`) como por hash (`#donar?id=...`).
+- Creadas `respuesta-pago.html` y `js/respuesta-pago.js` como página dedicada limpia (sin `#`) para configurar en `Url de respuesta` (`https://www.manitosqueayudan.org.ec/respuesta-pago.html`).
+- Actualizado `workers/payphone-confirm-worker.js` para consumir primero el endpoint oficial de Cajita de Pagos (`https://paymentbox.payphonetodoesposible.com/api/confirm`) con respaldo automático a `button/V2/Confirm`.
+
 ## [1.6.0] - 2026-12-26
 ### Agregado y Verificado
 - Incorporado el bloque explicativo de emergencia real en Esmeraldas (`¿Qué pasó en Esmeraldas y por qué tu ayuda es urgente?`) y el detalle de cantones y comunidades afectadas (Esmeraldas capital, Atacames, Muisne, Rioverde, Quinindé y Eloy Alfaro) respaldado en reportes oficiales de Gestión de Riesgos.
