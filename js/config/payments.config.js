@@ -26,6 +26,16 @@ export const PAYMENTS_CONFIG = {
     accountHolder: "Fundación Manitos Que Ayudan",
     ruc: "1591727784001"
   },
+  secondaryBankTransfer: {
+    bankName: "Banco Pichincha",
+    accountType: "Cuenta Transaccional",
+    accountNumber: "2215471373",
+    accountHolder: "Carmen Cristina Rivero Reina",
+    legalRole:
+      "Presidenta Nacional y Representante Legal vigente (Oficio Nro. MIES-CZ-2-2024-1145-OF · 2024–2029)",
+    justification:
+      "Cuenta alterna autorizada de la Representante Legal para facilitar transferencias rápidas desde Banco Pichincha y respaldar contingencias bancarias, con reporte contable obligatorio al RUC 1591727784001."
+  },
   payphone: {
     displayName: "PayPhone Ecuador",
     merchantStatus:

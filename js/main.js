@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261226e";
+} from "./services/payment-gateways.js?v=20261226f";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
@@ -394,21 +394,26 @@ function renderDonationControls() {
   refreshGatewayBadges();
 }
 
-function setupBankCopyButton(buttonId, feedbackId) {
+function setupBankCopyButton(
+  buttonId,
+  feedbackId,
+  bankConfig = PAYMENTS_CONFIG.bankTransfer
+) {
   const btn = document.getElementById(buttonId);
   const feedback = document.getElementById(feedbackId);
-  const accountNumber = PAYMENTS_CONFIG.bankTransfer?.accountNumber;
+  const accountNumber = bankConfig?.accountNumber;
+  const bankLabel = `${bankConfig?.bankName || "Banco"} (${bankConfig?.accountType || "Cuenta"})`;
   if (!btn || !accountNumber) return;
 
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(accountNumber);
       if (feedback) {
-        feedback.textContent = `Cuenta BanEcuador ${accountNumber} copiada.`;
+        feedback.textContent = `Cuenta ${bankLabel} ${accountNumber} copiada.`;
       }
     } catch {
       if (feedback) {
-        feedback.textContent = `Cuenta corriente BanEcuador: ${accountNumber}`;
+        feedback.textContent = `${bankLabel}: ${accountNumber}`;
       }
     }
   });
@@ -586,6 +591,16 @@ function renderEsmeraldasCampaign() {
 
   setupBankCopyButton("btn-copy-bank", "copy-bank-feedback");
   setupBankCopyButton("btn-copy-bank-donate", "copy-bank-donate-feedback");
+  setupBankCopyButton(
+    "btn-copy-pichincha",
+    "copy-pichincha-feedback",
+    PAYMENTS_CONFIG.secondaryBankTransfer
+  );
+  setupBankCopyButton(
+    "btn-copy-pichincha-donate",
+    "copy-pichincha-donate-feedback",
+    PAYMENTS_CONFIG.secondaryBankTransfer
+  );
 }
 
 function updateDonateButtonLabels() {

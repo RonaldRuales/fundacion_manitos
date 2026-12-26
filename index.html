@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261226e">
-  <link rel="stylesheet" href="./css/base.css?v=20261226e">
-  <link rel="stylesheet" href="./css/layout.css?v=20261226e">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261226f">
+  <link rel="stylesheet" href="./css/base.css?v=20261226f">
+  <link rel="stylesheet" href="./css/layout.css?v=20261226f">
 
   <!-- Datos estructurados para que Google identifique la ONG con cobertura en todo Ecuador -->
   <script type="application/ld+json">
@@ -274,6 +274,24 @@
                 </button>
               </div>
               <p id="copy-bank-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin: 0.5rem 0 0; color: var(--color-status-ok-text);"></p>
+            </div>
+
+            <div class="bank-box" style="margin-top: 1rem;" aria-label="Cuenta alterna autorizada de la Representante Legal en Banco Pichincha">
+              <span class="pill-badge pill-badge--ok">Canal Alterno · Representante Legal</span>
+              <h3 style="margin: 0.65rem 0 0.25rem;">Banco Pichincha · Cuenta Transaccional</h3>
+              <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
+                Titular: <strong>Carmen Cristina Rivero Reina</strong> · Representante Legal vigente (Oficio <strong>MIES-CZ-2-2024-1145-OF</strong>)
+              </p>
+              <div class="bank-box__row">
+                <span class="bank-box__account">2215471373</span>
+                <button id="btn-copy-pichincha" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="button">
+                  Copiar cuenta
+                </button>
+              </div>
+              <p style="margin: 0.5rem 0 0; font-size: 0.8125rem; color: var(--color-text-muted);">
+                Cuenta habilitada de respaldo y contingencia bancaria bajo control contable del RUC <code>1591727784001</code>. Si tu banco pide el número de cédula de la titular (protegido por LOPDP), solicítalo en un clic por WhatsApp <code>+593 98 528 8465</code> y envíanos tu comprobante.
+              </p>
+              <p id="copy-pichincha-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin: 0.5rem 0 0; color: var(--color-status-ok-text);"></p>
             </div>
 
             <div class="campaign-actions">
@@ -567,6 +585,23 @@
 
             <article class="gateway-card">
               <div class="gateway-card__head">
+                <h3 style="margin: 0;">Banco Pichincha · Cuenta Alterna (Rep. Legal)</h3>
+                <span class="pill-badge pill-badge--ok">Canal Alterno Activo</span>
+              </div>
+              <p style="margin: 0 0 0.5rem; font-size: 0.9375rem; color: var(--color-text-muted);">
+                <strong>Cuenta Transaccional:</strong> <code>2215471373</code> · <strong>Titular:</strong> Carmen Cristina Rivero Reina (Presidenta Nacional y Representante Legal según <code>Oficio MIES-CZ-2-2024-1145-OF</code>).
+              </p>
+              <p style="margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--color-text-muted);">
+                Autorizada como canal rápido desde Banco Pichincha y respaldo ante contingencias de BanEcuador, con registro obligatorio en la contabilidad institucional (RUC <code>1591727784001</code>). Por LOPDP Ecuador, el número de identificación de la titular se entrega bajo solicitud directa por WhatsApp (<code>+593 98 528 8465</code>).
+              </p>
+              <button id="btn-copy-pichincha-donate" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="button">
+                Copiar cuenta 2215471373
+              </button>
+              <span id="copy-pichincha-donate-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin-left: 0.5rem; color: var(--color-status-ok-text);"></span>
+            </article>
+
+            <article class="gateway-card">
+              <div class="gateway-card__head">
                 <h3 style="margin: 0;">Nuvei Ecuador (Paymentez)</h3>
                 <span id="nuvei-status-badge" class="pill-badge">Deshabilitado temporalmente</span>
               </div>
@@ -626,7 +661,7 @@
             </p>
             <ol class="donation-guide-steps">
               <li>
-                <strong>Transferencias dentro de Ecuador:</strong> entra a tu banca web o aplicación → <em>Transferencias</em> → Banco destino: <strong>BanEcuador</strong> · Tipo: <strong>Cuenta corriente</strong> · Número: <code>3001704037</code> · Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <code>1591727784001</code> · Correo: <code>manitosayudan-01@hotmail.com</code>.
+                <strong>Transferencias dentro de Ecuador:</strong> puedes transferir a <strong>BanEcuador</strong> (Cuenta corriente <code>3001704037</code> · Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <code>1591727784001</code>) o, si operas desde <strong>Banco Pichincha</strong>, a la <strong>Cuenta Transaccional <code>2215471373</code></strong> autorizada a nombre de nuestra Presidenta y Representante Legal <strong>Carmen Cristina Rivero Reina</strong> (<code>Oficio MIES-CZ-2-2024-1145-OF</code>). Correo de notificación: <code>manitosayudan-01@hotmail.com</code>.
               </li>
               <li>
                 <strong>Transferencias o remesas desde el exterior:</strong> PayPhone no procesa transferencias bancarias directas ni giros SWIFT (solo cobra con tarjetas internacionales). Si deseas enviar una <strong>transferencia internacional bancaria</strong>, escríbenos antes para entregarte las instrucciones oficiales vigentes de corresponsalía.
@@ -733,6 +768,6 @@
     <div id="gateway-dialog-body" class="dialog-body"></div>
   </dialog>
 
-  <script type="module" src="./js/main.js?v=20261226e"></script>
+  <script type="module" src="./js/main.js?v=20261226f"></script>
 </body>
 </html>

@@ -56,3 +56,11 @@
   2. Crear `respuesta-pago.html` + `js/respuesta-pago.js` sin `#` para `Url de respuesta`, y paralelamente extraer parámetros de `search` y `hash` (`extractPayphoneReturnParams` + `hashchange`) en `js/services/payment-gateways.js` y `js/main.js`.
   3. Actualizar `workers/payphone-confirm-worker.js` para priorizar `https://paymentbox.payphonetodoesposible.com/api/confirm` con respaldo a `button/V2/Confirm`.
 - **Consecuencias**: Tanto retornos antiguos a `#donar?id=...` como retornos nuevos a `respuesta-pago.html?id=...` ejecutan la confirmación automática dentro de los 5 minutos exigidos por PayPhone, manteniendo el `PAYPHONE_TOKEN` aislado en Cloudflare Secrets.
+
+## ADR-009: Cuenta Transaccional Alterna Banco Pichincha (Representante Legal) bajo LOPDP Ecuador e ISO 9001 (2026-12-26)
+- **Contexto**: Para evitar fricciones operativas bancarias y agilizar aportes desde Banco Pichincha, la administración habilitó la Cuenta Transaccional `2215471373` a nombre de la Presidenta Nacional y Representante Legal (`Carmen Cristina Rivero Reina`), adjuntando copia documental para validación interna.
+- **Decisión**:
+  1. Incorporar `secondaryBankTransfer` en `js/config/payments.config.js` y publicarla en `#campana-esmeraldas` y `#donar` como **Canal Alterno — Representante Legal**, citando su respaldo jurídico vigente (`Oficio Nro. MIES-CZ-2-2024-1145-OF`, período `2024–2029`) y el compromiso de reporte contable al RUC `1591727784001`.
+  2. Cumplir estrictamente **ISO/IEC 27001 y LOPDP Ecuador**: no subir al repositorio ni renderizar en HTML público la foto ni los 10 dígitos completos de la cédula o certificado de votación de la titular; orientar a los donantes que requieran el número de identificación para registrar beneficiario al canal oficial WhatsApp `+593 98 528 8465`.
+  3. Unificar la lógica de copia al portapapeles mediante `setupBankCopyButton(buttonId, feedbackId, bankConfig)` en `js/main.js`.
+- **Consecuencias**: Los donantes cuentan con opciones de transferencia tanto en BanEcuador (cuenta jurídica) como en Banco Pichincha (cuenta alterna de la Representante Legal con justificación jurídica transparente), protegiendo la identidad de la titular frente a extracción automatizada y manteniendo integridad tributaria.

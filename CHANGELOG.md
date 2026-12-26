@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.9.0] - 2026-12-26
+### Agregado y Estandarizado (LOPDP / ISO 9001)
+- Incorporada la **Cuenta Transaccional Banco Pichincha `2215471373`** a nombre de la Presidenta Nacional y Representante Legal vigente (`Carmen Cristina Rivero Reina`, según `Oficio MIES-CZ-2-2024-1145-OF`) como canal alterno autorizado de transferencia y respaldo ante contingencias bancarias de BanEcuador, en `js/config/payments.config.js`, `js/main.js` y `index.html` (`#campana-esmeraldas` y `#donar`).
+- Protegidos los datos personales sensibles conforme a **ISO/IEC 27001 y LOPDP Ecuador**: sin publicación de imagen ni número completo de cédula personal en HTML plano; entrega verificada bajo solicitud por WhatsApp oficial `+593 98 528 8465` y trazabilidad contable hacia el RUC `1591727784001`.
+- Registrado el `ADR-009` en `.agents/memory/DECISIONS.md` y actualizado el versionado CDN a `?v=20261226f`.
+
 ## [1.8.0] - 2026-12-26
 ### Agregado y Verificado
 - Incorporada la guía visible paso a paso en `#donar` (`.donation-guides-grid` en `index.html` y `css/layout.css`) explicando cómo habilitar tarjetas de crédito y débito nacionales o internacionales (compras por internet, permisos internacionales y 3D Secure) y cómo realizar transferencias bancarias nacionales (BanEcuador `3001704037`) o solicitar asistencia oficial para transferencias internacionales.

@@ -53,10 +53,13 @@
 | MQA-08 | COMPLETADO | Integrar campaña humanitaria Esmeraldas Nos Necesita y skill `humanitarian-campaign-ux` | `#campana-esmeraldas`, `assets/img/campana-esmeraldas-*.jpg`, copia cuenta BanEcuador, botón compartir WhatsApp, FAQ transparencia y skill en `skills_ia` |
 | MQA-09 | COMPLETADO | Migrar Cajita de Pagos PayPhone a `v2.0`, crear `respuesta-pago.html`, soportar retorno en `hash` y actualizar Worker a `/api/confirm` | `index.html`, `respuesta-pago.html`, `js/respuesta-pago.js`, `js/services/payment-gateways.js`, `js/main.js`, `workers/payphone-confirm-worker.js`; confirmado en vivo con tx `95252297` (`VENTAS WEB`) aprobada sin reverso |
 | MQA-10 | COMPLETADO | Añadir guía pública de habilitación de tarjetas (Ecuador/exterior) y transferencias BanEcuador / solicitud de datos internacionales | `index.html` (`.donation-guides-grid`), `css/layout.css`, `CHANGELOG.md` (`1.8.0`) |
+| MQA-11 | COMPLETADO | Integrar Cuenta Transaccional alterna Banco Pichincha `2215471373` (Representante Legal Carmen Cristina Rivero Reina) con justificación MIES/SRI y protección LOPDP | `js/config/payments.config.js`, `js/main.js`, `index.html`, `CHANGELOG.md` (`1.9.0`), `DECISIONS.md` (`ADR-009`) |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:
   - `Token` Web (`1591727784001`), `StoreId` (`e0434985-57e5-4ff2-aace-61ec6ee7a6e6`), Link Directo (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y Cajita Web `v2.0`: **Integrados y verificados en código**.
-  - **Confirmación `/api/confirm`**: Worker `https://young-lake-d61a.ronaldruales.workers.dev` actualizado en repositorio (`workers/payphone-confirm-worker.js`); requiere pegar/desplegar la versión actualizada en Cloudflare Workers y cambiar `Url de respuesta` en PayPhone Developers a `https://www.manitosqueayudan.org.ec/respuesta-pago.html` (aunque `#donar?id=...` ya también queda soportado).
-- **BanEcuador**: Cuenta corriente `3001704037` activa en portal y campaña Esmeraldas.
+  - **Confirmación `/api/confirm`**: Worker `https://young-lake-d61a.ronaldruales.workers.dev` desplegado en Cloudflare y verificado en producción (`tx 95252297` confirmada sin reverso).
+- **Cuentas Bancarias Activas**:
+  - **BanEcuador**: Cuenta corriente `3001704037` a nombre de `Fundación Manitos Que Ayudan` (RUC `1591727784001`).
+  - **Banco Pichincha (Canal Alterno — Representante Legal)**: Cuenta Transaccional `2215471373` a nombre de `Carmen Cristina Rivero Reina` (`Oficio MIES-CZ-2-2024-1145-OF`), sin exponer cédula completa en HTML por LOPDP.
 - **Nuvei**: **Deshabilitado temporalmente** (`nuvei.enabled: false`) a solicitud del usuario hasta completar credenciales comerciales.
