@@ -34,3 +34,10 @@
 - **Contexto**: La Fundación solicitó eliminar montos sugeridos predeterminados para que cada donante digite libremente su aporte, actualizar el canal telefónico y botón WhatsApp oficial al `+593985288465`, y mostrar en la vista pública de representación únicamente a la Presidenta Nacional.
 - **Decisión**: Vaciar `presetAmountsUsd`, iniciar el monto en `0` con validación accesible (`>= $1.00 USD`) y foco automático al campo si está vacío, implementar `.btn-whatsapp` en verde `#15803d` (contraste >= 5.1:1 WCAG 2.2 AA) apuntando a `https://wa.me/593985288465`, y limitar la tabla pública de representación a Carmen Cristina Rivero Reina manteniendo los PDFs oficiales como respaldo documental.
 - **Consecuencias**: Experiencia directa sin montos impuestos, contacto inmediato por WhatsApp conforme a accesibilidad y menor exposición de datos personales de terceros en HTML plano (ISO/IEC 27001 / LOPDP).
+
+## ADR-006: Confirmación V2/Confirm de PayPhone Cajita Web mediante Cloudflare Worker Gratuito
+- **Estado**: Aceptado
+- **Fecha**: 2026-12-26
+- **Contexto**: En pruebas reales en PayPhone Business (`Cobros e-commerce`), las transacciones realizadas mediante la Cajita Web fueron reversadas automáticamente a los 5 minutos (`Tx: 95223025`, `Tx: 95222818`) por no contar aún con una llamada servidor-a-servidor a `api/button/V2/Confirm`, mientras que los `Cobros directos` (`ppls.me`) aprobaron inmediatamente.
+- **Decisión**: Incorporar `workers/payphone-confirm-worker.js` para desplegar en Cloudflare Workers utilizando el secreto privado `PAYPHONE_TOKEN` y CORS restringido a `https://www.manitosqueayudan.org.ec`, conectado al manejador de retorno en `js/main.js` y `js/services/payment-gateways.js`.
+- **Consecuencias**: Se eliminan los reversos automáticos en la Cajita Web manteniendo GitHub Pages como alojamiento estático gratuito y sin exponer llaves en el repositorio público.

@@ -18,7 +18,9 @@
 - **Misión literal (`1186257.jpg`)**: *"Apoyar a todos nuestros guerreros, quienes presentan enfermedades catastróficas y discapacidades, para que puedan desarrollarse dentro de un ámbito integral y de esta manera mejorar sus condiciones de vida."*
 - **Proyecto Social (`proyecto.jpg`)**: Centro del Día "Manitos que Ayudan" con 8 áreas: Psicología, Talleres, Clases para Niños, Centro Diurno, Piscina, Comedor, Espacio de Terapia Física y Bienestar & Ayuda.
 - **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`, público).
-- **Sitio Web Publicado (GitHub Pages)**: `https://ronaldruales.github.io/fundacion_manitos/` (`HTTP 200` verificado).
+- **Sitio Web Publicado (Dominio Propio)**: `https://www.manitosqueayudan.org.ec/` (`HTTP 200` activo vía GitHub Pages + Cloudflare DNS).
+- **Pago Directo PayPhone Verificado**: Cobros directos (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y cobros app PayPhone aprobados en producción (`$1.94 USD` de saldo real confirmado en reporte PayPhone Business).
+- **Diagnóstico Cobros e-commerce (Cajita Web)**: Las transacciones `Tx: 95223025` y `Tx: 95222818` fueron reversadas automáticamente por PayPhone tras 5 minutos por faltar el endpoint backend `V2/Confirm`. Se añadió `workers/payphone-confirm-worker.js` para resolverlo gratuitamente en Cloudflare Workers.
 
 ## 2. Inventario de Activos Reales
 - `assets/img/logo-fundacion.jpg` <- `logo.jpg` (1440x1440)
@@ -45,13 +47,13 @@
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
-| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | PayPhone configurado en modalidad dual (`StoreId` `e0434985-57e5-4ff2-aace-61ec6ee7a6e6`, `Token` Web y Link Directo `https://ppls.me/a06js4HRicPmoVQQEA964Q`); pendiente solo Nuvei y endpoint opcional `V2/Confirm` para Cajita Web |
+| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Link Directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) operativo con cobros aprobados en producción; añadido `workers/payphone-confirm-worker.js` y cliente `V2/Confirm` para evitar reversos en Cajita Web; pendiente desplegar URL del Worker en `confirmEndpoint` y credenciales de Nuvei |
 | MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
 - **PayPhone**:
   - `Token` de aplicación Web (`1591727784001`): **Integrado**.
-  - `StoreId` de tienda (`Fundacion Manitos Que Ayudan` — Av. 15 de Noviembre y Calle Tena, Sector Centro, Tena): **`e0434985-57e5-4ff2-aace-61ec6ee7a6e6` Integrado**.
-  - Link directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`): **Integrado** (operativo sin backend).
-  - **Nota operativa**: Si se recauda mediante la Cajita Web embebida, requiere agregar un probador para pruebas y conectar un endpoint backend seguro (`V2/Confirm`) dentro de 5 minutos para no reversar cobros.
+  - `StoreId` de tienda (`Fundacion Manitos Que Ayudan`): **`e0434985-57e5-4ff2-aace-61ec6ee7a6e6` Integrado**.
+  - Link directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`): **Integrado y probado con aprobación real**.
+  - **Pendiente para Cajita Web sin reversos**: desplegar `workers/payphone-confirm-worker.js` en Cloudflare Workers con secreto `PAYPHONE_TOKEN` y copiar la URL resultante en `confirmEndpoint` dentro de `js/config/payments.config.js` (además de actualizar en PayPhone Developers `Dominio web` = `https://www.manitosqueayudan.org.ec` y `Url de respuesta` = `https://www.manitosqueayudan.org.ec/#donar`).
 - **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).

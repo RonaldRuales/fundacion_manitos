@@ -12,6 +12,7 @@ import {
 } from "./data/foundation-data.js";
 import { PAYMENTS_CONFIG } from "./config/payments.config.js";
 import {
+  confirmPayphoneTransaction,
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
@@ -490,7 +491,7 @@ function destroyActivePayphoneBox() {
   state.activePayphoneBox = null;
 }
 
-function checkPayphoneReturnParams() {
+async function checkPayphoneReturnParams() {
   const params = new URLSearchParams(window.location.search);
   const txId = params.get("id");
   const clientTxId = params.get("clientTransactionId");
@@ -499,20 +500,57 @@ function checkPayphoneReturnParams() {
   if (!statusBox) return;
 
   statusBox.replaceChildren();
-  const strong = el("strong", "", "Retorno recibido desde PayPhone: ");
-  statusBox.appendChild(strong);
+  statusBox.appendChild(el("strong", "", "Retorno recibido desde PayPhone: "));
   statusBox.appendChild(
     document.createTextNode(
       `ID transacción: ${txId || "N/D"} · Referencia: ${clientTxId || "N/D"}. `
     )
   );
+
   const confirmUrl = PAYMENTS_CONFIG.payphone.cajita.confirmEndpoint;
   if (!isSafeHttpsUrl(confirmUrl)) {
     statusBox.appendChild(
       document.createTextNode(
-        "Para validar y consolidar pagos de la Cajita Web dentro de los 5 minutos reglamentarios, conecta el endpoint seguro de confirmación (V2/Confirm) en servidor."
+        "Falta conectar el endpoint seguro de confirmación (V2/Confirm) para evitar reversos automáticos después de 5 minutos."
       )
     );
+    return;
+  }
+
+  statusBox.appendChild(document.createTextNode("Confirmando pago con PayPhone..."));
+  const result = await confirmPayphoneTransaction({
+    confirmEndpoint: confirmUrl,
+    id: txId,
+    clientTransactionId: clientTxId
+  });
+
+  statusBox.replaceChildren();
+  if (result.status === "APPROVED") {
+    const amountUsd =
+      typeof result.data?.amount === "number"
+        ? ` por $${(result.data.amount / 100).toFixed(2)} USD`
+        : "";
+    const authCode = result.data?.authorizationCode
+      ? ` · Autorización: ${result.data.authorizationCode}`
+      : "";
+    statusBox.appendChild(
+      el("strong", "", `Donación confirmada en PayPhone${amountUsd}: `)
+    );
+    statusBox.appendChild(
+      document.createTextNode(
+        `Transacción ${txId} (${clientTxId})${authCode}. ¡Muchas gracias por tu aporte!`
+      )
+    );
+  } else if (result.status === "NOT_APPROVED") {
+    statusBox.appendChild(el("strong", "", "Estado reportado por PayPhone: "));
+    statusBox.appendChild(
+      document.createTextNode(
+        `${result.data?.transactionStatus || "No aprobada"} (${result.data?.message || `ID ${txId}`}).`
+      )
+    );
+  } else {
+    statusBox.appendChild(el("strong", "", "Aviso de confirmación PayPhone: "));
+    statusBox.appendChild(document.createTextNode(result.message));
   }
 }
 
@@ -650,6 +688,16 @@ function handleGatewayClick(gateway, mode = "auto") {
         `Referencia de transacción: ${result.payload.clientTransactionId} · Base sin IVA (0%): ${formattedUsd}.`
       );
       dialogBody.appendChild(metaNote);
+
+      if (!isSafeHttpsUrl(result.confirmEndpoint)) {
+        dialogBody.appendChild(
+          el(
+            "p",
+            "gateway-meta-note",
+            "Aviso técnico: aún falta enlazar el Cloudflare Worker de confirmación (V2/Confirm) para evitar reversos automáticos después de 5 minutos. Si deseas donar hoy con aprobación inmediata sin reverso, puedes usar también el botón 'Link Directo de Donación PayPhone'."
+          )
+        );
+      }
 
       loadPayphoneBoxSdk()
         .then((PPaymentButtonBox) => {

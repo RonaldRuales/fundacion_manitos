@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.3.1] - 2026-12-26
+### Agregado
+- Añadido `workers/payphone-confirm-worker.js` para ejecutar la confirmación obligatoria `POST api/button/V2/Confirm` de PayPhone Cajita Web desde Cloudflare Workers sin exponer secretos en GitHub (ISO/IEC 27001).
+- Implementado `confirmPayphoneTransaction` en `js/services/payment-gateways.js` y consumo automático en `js/main.js` al recibir `?id=...&clientTransactionId=...` en la URL de retorno `#donar`, mostrando únicamente el estado real devuelto por PayPhone.
+
 ## [1.3.0] - 2026-12-16
 ### Actualizado (SEO Nacional y Datos Estructurados)
 - Actualizadas las etiquetas `<head>` de `index.html` con enfoque nacional en Ecuador: `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, Open Graph (`og:*` con `es_EC` e imagen real `assets/img/galeria-08-jornada-maqueta-centro-dia.jpg`) y tarjetas de Twitter.

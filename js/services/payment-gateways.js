@@ -249,3 +249,63 @@ export function prepareGatewayDonation({
     message: "Pasarela de pago no reconocida."
   };
 }
+
+/**
+ * Envía la confirmación real al endpoint seguro configurado para PayPhone V2/Confirm.
+ * @param {{ confirmEndpoint: string, id: string|number, clientTransactionId: string }} params
+ */
+export async function confirmPayphoneTransaction({
+  confirmEndpoint,
+  id,
+  clientTransactionId
+}) {
+  if (!isSafeHttpsUrl(confirmEndpoint)) {
+    return {
+      status: "CONFIRM_ENDPOINT_MISSING",
+      message:
+        "Falta configurar el endpoint seguro HTTPS (Cloudflare Worker) para confirmar V2/Confirm dentro de los 5 minutos."
+    };
+  }
+
+  const numericId = Number(id);
+  const txRef = String(clientTransactionId || "").trim();
+  if (!Number.isInteger(numericId) || numericId <= 0 || !txRef) {
+    return {
+      status: "INVALID_PARAMS",
+      message: "Parámetros de retorno de PayPhone incompletos para confirmar la transacción."
+    };
+  }
+
+  try {
+    const response = await fetch(confirmEndpoint.trim(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: numericId,
+        clientTxId: txRef
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return {
+        status: "CONFIRM_ERROR",
+        message:
+          data?.message ||
+          data?.error ||
+          `PayPhone devolvió código HTTP ${response.status} al confirmar.`,
+        data
+      };
+    }
+
+    const approved = data?.statusCode === 3 || data?.transactionStatus === "Approved";
+    return {
+      status: approved ? "APPROVED" : "NOT_APPROVED",
+      data
+    };
+  } catch {
+    return {
+      status: "NETWORK_ERROR",
+      message: "No se pudo contactar con el servidor de confirmación de PayPhone."
+    };
+  }
+}
