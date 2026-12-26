@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.7.1] - 2026-12-26
+### Corregido y Verificado en Producción
+- Añadido versionado de caché (`?v=20261226c`) en los enlaces CSS y módulos JavaScript de `index.html`, `respuesta-pago.html`, `js/main.js` y `js/respuesta-pago.js` para invalidar de inmediato la caché de borde en Cloudflare CDN y evitar mezclas con archivos `v1.1` previos.
+
 ## [1.7.0] - 2026-12-26
 ### Corregido y Actualizado (Cajita de Pagos PayPhone v2.0)
 - Diagnosticada la causa raíz de los reversos automáticos a los 5–12 minutos en `VENTAS WEB` (`95249140`, `95248889`, `95247988`, `95246537`): la `Url de respuesta` terminada en `#donar` dejaba `?id=...&clientTransactionId=...` dentro de `window.location.hash` en vez de `window.location.search`, además del uso previo del script `v1.1` y de `/api/button/V2/Confirm`.
