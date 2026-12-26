@@ -47,7 +47,7 @@
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
-| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Link Directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) operativo con cobros aprobados en producción; añadido `workers/payphone-confirm-worker.js` y cliente `V2/Confirm` para evitar reversos en Cajita Web; pendiente desplegar URL del Worker en `confirmEndpoint` y credenciales de Nuvei |
+| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Link Directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) operativo; Cloudflare Worker `https://young-lake-d61a.ronaldruales.workers.dev` desplegado y conectado en `confirmEndpoint` (pendiente guardar secreto `PAYPHONE_TOKEN` en Cloudflare y actualizar URL de respuesta en PayPhone Developers) y credenciales de Nuvei |
 | MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
 
 ## 4. Integraciones Pendientes de Datos del Comercio
@@ -55,5 +55,6 @@
   - `Token` de aplicación Web (`1591727784001`): **Integrado**.
   - `StoreId` de tienda (`Fundacion Manitos Que Ayudan`): **`e0434985-57e5-4ff2-aace-61ec6ee7a6e6` Integrado**.
   - Link directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`): **Integrado y probado con aprobación real**.
-  - **Pendiente para Cajita Web sin reversos**: desplegar `workers/payphone-confirm-worker.js` en Cloudflare Workers con secreto `PAYPHONE_TOKEN` y copiar la URL resultante en `confirmEndpoint` dentro de `js/config/payments.config.js` (además de actualizar en PayPhone Developers `Dominio web` = `https://www.manitosqueayudan.org.ec` y `Url de respuesta` = `https://www.manitosqueayudan.org.ec/#donar`).
+  - Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev`): **Código desplegado y conectado en `confirmEndpoint`**.
+  - **Pendiente final en paneles externos**: guardar el secreto `PAYPHONE_TOKEN` en Cloudflare Workers (`Settings → Variables and Secrets`) y actualizar en PayPhone Developers `Dominio web` = `https://www.manitosqueayudan.org.ec` y `Url de respuesta` = `https://www.manitosqueayudan.org.ec/#donar`.
 - **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).

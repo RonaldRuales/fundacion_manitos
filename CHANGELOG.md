@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.3.2] - 2026-12-26
+### Configurado
+- Conectada la URL de producción del Cloudflare Worker (`https://young-lake-d61a.ronaldruales.workers.dev`) en `confirmEndpoint` dentro de `js/config/payments.config.js` para confirmar automáticamente los pagos de **PayPhone Cajita Web** (`V2/Confirm`).
+
 ## [1.3.1] - 2026-12-26
 ### Agregado
 - Añadido `workers/payphone-confirm-worker.js` para ejecutar la confirmación obligatoria `POST api/button/V2/Confirm` de PayPhone Cajita Web desde Cloudflare Workers sin exponer secretos en GitHub (ISO/IEC 27001).

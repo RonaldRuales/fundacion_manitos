@@ -35,7 +35,7 @@ export const PAYMENTS_CONFIG = {
       publicToken:
         "uh5Cv6rE4eaPkx2nh-OYSzJz92xGBH9P7jsXDZuoicNcoGtmdigbfvKI-LWvVVAXpuUimIqdG7pZqv0GYuCCNyw1YkVEeLKEorWV_3tef2VLv2QN9VTDoLjp7DfPl7YMVltcQJpU5Jol_L1mNZrYIPjp7z3YkDHy7fZ6Qg8Ph-N-G-gS3OG6YO2IVyijgPQ-oQw8BaWPEgo_E4hNjuYFsL97OhPpDgsiDytvCkDd_UspIHFLLckoK-cse8I9V2-7RstxnTVU5R7R3v6I2eYd4dynd4PFXbny4p6V2BSpd5B7EnKF-do7zOTbX1amw4D_q9UnDw",
       referencePrefix: "MQA-PP",
-      confirmEndpoint: "" // Opcional: endpoint backend seguro para POST api/button/V2/Confirm
+      confirmEndpoint: "https://young-lake-d61a.ronaldruales.workers.dev"
     }
   },
   nuvei: {
