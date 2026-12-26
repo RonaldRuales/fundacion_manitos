@@ -78,9 +78,11 @@ export function getGatewayCapabilities(overrides = {}) {
     payphoneMissingCajita.push("Token público de la aplicación Web en PayPhone Developers");
   }
 
+  const nuveiEnabled = PAYMENTS_CONFIG.nuvei.enabled !== false;
   const nuveiReady =
-    isSafeHttpsUrl(nuveiLink) ||
-    Boolean(nvCheckout.appCode && isSafeHttpsUrl(nvCheckout.sessionEndpoint));
+    nuveiEnabled &&
+    (isSafeHttpsUrl(nuveiLink) ||
+      Boolean(nvCheckout.appCode && isSafeHttpsUrl(nvCheckout.sessionEndpoint)));
 
   return {
     payphone: {
@@ -101,12 +103,15 @@ export function getGatewayCapabilities(overrides = {}) {
       missingCajitaFields: payphoneMissingCajita
     },
     nuvei: {
+      enabled: nuveiEnabled,
       ready: nuveiReady,
-      mode: isSafeHttpsUrl(nuveiLink)
-        ? "link"
-        : nvCheckout.appCode && isSafeHttpsUrl(nvCheckout.sessionEndpoint)
-          ? "checkout"
-          : "unconfigured",
+      mode: !nuveiEnabled
+        ? "disabled"
+        : isSafeHttpsUrl(nuveiLink)
+          ? "link"
+          : nvCheckout.appCode && isSafeHttpsUrl(nvCheckout.sessionEndpoint)
+            ? "checkout"
+            : "unconfigured",
       missingFields: [
         "Enlace de pago directo HTTPS generado desde el portal Nuvei Ecuador",
         "o Código de Aplicación (App Code) más servidor seguro para firmar el token (la llave privada nunca se expone en el navegador)"
@@ -206,6 +211,15 @@ export function prepareGatewayDonation({
   }
 
   if (gateway === "nuvei") {
+    if (!caps.nuvei.enabled) {
+      return {
+        status: "DISABLED",
+        gatewayName: "Nuvei Ecuador",
+        message:
+          "El botón de Nuvei está temporalmente deshabilitado. Puedes realizar tu aporte ahora mismo mediante PayPhone o transferencia oficial a BanEcuador."
+      };
+    }
+
     const directUrl = overrides.nuveiLink || PAYMENTS_CONFIG.nuvei.linkToPayUrl;
     if (isSafeHttpsUrl(directUrl)) {
       return {

@@ -1,4 +1,5 @@
 import {
+  ESMERALDAS_CAMPAIGN,
   FOUNDATION_INFO,
   MISSION_AND_VISION,
   PRESIDENT_BIO,
@@ -390,21 +391,123 @@ function renderDonationControls() {
   refreshGatewayBadges();
 }
 
+function setupBankCopyButton(buttonId, feedbackId) {
+  const btn = document.getElementById(buttonId);
+  const feedback = document.getElementById(feedbackId);
+  const accountNumber = PAYMENTS_CONFIG.bankTransfer?.accountNumber;
+  if (!btn || !accountNumber) return;
+
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      if (feedback) {
+        feedback.textContent = `Cuenta BanEcuador ${accountNumber} copiada.`;
+      }
+    } catch {
+      if (feedback) {
+        feedback.textContent = `Cuenta corriente BanEcuador: ${accountNumber}`;
+      }
+    }
+  });
+}
+
+function renderEsmeraldasCampaign() {
+  const eyebrow = document.getElementById("campaign-eyebrow");
+  const lead = document.getElementById("campaign-lead");
+  const foodList = document.getElementById("campaign-food-list");
+  const essentialsList = document.getElementById("campaign-essentials-list");
+  const postersEl = document.getElementById("campaign-posters");
+  const faqsEl = document.getElementById("campaign-faqs");
+  const donateCta = document.getElementById("btn-campaign-donate");
+
+  if (eyebrow) eyebrow.textContent = ESMERALDAS_CAMPAIGN.eyebrow;
+  if (lead) lead.textContent = ESMERALDAS_CAMPAIGN.lead;
+
+  if (foodList) {
+    foodList.replaceChildren();
+    ESMERALDAS_CAMPAIGN.foodItems.forEach((item) => {
+      foodList.appendChild(el("li", "", item));
+    });
+  }
+
+  if (essentialsList) {
+    essentialsList.replaceChildren();
+    ESMERALDAS_CAMPAIGN.essentialsItems.forEach((item) => {
+      essentialsList.appendChild(el("li", "", item));
+    });
+  }
+
+  if (postersEl) {
+    postersEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.posters.forEach((poster) => {
+      const card = el("article", "campaign-poster-card");
+      const btn = el("button", "campaign-poster-card__btn");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Ampliar afiche: ${poster.title}`);
+
+      const img = document.createElement("img");
+      img.className = "campaign-poster-card__img";
+      img.src = poster.src;
+      img.alt = `${poster.title} — ${poster.desc}`;
+      img.width = poster.width;
+      img.height = poster.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      btn.appendChild(img);
+      btn.addEventListener("click", () => openSingleLightbox(poster));
+
+      card.appendChild(btn);
+      card.appendChild(el("p", "campaign-poster-card__cap", poster.title));
+      postersEl.appendChild(card);
+    });
+  }
+
+  if (faqsEl) {
+    faqsEl.replaceChildren();
+    ESMERALDAS_CAMPAIGN.faqs.forEach((faq) => {
+      const details = el("details", "faq-item");
+      details.appendChild(el("summary", "", faq.question));
+      details.appendChild(el("p", "", faq.answer));
+      faqsEl.appendChild(details);
+    });
+  }
+
+  if (donateCta) {
+    donateCta.addEventListener("click", () => {
+      const purposeSelect = document.getElementById("donation-purpose");
+      if (purposeSelect) {
+        purposeSelect.value = ESMERALDAS_CAMPAIGN.purposeLabel;
+        state.selectedPurpose = purposeSelect.value;
+      }
+      document.getElementById("donar")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("custom-amount")?.focus({ preventScroll: true });
+    });
+  }
+
+  setupBankCopyButton("btn-copy-bank", "copy-bank-feedback");
+  setupBankCopyButton("btn-copy-bank-donate", "copy-bank-donate-feedback");
+}
+
 function updateDonateButtonLabels() {
   const amountText =
     state.selectedAmount >= 1 ? `$${state.selectedAmount.toFixed(2)} USD` : "USD";
   const ppLabel = document.getElementById("btn-payphone-amount");
   const ppLinkLabel = document.getElementById("btn-payphone-link-amount");
   const nvLabel = document.getElementById("btn-nuvei-amount");
+  const caps = getGatewayCapabilities(state.sessionOverrides);
   if (ppLabel) ppLabel.textContent = amountText;
   if (ppLinkLabel) ppLinkLabel.textContent = amountText;
-  if (nvLabel) nvLabel.textContent = amountText;
+  if (nvLabel) {
+    nvLabel.textContent = caps.nuvei.enabled ? amountText : "Inactivo";
+  }
 }
 
 function refreshGatewayBadges() {
   const caps = getGatewayCapabilities(state.sessionOverrides);
   const ppBadge = document.getElementById("payphone-status-badge");
   const nvBadge = document.getElementById("nuvei-status-badge");
+  const nvBtn = document.getElementById("btn-donate-nuvei");
 
   if (ppBadge) {
     if (caps.payphone.mode === "dual") {
@@ -426,12 +529,23 @@ function refreshGatewayBadges() {
   }
 
   if (nvBadge) {
-    nvBadge.textContent = caps.nuvei.ready
-      ? "Enlace / Credencial Activa"
-      : "Listo para enlazar credenciales";
-    nvBadge.className = caps.nuvei.ready
-      ? "pill-badge pill-badge--ok"
-      : "pill-badge";
+    if (!caps.nuvei.enabled) {
+      nvBadge.textContent = "Deshabilitado temporalmente";
+      nvBadge.className = "pill-badge";
+    } else {
+      nvBadge.textContent = caps.nuvei.ready
+        ? "Enlace / Credencial Activa"
+        : "Listo para enlazar credenciales";
+      nvBadge.className = caps.nuvei.ready
+        ? "pill-badge pill-badge--ok"
+        : "pill-badge";
+    }
+  }
+
+  if (nvBtn) {
+    nvBtn.disabled = !caps.nuvei.enabled;
+    nvBtn.setAttribute("aria-disabled", String(!caps.nuvei.enabled));
+    nvBtn.classList.toggle("btn-donate-2d--disabled", !caps.nuvei.enabled);
   }
 }
 
@@ -614,6 +728,11 @@ function handleGatewayClick(gateway, mode = "auto") {
   const dialogTitle = document.getElementById("gateway-dialog-title");
   const dialogBody = document.getElementById("gateway-dialog-body");
 
+  if (result.status === "DISABLED") {
+    if (statusBox) statusBox.textContent = result.message;
+    return;
+  }
+
   if (result.status === "INVALID_AMOUNT") {
     if (statusBox) statusBox.textContent = result.message;
     document.getElementById("custom-amount")?.focus();
@@ -736,6 +855,7 @@ function setupGatewayDialog() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileNav();
+  renderEsmeraldasCampaign();
   renderMissionAndActivities();
   renderPresidentAndBoard();
   renderTimelineAndProject();

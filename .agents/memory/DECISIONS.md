@@ -41,3 +41,10 @@
 - **Contexto**: En pruebas reales en PayPhone Business (`Cobros e-commerce`), las transacciones realizadas mediante la Cajita Web fueron reversadas automáticamente a los 5 minutos (`Tx: 95223025`, `Tx: 95222818`) por no contar aún con una llamada servidor-a-servidor a `api/button/V2/Confirm`, mientras que los `Cobros directos` (`ppls.me`) aprobaron inmediatamente.
 - **Decisión**: Incorporar `workers/payphone-confirm-worker.js` para desplegar en Cloudflare Workers utilizando el secreto privado `PAYPHONE_TOKEN` y CORS restringido a `https://www.manitosqueayudan.org.ec`, conectado al manejador de retorno en `js/main.js` y `js/services/payment-gateways.js`.
 - **Consecuencias**: Se eliminan los reversos automáticos en la Cajita Web manteniendo GitHub Pages como alojamiento estático gratuito y sin exponer llaves en el repositorio público.
+
+## ADR-007: Campaña Humanitaria Esmeraldas Nos Necesita y Desactivación Temporal de Nuvei
+- **Estado**: Aceptado
+- **Fecha**: 2026-12-26
+- **Contexto**: Se requiere lanzar la campaña solidaria de emergencia invernal para Esmeraldas maximizando conversiones reales desde $1.00 USD con cero datos inventados, y deshabilitar temporalmente el botón de Nuvei mientras solo opera PayPhone y BanEcuador.
+- **Decisión**: Incorporar la sección `#campana-esmeraldas` en la parte superior tras la portada con los 3 afiches oficiales reales (`assets/img/campana-esmeraldas-*.jpg`), desglose tangible de víveres/aseo, copia en un clic de BanEcuador (`3001704037`), preselección directa de campaña hacia `#donar`, botón de compartición en WhatsApp, FAQ de respaldo institucional y la skill `humanitarian-campaign-ux`; asimismo deshabilitar Nuvei mediante `nuvei.enabled: false` con estado transparente en UI.
+- **Consecuencias**: Menor fricción para donantes en emergencia manteniendo estricto cumplimiento ISO 9001, WCAG 2.2 AA e ISO/IEC 27001.

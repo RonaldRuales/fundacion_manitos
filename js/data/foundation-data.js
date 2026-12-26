@@ -330,3 +330,63 @@ export const ISO_COMPLIANCE_ITEMS = [
     detail: "Cada afirmación, fecha y registro enlaza con los documentos oficiales PDF del MIES y del SRI sin métricas simuladas."
   }
 ];
+
+export const ESMERALDAS_CAMPAIGN = {
+  eyebrow: "Campaña Humanitaria Activa · Emergencia Invernal",
+  title: "Esmeraldas Nos Necesita: Ayuda Urgente a Familias Damnificadas",
+  lead: "La etapa invernal ha provocado daños terribles en Esmeraldas: 17 fallecidos y cientos de familias damnificadas. Un dólar tuyo, sumado al de otros, puede llevar agua y alimentos a una familia.",
+  purposeLabel: "Campaña Humanitaria: Esmeraldas Nos Necesita (Inundaciones)",
+  foodItems: [
+    "Arroz, lentejas y fréjol",
+    "Aceite, mantequilla y avena",
+    "Harinas para coladas y máchica",
+    "Fideo, atún y sardinas",
+    "Azúcar, sal, leche, galletas y café",
+    "Agua y alimentos enlatados (cualquier tipo)"
+  ],
+  essentialsItems: [
+    "Pasta de dientes, cepillos dentales y jabón de olor",
+    "Toallas sanitarias y pañales para niños y adultos",
+    "Leche de fórmula para lactantes",
+    "Ropa, sábanas, cobijas y calzado en buen estado",
+    "Toallas, colchones, almohadas y juguetes",
+    "Repelente para mosquitos"
+  ],
+  posters: [
+    {
+      title: "Lista oficial de alimentos y primera necesidad",
+      desc: "Detalle completo de víveres, artículos de aseo y enseres urgentes para Esmeraldas.",
+      src: "./assets/img/campana-esmeraldas-alimentos-aseo.jpg",
+      width: 864,
+      height: 1152
+    },
+    {
+      title: "Dona desde $1 USD — Familias afectadas por inundaciones",
+      desc: "Afiche de campaña solidaria Esmeraldas Nos Necesita (gráfica con imagen ilustrativa oficial de campaña).",
+      src: "./assets/img/campana-esmeraldas-que-donar.jpg",
+      width: 1122,
+      height: 1402
+    },
+    {
+      title: "Un dólar tuyo lleva agua y alimentos a una familia",
+      desc: "Llamado comunitario de aporte solidario desde $1 USD (gráfica con imagen ilustrativa oficial de campaña).",
+      src: "./assets/img/campana-esmeraldas-dona-1-dolar.jpg",
+      width: 1122,
+      height: 1402
+    }
+  ],
+  faqs: [
+    {
+      question: "¿Quién respalda y administra los aportes de esta campaña?",
+      answer: "Fundación Manitos Que Ayudan (RUC 1591727784001, Personería Jurídica MIES Res. Nro. 0007-2019-CZ-2-DDT-MIES). Todos los depósitos van directamente a la cuenta corriente institucional BanEcuador 3001704037 o mediante PayPhone."
+    },
+    {
+      question: "¿Puedo donar desde $1.00 USD sin suscripciones?",
+      answer: "Sí. Toda donación en línea es voluntaria y de monto libre desde $1.00 USD mediante PayPhone (Cajita Web o Link Directo), sin cobros recurrentes ocultos ni registro obligatorio."
+    },
+    {
+      question: "¿Cómo coordino la entrega de víveres, ropa o envío mi comprobante?",
+      answer: "Escríbenos directamente por WhatsApp oficial al +593 98 528 8465 para coordinar puntos de recepción, donaciones en especie o confirmar tu transferencia BanEcuador."
+    }
+  ]
+};

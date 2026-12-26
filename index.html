@@ -121,6 +121,7 @@
 
       <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
         <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#campana-esmeraldas">Esmeraldas</a></li>
           <li><a class="site-nav__link" href="#mision-vision">Misión y Visión</a></li>
           <li><a class="site-nav__link" href="#presidenta">Presidenta</a></li>
           <li><a class="site-nav__link" href="#proyecto">Centro del Día</a></li>
@@ -157,8 +158,8 @@
 
           <div class="hero__actions">
             <a class="btn-donate-2d" href="#donar">
-              <span>Donar con PayPhone / Nuvei</span>
-              <span class="btn-donate-2d__tag">USD</span>
+              <span>Donar con PayPhone</span>
+              <span class="btn-donate-2d__tag">Desde $1 USD</span>
             </a>
             <a class="btn-whatsapp" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
               <svg class="btn-whatsapp__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -166,7 +167,7 @@
               </svg>
               <span>WhatsApp</span>
             </a>
-            <a class="btn-secondary" href="#documentos">Ver Respaldo Legal (PDF)</a>
+            <a class="btn-secondary" href="#campana-esmeraldas">Emergencia Esmeraldas</a>
           </div>
 
           <div class="hero__facts" aria-label="Datos oficiales verificados">
@@ -199,6 +200,76 @@
             Registro real de jornada solidaria: comunidad, equipo de voluntariado, Presidenta Carmen Cristina Rivero Reina y maqueta física del Centro del Día Manitos que Ayudan.
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- Campaña Humanitaria Esmeraldas Nos Necesita -->
+    <section id="campana-esmeraldas" class="section campaign-section" aria-labelledby="campaign-heading">
+      <div class="container">
+        <header class="section__header">
+          <span id="campaign-eyebrow" class="section__eyebrow">Campaña Humanitaria Activa · Emergencia Invernal</span>
+          <h2 id="campaign-heading" class="section__title">Esmeraldas Nos Necesita: Ayuda Urgente a Familias Damnificadas</h2>
+          <p id="campaign-lead" class="section__lead"></p>
+        </header>
+
+        <div class="campaign-grid">
+          <div>
+            <div class="campaign-needs">
+              <article class="card card--accent-red">
+                <h3 class="card__title">Alimentos Urgentes</h3>
+                <ul id="campaign-food-list" class="campaign-list"></ul>
+              </article>
+
+              <article class="card card--accent-blue">
+                <h3 class="card__title">Aseo y Primera Necesidad</h3>
+                <ul id="campaign-essentials-list" class="campaign-list"></ul>
+              </article>
+            </div>
+
+            <div class="bank-box" aria-label="Datos oficiales para transferencia o depósito">
+              <span class="pill-badge pill-badge--ok">Cuenta Oficial Verificada</span>
+              <h3 style="margin: 0.65rem 0 0.25rem;">BanEcuador · Cuenta Corriente</h3>
+              <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
+                Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <strong>1591727784001</strong>
+              </p>
+              <div class="bank-box__row">
+                <span class="bank-box__account">3001704037</span>
+                <button id="btn-copy-bank" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="button">
+                  Copiar cuenta
+                </button>
+              </div>
+              <p id="copy-bank-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin: 0.5rem 0 0; color: var(--color-status-ok-text);"></p>
+            </div>
+
+            <div class="campaign-actions">
+              <button id="btn-campaign-donate" class="btn-donate-2d" type="button">
+                <span>Donar desde $1 USD (PayPhone)</span>
+                <span class="btn-donate-2d__tag">Esmeraldas</span>
+              </button>
+              <a
+                class="btn-whatsapp"
+                href="https://wa.me/593985288465?text=Hola%2C%20deseo%20coordinar%20una%20donaci%C3%B3n%20para%20la%20campa%C3%B1a%20Esmeraldas%20Nos%20Necesita"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Coordinar entrega por WhatsApp</span>
+              </a>
+              <a
+                class="btn-secondary"
+                href="https://wa.me/?text=Esmeraldas%20nos%20necesita.%20Apoya%20desde%20%241%20USD%20a%20las%20familias%20damnificadas%20con%20Fundaci%C3%B3n%20Manitos%20Que%20Ayudan%3A%20https%3A%2F%2Fwww.manitosqueayudan.org.ec%2F%23campana-esmeraldas"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Compartir campaña</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div id="campaign-posters" class="campaign-posters" aria-label="Afiches oficiales de la campaña Esmeraldas Nos Necesita"></div>
+            <div id="campaign-faqs" class="faq-list" aria-label="Preguntas frecuentes de transparencia antes de donar"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -376,14 +447,14 @@
       </div>
     </section>
 
-    <!-- Portal de Donaciones (Botones Azules 2D PayPhone & Nuvei) -->
+    <!-- Portal de Donaciones (PayPhone activo y BanEcuador) -->
     <section id="donar" class="section section--muted" aria-labelledby="donate-heading">
       <div class="container">
         <header class="section__header">
           <span class="section__eyebrow">Canal Solidario Nacional · Ecuador (USD)</span>
-          <h2 id="donate-heading" class="section__title">Donaciones para Personas con Discapacidad y Enfermedades Catastróficas en Ecuador</h2>
+          <h2 id="donate-heading" class="section__title">Donaciones para Personas con Discapacidad, Enfermedades Catastróficas y Esmeraldas</h2>
           <p class="section__lead">
-            Realiza donaciones para personas con discapacidad en Ecuador y apoya nuestros programas de ayuda mediante botones azules 2D para <strong>PayPhone</strong> y <strong>Nuvei Ecuador</strong>, con validación de monto en dólares (USD) y transparencia total sin transacciones simuladas.
+            Aporta desde <strong>$1.00 USD</strong> mediante los botones azules 2D de <strong>PayPhone Ecuador</strong> o transferencia directa a <strong>BanEcuador (Cuenta corriente 3001704037)</strong>, con transparencia total y sin transacciones simuladas.
           </p>
         </header>
 
@@ -421,14 +492,14 @@
                 <span id="btn-payphone-link-amount" class="btn-donate-2d__tag">USD</span>
               </button>
 
-              <button id="btn-donate-nuvei" class="btn-donate-2d btn-donate-2d--block" type="button">
-                <span>Donar con Nuvei (Tarjetas Crédito / Débito)</span>
-                <span id="btn-nuvei-amount" class="btn-donate-2d__tag">USD</span>
+              <button id="btn-donate-nuvei" class="btn-donate-2d btn-donate-2d--disabled btn-donate-2d--block" type="button" disabled aria-disabled="true">
+                <span>Nuvei Ecuador (Deshabilitado temporalmente)</span>
+                <span id="btn-nuvei-amount" class="btn-donate-2d__tag">Inactivo</span>
               </button>
             </div>
 
             <div id="gateway-status-box" class="gateway-status-box" role="status" aria-live="polite">
-              Selecciona el Botón de Donación PayPhone (Cajita Web), el Link Directo de PayPhone o Nuvei. Si aún falta algún dato comercial, el sistema mostrará exactamente qué se requiere sin simular pagos.
+              Selecciona el Botón de Donación PayPhone (Cajita Web) o el Link Directo de PayPhone. Si prefieres transferencia bancaria, utiliza nuestra cuenta corriente BanEcuador 3001704037.
             </div>
           </div>
 
@@ -440,17 +511,31 @@
                 <span id="payphone-status-badge" class="pill-badge">Verificando...</span>
               </div>
               <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
-                Compatible con <strong>Enlace Directo de Cobro PayPhone</strong> o <strong>Cajita de Pagos Web</strong> (Identificador de Tienda <code>StoreID</code> y <code>Token</code> público). Acepta saldo PayPhone y tarjetas Visa, Mastercard, Diners y Discover.
+                Compatible con <strong>Enlace Directo de Cobro PayPhone</strong> y <strong>Cajita de Pagos Web</strong> (con confirmación segura en Cloudflare Workers). Acepta saldo PayPhone y tarjetas Visa, Mastercard, Diners y Discover.
               </p>
             </article>
 
             <article class="gateway-card">
               <div class="gateway-card__head">
+                <h3 style="margin: 0;">BanEcuador · Transferencia Directa</h3>
+                <span class="pill-badge pill-badge--ok">Cuenta Activa</span>
+              </div>
+              <p style="margin: 0 0 0.75rem; font-size: 0.9375rem; color: var(--color-text-muted);">
+                <strong>Cuenta corriente:</strong> <code>3001704037</code> · <strong>Titular:</strong> Fundación Manitos Que Ayudan · <strong>RUC:</strong> <code>1591727784001</code>.
+              </p>
+              <button id="btn-copy-bank-donate" class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="button">
+                Copiar cuenta 3001704037
+              </button>
+              <span id="copy-bank-donate-feedback" role="status" aria-live="polite" style="font-size: 0.875rem; margin-left: 0.5rem; color: var(--color-status-ok-text);"></span>
+            </article>
+
+            <article class="gateway-card">
+              <div class="gateway-card__head">
                 <h3 style="margin: 0;">Nuvei Ecuador (Paymentez)</h3>
-                <span id="nuvei-status-badge" class="pill-badge">Verificando...</span>
+                <span id="nuvei-status-badge" class="pill-badge">Deshabilitado temporalmente</span>
               </div>
               <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
-                Compatible con <strong>Enlace de Pago Directo</strong> o <strong>Pasarela Integrada</strong> (Código de Aplicación y sesión firmada en servidor seguro con la Llave Secreta). Cumple normativa PCI DSS y 3DS 2.x en Ecuador.
+                Botón deshabilitado temporalmente a solicitud administrativa mientras se completa la configuración comercial. Por el momento utiliza <strong>PayPhone</strong> o <strong>BanEcuador</strong>.
               </p>
             </article>
 
@@ -460,7 +545,7 @@
               </summary>
               <form id="gateway-link-builder" style="margin-top: 1rem;">
                 <p style="font-size: 0.875rem; color: var(--color-text-muted);">
-                  Pega aquí el <code>StoreId</code> completo de PayPhone o tus enlaces HTTPS reales de PayPhone y Nuvei para probar ambas opciones en esta sesión, o guárdalos permanentemente en <code>js/config/payments.config.js</code>.
+                  Pega aquí el <code>StoreId</code> completo de PayPhone o un enlace HTTPS real de PayPhone para probar en esta sesión, o guárdalos permanentemente en <code>js/config/payments.config.js</code>.
                 </p>
                 <div class="form-field">
                   <label for="admin-payphone-storeid">StoreId completo de PayPhone (UUID de tienda)</label>
@@ -468,11 +553,7 @@
                 </div>
                 <div class="form-field">
                   <label for="admin-payphone-url">Link directo de donación PayPhone (https://...)</label>
-                  <input id="admin-payphone-url" class="form-input" type="url" placeholder="https://payp.page.link/...">
-                </div>
-                <div class="form-field">
-                  <label for="admin-nuvei-url">Enlace oficial de pago Nuvei (https://...)</label>
-                  <input id="admin-nuvei-url" class="form-input" type="url" placeholder="https://...">
+                  <input id="admin-payphone-url" class="form-input" type="url" placeholder="https://ppls.me/a06js4HRicPmoVQQEA964Q">
                 </div>
                 <button class="btn-donate-2d btn-donate-2d--outline btn-donate-2d--sm" type="submit">
                   Aplicar datos a botones 2D

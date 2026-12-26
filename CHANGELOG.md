@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.4.0] - 2026-12-26
+### Agregado y Actualizado
+- Incorporada la sección de campaña humanitaria **"Esmeraldas Nos Necesita"** (`#campana-esmeraldas`) con los 3 afiches oficiales (`assets/img/campana-esmeraldas-*.jpg`), desglose tangible de alimentos y artículos de primera necesidad, botón directo de donación desde `$1.00 USD` en PayPhone, copia en un clic de la Cuenta Corriente oficial **BanEcuador `3001704037`**, coordinación y compartición por WhatsApp (`+593985288465`) y preguntas frecuentes de transparencia.
+- Deshabilitado temporalmente el botón de **Nuvei Ecuador** en `js/config/payments.config.js`, `js/services/payment-gateways.js`, `index.html` y `js/main.js`, dejando activos **PayPhone** y **BanEcuador**.
+- Creada la skill local `humanitarian-campaign-ux` en `C:\Users\Ronald\Downloads\skills_ia\skills\humanitarian-campaign-ux\SKILL.md`.
+
 ## [1.3.2] - 2026-12-26
 ### Configurado
 - Conectada la URL de producción del Cloudflare Worker (`https://young-lake-d61a.ronaldruales.workers.dev`) en `confirmEndpoint` dentro de `js/config/payments.config.js` para confirmar automáticamente los pagos de **PayPhone Cajita Web** (`V2/Confirm`).

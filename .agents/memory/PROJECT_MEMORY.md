@@ -20,7 +20,8 @@
 - **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`, público).
 - **Sitio Web Publicado (Dominio Propio)**: `https://www.manitosqueayudan.org.ec/` (`HTTP 200` activo vía GitHub Pages + Cloudflare DNS).
 - **Pago Directo PayPhone Verificado**: Cobros directos (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y cobros app PayPhone aprobados en producción (`$1.94 USD` de saldo real confirmado en reporte PayPhone Business).
-- **Diagnóstico Cobros e-commerce (Cajita Web)**: Las transacciones `Tx: 95223025` y `Tx: 95222818` fueron reversadas automáticamente por PayPhone tras 5 minutos por faltar el endpoint backend `V2/Confirm`. Se añadió `workers/payphone-confirm-worker.js` para resolverlo gratuitamente en Cloudflare Workers.
+- **Cuenta Bancaria Oficial Verificada (Afiches Esmeraldas)**: BanEcuador · Cuenta corriente `3001704037` · Titular: `Fundación Manitos Que Ayudan`.
+- **Campaña Activa (2026-12-26)**: `Esmeraldas Nos Necesita` (afiches en `assets/img/campana-esmeraldas-*.jpg` originados desde `C:\Users\Ronald\Downloads\manitos\camesme\`).
 
 ## 2. Inventario de Activos Reales
 - `assets/img/logo-fundacion.jpg` <- `logo.jpg` (1440x1440)
@@ -47,14 +48,12 @@
 | MQA-03 | COMPLETADO | Construir página institucional con cumplimiento ISO y botones azules 2D | `index.html`, `css/*.css`, `js/*.js` |
 | MQA-04 | COMPLETADO | Estandarizar todo el proyecto al español e inicializar Git con remoto GitHub | `.gitignore`, regla 05, rama `main`, remoto `origin` |
 | MQA-05 | COMPLETADO | Verificar primera subida y autenticación automática hacia GitHub | Rama `main` sincronizada con `origin/main` (commit inicial `ac71555`) |
-| MQA-06 | EN_PROGRESO | Activar credenciales y enlaces reales de PayPhone y Nuvei | Link Directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) operativo; Cloudflare Worker `https://young-lake-d61a.ronaldruales.workers.dev` desplegado y conectado en `confirmEndpoint` (pendiente guardar secreto `PAYPHONE_TOKEN` en Cloudflare y actualizar URL de respuesta en PayPhone Developers) y credenciales de Nuvei |
+| MQA-06 | COMPLETADO_PAYPHONE | Activar credenciales y enlaces reales de PayPhone y desactivar Nuvei temporalmente | PayPhone Cajita Web + Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev`) + Link Directo (`ppls.me`) + BanEcuador `3001704037` activos; Nuvei deshabilitado temporalmente (`nuvei.enabled: false`) |
 | MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
+| MQA-08 | COMPLETADO | Integrar campaña humanitaria Esmeraldas Nos Necesita y skill `humanitarian-campaign-ux` | `#campana-esmeraldas`, `assets/img/campana-esmeraldas-*.jpg`, copia cuenta BanEcuador, botón compartir WhatsApp, FAQ transparencia y skill en `skills_ia` |
 
-## 4. Integraciones Pendientes de Datos del Comercio
+## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:
-  - `Token` de aplicación Web (`1591727784001`): **Integrado**.
-  - `StoreId` de tienda (`Fundacion Manitos Que Ayudan`): **`e0434985-57e5-4ff2-aace-61ec6ee7a6e6` Integrado**.
-  - Link directo PayPhone (`https://ppls.me/a06js4HRicPmoVQQEA964Q`): **Integrado y probado con aprobación real**.
-  - Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev`): **Código desplegado y conectado en `confirmEndpoint`**.
-  - **Pendiente final en paneles externos**: guardar el secreto `PAYPHONE_TOKEN` en Cloudflare Workers (`Settings → Variables and Secrets`) y actualizar en PayPhone Developers `Dominio web` = `https://www.manitosqueayudan.org.ec` y `Url de respuesta` = `https://www.manitosqueayudan.org.ec/#donar`.
-- **Nuvei**: Pendiente de recibir enlace de pago directo o (`Código de Aplicación / App Code` + `Llave de Aplicación / App Key` en servidor seguro, más confirmación tributaria del tratamiento de IVA en donaciones).
+  - `Token` Web (`1591727784001`), `StoreId` (`e0434985-57e5-4ff2-aace-61ec6ee7a6e6`), Link Directo (`https://ppls.me/a06js4HRicPmoVQQEA964Q`) y Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev` con `Secret` encriptado `PAYPHONE_TOKEN`): **Integrados y verificados**.
+- **BanEcuador**: Cuenta corriente `3001704037` activa en portal y campaña Esmeraldas.
+- **Nuvei**: **Deshabilitado temporalmente** (`nuvei.enabled: false`) a solicitud del usuario hasta completar credenciales comerciales.

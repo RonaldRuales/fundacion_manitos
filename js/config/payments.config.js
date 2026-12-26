@@ -13,11 +13,20 @@ export const PAYMENTS_CONFIG = {
   currency: "USD",
   presetAmountsUsd: [],
   purposes: [
+    "Campaña Humanitaria: Esmeraldas Nos Necesita (Inundaciones)",
     "Proyecto Centro del Día \"Manitos que Ayudan\"",
     "Apoyo a Guerreros con Enfermedades Catastróficas y Discapacidad",
     "Canastas de Víveres y Asistencia Social",
     "Programa Socio Solidario (Aporte General)"
   ],
+  bankTransfer: {
+    bankName: "BanEcuador",
+    accountType: "Cuenta corriente",
+    accountNumber: "3001704037",
+    accountHolder: "Fundación Manitos Que Ayudan",
+    ruc: "1591727784001",
+    minimumOnlineUsd: 1
+  },
   payphone: {
     displayName: "PayPhone Ecuador",
     merchantStatus:
@@ -39,8 +48,10 @@ export const PAYMENTS_CONFIG = {
     }
   },
   nuvei: {
+    enabled: false,
     displayName: "Nuvei Ecuador (antes Paymentez)",
-    merchantStatus: "Cuenta comercial activa — pendiente de Link to Pay o endpoint backend",
+    merchantStatus:
+      "Deshabilitado temporalmente — canal digital activo actual: PayPhone Ecuador y BanEcuador",
     /**
      * Opción A (Más rápida, 0 backend): Link to Pay generado en el panel Nuvei Ecuador.
      */

@@ -61,6 +61,28 @@
   width: 100%;
 }
 
+.btn-donate-2d:disabled,
+.btn-donate-2d--disabled {
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-donate-2d:disabled:hover,
+.btn-donate-2d--disabled:hover {
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-muted);
+}
+
+.btn-donate-2d:disabled .btn-donate-2d__tag {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+  color: var(--color-text-muted);
+}
+
 .btn-donate-2d__tag {
   display: inline-block;
   padding: 0.15rem 0.5rem;
@@ -427,6 +449,138 @@
   }
 
   .hero__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Campaña Humanitaria Esmeraldas ---- */
+.campaign-section {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.campaign-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+}
+
+.campaign-list {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.bank-box {
+  background: #ffffff;
+  border: 2px solid var(--btn-donate-soft-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.bank-box__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.bank-box__account {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.campaign-posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.campaign-poster-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-poster-card__btn {
+  padding: 0;
+  border: 0;
+  background: var(--color-bg-muted);
+  cursor: zoom-in;
+}
+
+.campaign-poster-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.campaign-poster-card__cap {
+  padding: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.faq-item p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .campaign-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .campaign-needs,
+  .campaign-posters {
     grid-template-columns: 1fr;
   }
 }
