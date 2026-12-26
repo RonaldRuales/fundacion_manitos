@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261226d">
-  <link rel="stylesheet" href="./css/base.css?v=20261226d">
-  <link rel="stylesheet" href="./css/layout.css?v=20261226d">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261226e">
+  <link rel="stylesheet" href="./css/base.css?v=20261226e">
+  <link rel="stylesheet" href="./css/layout.css?v=20261226e">
 
   <!-- Datos estructurados para que Google identifique la ONG con cobertura en todo Ecuador -->
   <script type="application/ld+json">
@@ -547,7 +547,7 @@
                 <span id="payphone-status-badge" class="pill-badge">Verificando...</span>
               </div>
               <p style="margin: 0; font-size: 0.9375rem; color: var(--color-text-muted);">
-                Compatible con <strong>Enlace Directo de Cobro PayPhone</strong> y <strong>Cajita de Pagos Web</strong> (con confirmación segura en Cloudflare Workers). Acepta saldo PayPhone y tarjetas Visa, Mastercard, Diners y Discover.
+                Compatible con <strong>Enlace Directo de Cobro PayPhone</strong> y <strong>Cajita de Pagos Web</strong> (con confirmación segura en Cloudflare Workers). Acepta Saldo PayPhone y <strong>tarjetas de crédito y débito</strong> (nacionales e internacionales) Visa, Mastercard, Diners y Discover.
               </p>
             </article>
 
@@ -598,6 +598,52 @@
               </form>
             </details>
           </div>
+        </div>
+
+        <div class="donation-guides-grid" aria-label="Guía para habilitar tarjetas y transferencias">
+          <article class="card donation-guide-card">
+            <h3>Cómo habilitar tu tarjeta de crédito o débito (Ecuador y Exterior)</h3>
+            <p class="donation-guide-lead">
+              Nuestra pasarela <strong>PayPhone</strong> acepta <strong>tarjetas de crédito y débito</strong> Visa, Mastercard, Diners Club y Discover emitidas tanto en Ecuador como en el extranjero.
+            </p>
+            <ol class="donation-guide-steps">
+              <li>
+                <strong>En Ecuador (débito o crédito):</strong> ingresa a la aplicación móvil de tu banco y activa la opción <strong>“Compras por internet / comercio electrónico”</strong> antes de donar.
+              </li>
+              <li>
+                <strong>Desde el exterior (EE. UU., Europa u otros países):</strong> si aparece el aviso <em>“Tu tarjeta fue retenida por seguridad”</em>, es un bloqueo preventivo de tu banco extranjero o filtro antifraude por pago internacional. Comunícate o aprueba en la app de tu banco los <strong>pagos internacionales / en línea hacia Ecuador (PayPhone)</strong>, verifica que tus datos coincidan y vuelve a intentarlo tras unos minutos.
+              </li>
+              <li>
+                <strong>Verificación 3D Secure y tarjetas válidas:</strong> ten a la mano tu celular o correo para ingresar el código de seguridad (OTP) que envía tu banco. No se admiten tarjetas prepago o de regalo sin titular.
+              </li>
+            </ol>
+          </article>
+
+          <article class="card donation-guide-card">
+            <h3>Cómo hacer transferencias bancarias (Nacionales e Internacionales)</h3>
+            <p class="donation-guide-lead">
+              Si prefieres transferir directamente en lugar de usar tarjeta, realiza tu aporte a la cuenta corriente oficial de la Fundación:
+            </p>
+            <ol class="donation-guide-steps">
+              <li>
+                <strong>Transferencias dentro de Ecuador:</strong> entra a tu banca web o aplicación → <em>Transferencias</em> → Banco destino: <strong>BanEcuador</strong> · Tipo: <strong>Cuenta corriente</strong> · Número: <code>3001704037</code> · Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <code>1591727784001</code> · Correo: <code>manitosayudan-01@hotmail.com</code>.
+              </li>
+              <li>
+                <strong>Transferencias o remesas desde el exterior:</strong> PayPhone no procesa transferencias bancarias directas ni giros SWIFT (solo cobra con tarjetas internacionales). Si deseas enviar una <strong>transferencia internacional bancaria</strong>, escríbenos antes para entregarte las instrucciones oficiales vigentes de corresponsalía.
+              </li>
+              <li>
+                <strong>Envío de comprobante:</strong> comparte tu comprobante por WhatsApp o correo para emitir tu registro transparente.
+              </li>
+            </ol>
+            <div class="actions-row" style="margin-top: 0.75rem;">
+              <a class="btn-whatsapp btn-whatsapp--sm" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
+                Solicitar datos / Enviar comprobante (+593 98 528 8465)
+              </a>
+              <a class="btn-secondary-2d btn-donate-2d--sm" href="mailto:manitosayudan-01@hotmail.com">
+                Escribir a manitosayudan-01@hotmail.com
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -687,6 +733,6 @@
     <div id="gateway-dialog-body" class="dialog-body"></div>
   </dialog>
 
-  <script type="module" src="./js/main.js?v=20261226d"></script>
+  <script type="module" src="./js/main.js?v=20261226e"></script>
 </body>
 </html>

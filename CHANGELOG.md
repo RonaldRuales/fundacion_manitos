@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.8.0] - 2026-12-26
+### Agregado y Verificado
+- Incorporada la guía visible paso a paso en `#donar` (`.donation-guides-grid` en `index.html` y `css/layout.css`) explicando cómo habilitar tarjetas de crédito y débito nacionales o internacionales (compras por internet, permisos internacionales y 3D Secure) y cómo realizar transferencias bancarias nacionales (BanEcuador `3001704037`) o solicitar asistencia oficial para transferencias internacionales.
+- Confirmada en vivo en PayPhone Business la persistencia definitiva (visto verde ✔ sin reverso después de ~1 hora) de la transacción `95252297` (`VENTAS WEB`) mediante Cajita v2.0 + Worker `/api/confirm` + `respuesta-pago.html`.
+
 ## [1.7.2] - 2026-12-26
 ### Mejorado y Auditado
 - Añadidos `service: 0`, `tip: 0`, `timeZone: -5` y límite seguro de 100 caracteres en `reference` al payload de `PPaymentButtonBox` según especificación oficial Cajita de Pagos `v2.0`.

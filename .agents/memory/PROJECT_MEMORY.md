@@ -51,7 +51,8 @@
 | MQA-06 | COMPLETADO_PAYPHONE | Activar credenciales y enlaces reales de PayPhone y desactivar Nuvei temporalmente | PayPhone Cajita Web + Worker `V2/Confirm` (`https://young-lake-d61a.ronaldruales.workers.dev`) + Link Directo (`ppls.me`) + BanEcuador `3001704037` activos; Nuvei deshabilitado temporalmente (`nuvei.enabled: false`) |
 | MQA-07 | COMPLETADO | Configurar SEO técnico nacional para Ecuador (`sitemap.xml`, `robots.txt`, meta tags, Open Graph y Schema.org NGO) | `sitemap.xml`, `robots.txt` e `index.html` actualizados con `areaServed: Ecuador`, canónica a `https://www.manitosqueayudan.org.ec/` e imagen real `galeria-08-jornada-maqueta-centro-dia.jpg` |
 | MQA-08 | COMPLETADO | Integrar campaña humanitaria Esmeraldas Nos Necesita y skill `humanitarian-campaign-ux` | `#campana-esmeraldas`, `assets/img/campana-esmeraldas-*.jpg`, copia cuenta BanEcuador, botón compartir WhatsApp, FAQ transparencia y skill en `skills_ia` |
-| MQA-09 | COMPLETADO | Migrar Cajita de Pagos PayPhone a `v2.0`, crear `respuesta-pago.html`, soportar retorno en `hash` y actualizar Worker a `/api/confirm` | `index.html`, `respuesta-pago.html`, `js/respuesta-pago.js`, `js/services/payment-gateways.js`, `js/main.js`, `workers/payphone-confirm-worker.js` |
+| MQA-09 | COMPLETADO | Migrar Cajita de Pagos PayPhone a `v2.0`, crear `respuesta-pago.html`, soportar retorno en `hash` y actualizar Worker a `/api/confirm` | `index.html`, `respuesta-pago.html`, `js/respuesta-pago.js`, `js/services/payment-gateways.js`, `js/main.js`, `workers/payphone-confirm-worker.js`; confirmado en vivo con tx `95252297` (`VENTAS WEB`) aprobada sin reverso |
+| MQA-10 | COMPLETADO | Añadir guía pública de habilitación de tarjetas (Ecuador/exterior) y transferencias BanEcuador / solicitud de datos internacionales | `index.html` (`.donation-guides-grid`), `css/layout.css`, `CHANGELOG.md` (`1.8.0`) |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:

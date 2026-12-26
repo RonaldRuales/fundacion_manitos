@@ -1529,3 +1529,48 @@ dialog.app-dialog::backdrop {
 .return-receipt-details {
   margin: 0;
 }
+
+/* ---- Guía práctica de tarjetas y transferencias (#donar) ---- */
+.donation-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.donation-guide-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.donation-guide-card h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+}
+
+.donation-guide-lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.donation-guide-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.donation-guide-steps code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .donation-guides-grid {
+    grid-template-columns: 1fr;
+  }
+}
