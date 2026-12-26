@@ -181,11 +181,14 @@ export function prepareGatewayDonation({
         amountWithoutTax: amountCheck.amountCents,
         amountWithTax: 0,
         tax: 0,
+        service: 0,
+        tip: 0,
         currency: PAYMENTS_CONFIG.currency,
         clientTransactionId: createClientTransactionId(referencePrefix || "MQA-PP"),
-        reference: purpose,
+        reference: String(purpose || "Donacion Fundacion Manitos Que Ayudan").slice(0, 100),
         lang: "es",
-        defaultMethod: "card"
+        defaultMethod: "card",
+        timeZone: -5
       }
     });
 
@@ -294,15 +297,18 @@ export function extractPayphoneReturnParams(search = "", hash = "") {
   const searchParams = new URLSearchParams(cleanSearch);
   const hashParams = new URLSearchParams(hashQuery);
 
-  const pickParam = (keys) => {
-    for (const key of keys) {
-      const fromSearch = searchParams.get(key);
-      if (fromSearch && String(fromSearch).trim()) return String(fromSearch).trim();
-      const fromHash = hashParams.get(key);
-      if (fromHash && String(fromHash).trim()) return String(fromHash).trim();
+  const findCaseInsensitive = (params, targetKeys) => {
+    const normalized = targetKeys.map((k) => k.toLowerCase());
+    for (const [k, v] of params.entries()) {
+      if (normalized.includes(k.toLowerCase()) && String(v).trim()) {
+        return String(v).trim();
+      }
     }
     return "";
   };
+
+  const pickParam = (keys) =>
+    findCaseInsensitive(searchParams, keys) || findCaseInsensitive(hashParams, keys);
 
   return {
     id: pickParam(["id", "transactionId"]),

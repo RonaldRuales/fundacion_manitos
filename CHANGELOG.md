@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.7.2] - 2026-12-26
+### Mejorado y Auditado
+- Añadidos `service: 0`, `tip: 0`, `timeZone: -5` y límite seguro de 100 caracteres en `reference` al payload de `PPaymentButtonBox` según especificación oficial Cajita de Pagos `v2.0`.
+- Implementada lectura insensible a mayúsculas/minúsculas en `extractPayphoneReturnParams` (`js/services/payment-gateways.js`) y actualizado el versionado CDN a `?v=20261226d`.
+
 ## [1.7.1] - 2026-12-26
 ### Corregido y Verificado en Producción
 - Añadido versionado de caché (`?v=20261226c`) en los enlaces CSS y módulos JavaScript de `index.html`, `respuesta-pago.html`, `js/main.js` y `js/respuesta-pago.js` para invalidar de inmediato la caché de borde en Cloudflare CDN y evitar mezclas con archivos `v1.1` previos.

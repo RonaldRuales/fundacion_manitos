@@ -35,7 +35,7 @@ export const PAYMENTS_CONFIG = {
      */
     paymentLinkUrl: "https://ppls.me/a06js4HRicPmoVQQEA964Q",
     /**
-     * Opción B (Cajita de Pagos PayPhone v1.1 embebida en la web):
+     * Opción B (Cajita de Pagos PayPhone v2.0 embebida en la web):
      * StoreID completo y Token público de la app web en PayPhone Developers.
      */
     cajita: {
