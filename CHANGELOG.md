@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.10.0] - 2026-12-26
+### Agregado y Verificado
+- Incorporado el **video oficial en vivo de la Representante Legal** (`assets/video/mensaje-esmeraldas-presidenta.mp4`, 55 s, 528×944, 6.54 MB) en `#campana-esmeraldas` (`index.html` y `.campaign-video-showcase` en `css/layout.css`) con póster oficial, botones directos de donación/WhatsApp y descarga para difusión ciudadana en redes.
+- Actualizado el versionado CDN a `?v=20261226h`.
+
 ## [1.9.1] - 2026-12-26
 ### Mejorado
 - Añadida guía rápida preventiva dentro del modal de PayPhone Cajita Web (`js/main.js`) para evitar rechazos por código de país (`+593` vs código extranjero), tipo de documento (`Pasaporte` para exterior) y activación bancaria de débito/compras internacionales, actualizando caché a `?v=20261226g`.
