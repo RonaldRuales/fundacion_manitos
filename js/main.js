@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261226f";
+} from "./services/payment-gateways.js?v=20261226g";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
@@ -920,6 +920,13 @@ function handleGatewayClick(gateway, mode = "auto") {
       contactList.appendChild(liMail);
       dialogBody.appendChild(contactList);
     } else if (result.status === "SDK_PAYLOAD_READY") {
+      const tipsNote = el(
+        "p",
+        "gateway-meta-note",
+        "Para evitar rechazos: usa los datos exactos del titular de la tarjeta; si donas desde el exterior, cambia el código +593 por el de tu país (ej. +1) y elige Pasaporte. Si usas débito, verifica tener habilitadas las compras por internet/internacionales en tu banco y espera la redirección automática tras pagar."
+      );
+      dialogBody.appendChild(tipsNote);
+
       const mount = el("div", "payphone-box-wrap");
       mount.id = "payphone-box-mount";
       mount.textContent = "Cargando Cajita de Pagos oficial de PayPhone...";

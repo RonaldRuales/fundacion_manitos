@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.9.1] - 2026-12-26
+### Mejorado
+- Añadida guía rápida preventiva dentro del modal de PayPhone Cajita Web (`js/main.js`) para evitar rechazos por código de país (`+593` vs código extranjero), tipo de documento (`Pasaporte` para exterior) y activación bancaria de débito/compras internacionales, actualizando caché a `?v=20261226g`.
+
 ## [1.9.0] - 2026-12-26
 ### Agregado y Estandarizado (LOPDP / ISO 9001)
 - Incorporada la **Cuenta Transaccional Banco Pichincha `2215471373`** a nombre de la Presidenta Nacional y Representante Legal vigente (`Carmen Cristina Rivero Reina`, según `Oficio MIES-CZ-2-2024-1145-OF`) como canal alterno autorizado de transferencia y respaldo ante contingencias bancarias de BanEcuador, en `js/config/payments.config.js`, `js/main.js` y `index.html` (`#campana-esmeraldas` y `#donar`).
