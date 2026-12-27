@@ -488,8 +488,8 @@ export const ESMERALDAS_CAMPAIGN = {
   ],
   posters: [
     {
-      title: "Flyer oficial con QR PayPhone y cuentas bancarias",
-      desc: "Gráfica oficial 1080×1350 lista para compartir en WhatsApp y redes con código QR real de PayPhone, Banco Pichincha 2215471373 y BanEcuador 3001704037.",
+      title: "Flyer oficial Dual QR: PayPhone y Deuna! Banco Pichincha",
+      desc: "Gráfica oficial 1080×1350 lista para compartir en WhatsApp y redes con los dos códigos QR reales (PayPhone + Deuna! Banco Pichincha 2215471373) y BanEcuador 3001704037.",
       src: "./assets/img/flyer-qr-payphone-esmeraldas.png",
       width: 1080,
       height: 1350

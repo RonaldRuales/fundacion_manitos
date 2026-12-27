@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.12.0] - 2026-12-27
+### Agregado y Mejorado
+- Añadido el código QR oficial de **Deuna! / Banco Pichincha** (`assets/img/qr-deuna-pichincha.png`, Cuenta Transaccional `2215471373` de la Representante Legal Carmen Cristina Rivero Reina) junto al QR de **PayPhone** en versión dual lado a lado dentro del flyer (`assets/img/flyer-qr-payphone-esmeraldas.png`, `1080×1350`).
+- Integrados ambos códigos QR en vivo dentro de las tarjetas de pago de `#donar` (`index.html`, `.qr-inline-row` en `css/layout.css`) y actualizado el título descriptivo en `js/data/foundation-data.js` con versionado CDN `?v=20261227b`.
+
 ## [1.11.1] - 2026-12-27
 ### Mejorado
 - Rediseñado `assets/img/flyer-qr-payphone-esmeraldas.png` (`1080×1350 px`) aumentando entre un 25 % y un 48 % el tamaño tipográfico de todos los textos (títulos, botones, cuentas `2215471373` / `3001704037` a `34 px`, WhatsApp y RUC), reforzando el contraste del encabezado y manteniendo intacto el código QR de PayPhone.
