@@ -56,6 +56,7 @@
 | MQA-11 | COMPLETADO | Integrar Cuenta Transaccional alterna Banco Pichincha `2215471373` (Representante Legal Carmen Cristina Rivero Reina) con justificación MIES/SRI y protección LOPDP | `js/config/payments.config.js`, `js/main.js`, `index.html`, `CHANGELOG.md` (`1.9.0`), `DECISIONS.md` (`ADR-009`) |
 | MQA-12 | COMPLETADO | Integrar video oficial de llamado solidario de la Representante Legal en `#campana-esmeraldas` | `assets/video/mensaje-esmeraldas-presidenta.mp4` (`528x944`, 55s, 6.54 MB), `index.html` (`.campaign-video-showcase`), `css/layout.css`, `CHANGELOG.md` (`1.10.0`) |
 | MQA-13 | COMPLETADO | Crear Flyer oficial Dual QR PayPhone + Deuna! Negocios (`RUC 1591727784001` → Banco Pichincha `2215471373`) e integrar ambos QR reales en `#donar` y descarga directa | `assets/img/flyer-qr-payphone-esmeraldas.png`, `assets/img/qr-payphone-donaciones.png`, `assets/img/qr-deuna-fundacion.png`, `assets/img/logo-payphone-oficial.svg`, `js/data/foundation-data.js`, `index.html`, `css/layout.css`, `CHANGELOG.md` (`1.12.1`) |
+| MQA-14 | COMPLETADO | Incorporar animaciones modernas compositor-only (`scroll()`, `view()`, `@starting-style`, `IntersectionObserver`) respetando `prefers-reduced-motion` + activar `remotion-best-practices` e instalar 8 repositorios 3D sin duplicados | `css/base.css`, `css/layout.css`, `js/main.js`, `index.html`, `CHANGELOG.md` (`1.13.0`), `DECISIONS.md` (`ADR-010`), `C:\Users\Ronald\Downloads\skills_ia` |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:

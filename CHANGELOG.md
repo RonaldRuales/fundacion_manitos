@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.13.0] - 2026-12-27
+### Agregado y Optimizado (Animaciones Modernas WCAG 2.2 AA)
+- Implementadas animaciones nativas en el hilo compositor (`css/base.css`, `css/layout.css`, `index.html`, `js/main.js`) siguiendo **Modern Web Guidance**:
+  - Barra superior de progreso de lectura (`.scroll-progress`) con `animation-timeline: scroll(root)`.
+  - Entradas suaves al desplazarse (*Scroll-Driven Reveals*) con `animation-timeline: view()` y respaldo progresivo mediante `IntersectionObserver` (`setupScrollRevealAnimations`) sin dejar contenido oculto ante errores o `prefers-reduced-motion`.
+  - Transiciones de entrada/salida de `<dialog>` (`@starting-style`, `transition-behavior: allow-discrete`, `overlay` y respaldo `closeAnimatedDialog`).
+  - Microinteracciones 2D de tarjetas, subrayado dinámico de navegación (`setupActiveNavHighlight`) y eliminación del reinicio global de `0.01ms` en `css/base.css`, actualizando caché CDN a `?v=20261227d`.
+
 ## [1.12.1] - 2026-12-27
 ### Actualizado
 - Reemplazado el código QR de Deuna! por el **QR oficial de Deuna! Negocios creado con el RUC `1591727784001` (`FUNDACION MANITOS QUE AYUDAN`)** extraído de `qrDeunaNegocios.pdf` (`assets/img/qr-deuna-fundacion.png`), manteniendo la acreditación en la cuenta Banco Pichincha `2215471373` de la Representante Legal Carmen Cristina Rivero Reina tanto en el flyer (`assets/img/flyer-qr-payphone-esmeraldas.png`) como en la web (`index.html`), actualizando caché CDN a `?v=20261227c`.

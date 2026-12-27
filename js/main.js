@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261227c";
+} from "./services/payment-gateways.js?v=20261227d";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
@@ -266,6 +266,46 @@ function updateLightboxSlide() {
   if (nextBtn) nextBtn.hidden = state.filteredGallery.length <= 1;
 }
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeAnimatedDialog(dialog) {
+  if (!dialog || !dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations =
+      typeof dialog.getAnimations === "function"
+        ? dialog.getAnimations({ subtree: true })
+        : [];
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 400))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
 function setupLightboxDialog() {
   const dialog = document.getElementById("lightbox-dialog");
   const closeBtn = document.getElementById("lightbox-close");
@@ -273,7 +313,7 @@ function setupLightboxDialog() {
   const nextBtn = document.getElementById("lightbox-next");
   if (!dialog) return;
 
-  closeBtn?.addEventListener("click", () => dialog.close());
+  closeBtn?.addEventListener("click", () => closeAnimatedDialog(dialog));
   prevBtn?.addEventListener("click", () => {
     state.lightboxIndex =
       (state.lightboxIndex - 1 + state.filteredGallery.length) %
@@ -285,8 +325,12 @@ function setupLightboxDialog() {
     updateLightboxSlide();
   });
 
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeAnimatedDialog(dialog);
+  });
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
+    if (e.target === dialog) closeAnimatedDialog(dialog);
   });
 }
 
@@ -977,10 +1021,90 @@ function setupGatewayDialog() {
   const dialog = document.getElementById("gateway-dialog");
   const closeBtn = document.getElementById("gateway-dialog-close");
   if (!dialog) return;
-  closeBtn?.addEventListener("click", () => dialog.close());
+  closeBtn?.addEventListener("click", () => closeAnimatedDialog(dialog));
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeAnimatedDialog(dialog);
+  });
   dialog.addEventListener("close", () => destroyActivePayphoneBox());
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
+    if (e.target === dialog) closeAnimatedDialog(dialog);
+  });
+}
+
+function setupScrollRevealAnimations() {
+  const supportsViewTimeline =
+    window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: entry)") ?? false;
+  const prefersMotion = window.matchMedia?.("(prefers-reduced-motion: no-preference)")?.matches;
+  if (supportsViewTimeline || !prefersMotion || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const targets = document.querySelectorAll(
+    [
+      ".campaign-video-showcase",
+      ".campaign-visual-card",
+      ".campaign-step-card",
+      ".collage-tile",
+      ".campaign-poster-card",
+      ".timeline-item",
+      ".area-item",
+      ".gallery-item",
+      ".doc-card",
+      ".iso-card",
+      ".gateway-card",
+      ".donation-guide-card"
+    ].join(", ")
+  );
+
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("reveal-pending");
+        entry.target.classList.add("reveal-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  targets.forEach((node) => {
+    const rect = node.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.92) {
+      node.classList.add("reveal-pending");
+      observer.observe(node);
+    }
+  });
+}
+
+function setupActiveNavHighlight() {
+  const navLinks = [...document.querySelectorAll('.site-nav__link[href^="#"]')];
+  if (!navLinks.length || typeof IntersectionObserver === "undefined") return;
+
+  const linkBySectionId = new Map();
+  navLinks.forEach((link) => {
+    const id = link.getAttribute("href")?.slice(1);
+    if (id) linkBySectionId.set(id, link);
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRect.height - a.intersectionRect.height)[0];
+      if (!visible) return;
+      navLinks.forEach((l) => l.removeAttribute("aria-current"));
+      linkBySectionId.get(visible.target.id)?.setAttribute("aria-current", "location");
+    },
+    { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.05, 0.2] }
+  );
+
+  linkBySectionId.forEach((_, id) => {
+    const sec = document.getElementById(id);
+    if (sec) observer.observe(sec);
   });
 }
 
@@ -997,6 +1121,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDonationControls();
   setupGatewayActions();
   setupGatewayDialog();
+  setupScrollRevealAnimations();
+  setupActiveNavHighlight();
   checkPayphoneReturnParams();
   window.addEventListener("hashchange", () => {
     checkPayphoneReturnParams();
