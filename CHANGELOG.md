@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.11.1] - 2026-12-27
+### Mejorado
+- Rediseñado `assets/img/flyer-qr-payphone-esmeraldas.png` (`1080×1350 px`) aumentando entre un 25 % y un 48 % el tamaño tipográfico de todos los textos (títulos, botones, cuentas `2215471373` / `3001704037` a `34 px`, WhatsApp y RUC), reforzando el contraste del encabezado y manteniendo intacto el código QR de PayPhone.
+
 ## [1.11.0] - 2026-12-27
 ### Agregado y Verificado
 - Diseñado y renderizado el **Flyer oficial QR PayPhone (`assets/img/flyer-qr-payphone-esmeraldas.png`, 1080×1350 px)** integrando el código QR real intacto (`assets/img/qr-payphone-donaciones.png`), el logotipo oficial de la Fundación (`assets/img/logo-fundacion.jpg`), el logotipo vectorial oficial de PayPhone (`assets/img/logo-payphone-oficial.svg`), métodos aceptados y las cuentas verificadas de Banco Pichincha (`2215471373`) y BanEcuador (`3001704037`).
