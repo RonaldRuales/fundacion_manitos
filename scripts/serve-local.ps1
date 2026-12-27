@@ -19,6 +19,7 @@ $mimeTypes = @{
   '.jpeg' = 'image/jpeg'
   '.png'  = 'image/png'
   '.svg'  = 'image/svg+xml'
+  '.mp4'  = 'video/mp4'
   '.pdf'  = 'application/pdf'
   '.md'   = 'text/markdown; charset=utf-8'
 }
@@ -57,15 +58,21 @@ try {
 
       $bytes = [System.IO.File]::ReadAllBytes($fullPath)
       $response.ContentLength64 = $bytes.Length
-      $response.OutputStream.Write($bytes, 0, $bytes.Length)
+      try {
+        $response.OutputStream.Write($bytes, 0, $bytes.Length)
+      } catch {
+        # Ignorar desconexión anticipada del cliente (p. ej. streaming parcial de video)
+      }
     } else {
       $response.StatusCode = 404
       $notFound = [System.Text.Encoding]::UTF8.GetBytes('404 - Recurso no encontrado')
       $response.ContentLength64 = $notFound.Length
-      $response.OutputStream.Write($notFound, 0, $notFound.Length)
+      try {
+        $response.OutputStream.Write($notFound, 0, $notFound.Length)
+      } catch {}
     }
 
-    $response.Close()
+    try { $response.Close() } catch {}
   }
 } finally {
   $listener.Stop()

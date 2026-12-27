@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.11.0] - 2026-12-27
+### Agregado y Verificado
+- Diseñado y renderizado el **Flyer oficial QR PayPhone (`assets/img/flyer-qr-payphone-esmeraldas.png`, 1080×1350 px)** integrando el código QR real intacto (`assets/img/qr-payphone-donaciones.png`), el logotipo oficial de la Fundación (`assets/img/logo-fundacion.jpg`), el logotipo vectorial oficial de PayPhone (`assets/img/logo-payphone-oficial.svg`), métodos aceptados y las cuentas verificadas de Banco Pichincha (`2215471373`) y BanEcuador (`3001704037`).
+- Integrado en `ESMERALDAS_CAMPAIGN.posters` (`js/data/foundation-data.js`) y añadido botón directo de descarga en `#campana-esmeraldas` (`index.html`), actualizando el versionado CDN a `?v=20261227a`.
+
 ## [1.10.0] - 2026-12-26
 ### Agregado y Verificado
 - Incorporado el **video oficial en vivo de la Representante Legal** (`assets/video/mensaje-esmeraldas-presidenta.mp4`, 55 s, 528×944, 6.54 MB) en `#campana-esmeraldas` (`index.html` y `.campaign-video-showcase` en `css/layout.css`) con póster oficial, botones directos de donación/WhatsApp y descarga para difusión ciudadana en redes.

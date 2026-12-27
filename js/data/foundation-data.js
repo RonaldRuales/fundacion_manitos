@@ -488,6 +488,13 @@ export const ESMERALDAS_CAMPAIGN = {
   ],
   posters: [
     {
+      title: "Flyer oficial con QR PayPhone y cuentas bancarias",
+      desc: "Gráfica oficial 1080×1350 lista para compartir en WhatsApp y redes con código QR real de PayPhone, Banco Pichincha 2215471373 y BanEcuador 3001704037.",
+      src: "./assets/img/flyer-qr-payphone-esmeraldas.png",
+      width: 1080,
+      height: 1350
+    },
+    {
       title: "Afiche oficial: Lista completa de alimentos y primera necesidad",
       desc: "Detalle de víveres, artículos de aseo y enseres urgentes para Esmeraldas.",
       src: "./assets/img/campana-esmeraldas-alimentos-aseo.jpg",

@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261226h";
+} from "./services/payment-gateways.js?v=20261227a";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";

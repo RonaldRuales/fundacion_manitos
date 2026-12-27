@@ -55,6 +55,7 @@
 | MQA-10 | COMPLETADO | Añadir guía pública de habilitación de tarjetas (Ecuador/exterior) y transferencias BanEcuador / solicitud de datos internacionales | `index.html` (`.donation-guides-grid`), `css/layout.css`, `CHANGELOG.md` (`1.8.0`) |
 | MQA-11 | COMPLETADO | Integrar Cuenta Transaccional alterna Banco Pichincha `2215471373` (Representante Legal Carmen Cristina Rivero Reina) con justificación MIES/SRI y protección LOPDP | `js/config/payments.config.js`, `js/main.js`, `index.html`, `CHANGELOG.md` (`1.9.0`), `DECISIONS.md` (`ADR-009`) |
 | MQA-12 | COMPLETADO | Integrar video oficial de llamado solidario de la Representante Legal en `#campana-esmeraldas` | `assets/video/mensaje-esmeraldas-presidenta.mp4` (`528x944`, 55s, 6.54 MB), `index.html` (`.campaign-video-showcase`), `css/layout.css`, `CHANGELOG.md` (`1.10.0`) |
+| MQA-13 | COMPLETADO | Crear Flyer oficial QR PayPhone (`1080×1350`) con QR real intacto, logo PayPhone y logo de la Fundación e integrarlo para descarga/difusión | `assets/img/flyer-qr-payphone-esmeraldas.png`, `assets/img/qr-payphone-donaciones.png`, `assets/img/logo-payphone-oficial.svg`, `js/data/foundation-data.js`, `index.html`, `CHANGELOG.md` (`1.11.0`) |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:
