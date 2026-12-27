@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.12.1] - 2026-12-27
+### Actualizado
+- Reemplazado el código QR de Deuna! por el **QR oficial de Deuna! Negocios creado con el RUC `1591727784001` (`FUNDACION MANITOS QUE AYUDAN`)** extraído de `qrDeunaNegocios.pdf` (`assets/img/qr-deuna-fundacion.png`), manteniendo la acreditación en la cuenta Banco Pichincha `2215471373` de la Representante Legal Carmen Cristina Rivero Reina tanto en el flyer (`assets/img/flyer-qr-payphone-esmeraldas.png`) como en la web (`index.html`), actualizando caché CDN a `?v=20261227c`.
+
 ## [1.12.0] - 2026-12-27
 ### Agregado y Mejorado
 - Añadido el código QR oficial de **Deuna! / Banco Pichincha** (`assets/img/qr-deuna-pichincha.png`, Cuenta Transaccional `2215471373` de la Representante Legal Carmen Cristina Rivero Reina) junto al QR de **PayPhone** en versión dual lado a lado dentro del flyer (`assets/img/flyer-qr-payphone-esmeraldas.png`, `1080×1350`).
