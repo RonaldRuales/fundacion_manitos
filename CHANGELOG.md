@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.17.0] - 2026-12-28
+### Agregado (Estudio Diagnóstico Real del Ecuador + Directorio Exacto de Envío y Plantillas)
+- Incorporado el **Estudio Diagnóstico Real de la Realidad del Ecuador y Zona 1** basado exclusivamente en cifras oficiales verificadas (`INEC ENEMDU 2025–2026`, `INEC Censo 2022 NBI y Jefatura Femenina`, `INEC Cuentas Satélite de Trabajo No Remunerado`, `CONADIS / MSP Nacional y Zona 1`, `Ministerio del Trabajo Acuerdo MDT-2025-195` SBU 2026 `USD 482,00`, y `SNGR / COE` Esmeraldas):
+  - `01-Presupuesto-y-Marco-Logico-Empleo.xlsx`: agregada 5.ª hoja `Realidad Nacional Ecuador` con la línea base estadística oficial (`97` fórmulas verificadas).
+  - `02-Presupuesto-Centro-Dia-Ecuador.xlsx`: preconfigurada celda `F4` de `Modalidad B Operacion` con el **SBU oficial 2026 de Ecuador (`USD 482,00`, Acuerdo `MDT-2025-195`)** (`72` fórmulas verificadas).
+  - `02-Proyecto-Centro-Dia-y-Equipamiento-Ecuador.docx`: agregada Sección `1.1 Diagnóstico Real de Necesidades en Ecuador y Zona 1`.
+  - `03-Guia-Inscripcion-Portales-y-Cooperacion.docx`: actualizado el **Directorio Exacto de Envío** (páginas web, correos electrónicos oficiales `CFLI-FCIL.QUITO@international.gc.ca`, `apc@qi.mofa.go.jp`, `quito.diplo.de`, `smecedfecuador@iom.int`, `sociedadcivil.gob.ec/portal`, `economiasolidaria.gob.ec`, `re-cid.org`, `globalgiving.org`, `sam.gov`/`nspa.nato.int`, `webgate.ec.europa.eu/europeaid/pador`, direcciones en Quito y teléfonos) más **3 modelos de correo electrónico listos para copiar y enviar**.
+- Nota operativa: la actualización correspondiente en `01-Proyecto-Empleo-Inclusivo-Ecuador.docx` quedó validada en borrador temporal pendiente de cierre del archivo por el usuario en Microsoft Word para su reemplazo en disco.
+
 ## [1.16.0] - 2026-12-28
 ### Mejorado y Ampliado (Profundización Técnica Multidisciplinaria de los 3 Expedientes de Fondos)
 - Ampliados integralmente los 3 expedientes Word (`.docx`) y los 2 libros financieros Excel (`.xlsx`) en `docs/proyectos-fondos/` integrando planificación estratégica, modelado económico-tributario ecuatoriano, metodología clínica-psicosocial/inclusión y estrategia bilingüe de cooperación sin cifras simuladas:
