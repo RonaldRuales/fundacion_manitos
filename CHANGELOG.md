@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.15.0] - 2026-12-28
+### Agregado (Expedientes Oficiales de Proyectos para Fondos No Reembolsables — Cobertura Nacional y Zona 1)
+- Creada la carpeta técnica `docs/proyectos-fondos/` con los 3 paquetes documentales y financieros completos (en Word `.docx` con el logotipo oficial y libros Excel `.xlsx` con fórmulas dinámicas y celdas editables para proformas reales), enfocados en **cobertura nacional en el Ecuador y prioridad inicial en Zona 1** (Esmeraldas, Imbabura, Carchi y Sucumbíos):
+  - `docs/proyectos-fondos/01-Proyecto-Empleo-Inclusivo-Ecuador.docx` y `01-Presupuesto-y-Marco-Logico-Empleo.xlsx` (*Talleres Productivos y Empleo Inclusivo "Manitos que Emprenden"* para FCIL Canadá, Microproyectos Alemania, OIM-EDF e IEPS).
+  - `docs/proyectos-fondos/02-Proyecto-Centro-Dia-y-Equipamiento-Ecuador.docx` y `02-Presupuesto-Centro-Dia-Ecuador.xlsx` (*Centro del Día y Brigadas Integrales*, separando Modalidad A Equipamiento sin sueldos/IVA tipo Japón APC y Modalidad B Operación Técnica tipo MIES/GAD).
+  - `docs/proyectos-fondos/03-Guia-Inscripcion-Portales-y-Cooperacion.docx` (perfil bilingüe español/inglés y hoja de ruta paso a paso para RUOSC/SUIOS, RECID, GlobalGiving, NCAGE/SAM.gov, PADOR/PROSPECT e IEPS) y `docs/proyectos-fondos/README.md`.
+
 ## [1.14.0] - 2026-12-28
 ### Mejorado (Patrones Scrolltide AI Studio + Trazo Documental y Paralaje Compositor)
 - Instalada `scrolltide-ai-studio` en `C:\Users\Ronald\Downloads\skills_ia\skills\scrolltide-ai-studio` y aplicados sus patrones de movimiento sin romper estética 2D ni LCP (`index.html`, `css/layout.css`, `js/main.js`):
