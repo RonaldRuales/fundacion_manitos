@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.20.0] - 2026-12-28
+### Agregado (Boceto Reutilizable de Credencial Institucional — LOPDP)
+- Creada la carpeta `docs/credenciales/` con el **boceto oficial reutilizable de credencial institucional (anverso y reverso)** en formato estándar CR80 vertical (`54 × 85,6 mm`):
+  - `docs/credenciales/boceto-carnet-institucional.html`: plantilla interactiva editable con la identidad cromática de la Fundación (`#B91C1C`, `#0057B8`, `#111827`), logotipo oficial, respaldo legal MIES/SRI, espacio para firma/sello físico de la Presidencia Nacional y exportación directa a impresión o PDF.
+  - `docs/credenciales/README.md`: guía de uso e integridad LOPDP (cero datos personales ni cédulas publicados en el repositorio).
+
 ## [1.19.0] - 2026-12-28
 ### Refinado (Redacción Institucional Directa sin Lenguaje de Borrador ni Recomendaciones)
 - Reescritos íntegramente los expedientes Word y libros financieros Excel en voz institucional directa de **Fundación Manitos Que Ayudan** y su equipo multidisciplinario (Planificación, Asesoría Jurídica, Dirección Financiera-Contable CPA, Psicología, Fisioterapia, Trabajo Social y Promotores Territoriales), eliminando por completo notas internas, recomendaciones, encabezados de edición (`(Editar)`), filas ilustrativas y autoevaluaciones de borrador:

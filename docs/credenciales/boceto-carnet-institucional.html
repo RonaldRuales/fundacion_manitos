@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boceto Oficial de Credencial Institucional — Fundación Manitos Que Ayudan</title>
+  <style>
+    :root {
+      --crimson: #B91C1C;
+      --crimson-dark: #991B1B;
+      --blue-2d: #0057B8;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #D1D5DB;
+      --surface: #F9FAFB;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #F3F4F6;
+      color: var(--ink);
+      line-height: 1.4;
+      padding: 24px 16px 48px;
+    }
+
+    .workspace {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel h1 {
+      font-size: 1.25rem;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .panel p.desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #9CA3AF;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field input:focus-visible {
+      outline: 3px solid var(--blue-2d);
+      outline-offset: 1px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-2d {
+      background: var(--blue-2d);
+      color: var(--white);
+      border: 2px solid #004494;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-2d:hover {
+      background: #004494;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cards-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Tamaño estándar CR80 vertical escalado 3.5x en pantalla (189mm = 54mm * 3.5) */
+    .id-card {
+      width: 340px;
+      height: 540px;
+      background: var(--white);
+      border: 1px solid #D1D5DB;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.08);
+      position: relative;
+    }
+
+    /* FRENTE */
+    .front-header {
+      background: var(--crimson);
+      color: var(--white);
+      padding: 14px 16px;
+      border-bottom: 5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: var(--white);
+      padding: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .org-titles .kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #FEE2E2;
+    }
+
+    .org-titles .org-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .org-titles .org-ruc {
+      font-size: 0.68rem;
+      margin-top: 2px;
+      color: #FECACA;
+    }
+
+    .front-body {
+      flex: 1;
+      padding: 16px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+    }
+
+    .photo-frame {
+      width: 138px;
+      height: 158px;
+      border-radius: 12px;
+      border: 3px solid var(--crimson);
+      outline: 2px solid #E5E7EB;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .role-pill {
+      background: var(--blue-2d);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .person-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin: 6px 0;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .meta-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid var(--crimson);
+      border-radius: 6px;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 0.76rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .meta-row strong {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-row span {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .front-footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 0.7rem;
+    }
+
+    .front-footer .web {
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    .front-footer .res {
+      color: #D1D5DB;
+      font-size: 0.62rem;
+      margin-top: 1px;
+    }
+
+    /* REVERSO */
+    .back-header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 16px;
+      border-bottom: 5px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-header .logo-mini {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: var(--white);
+      padding: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .back-header .logo-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .back-header h2 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .back-header p {
+      font-size: 0.64rem;
+      color: #D1D5DB;
+    }
+
+    .back-body {
+      flex: 1;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legal-block {
+      font-size: 0.69rem;
+      background: var(--surface);
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .legal-block div {
+      margin-bottom: 3px;
+    }
+
+    .legal-block div:last-child {
+      margin-bottom: 0;
+    }
+
+    .scope-note {
+      background: #EFF6FF;
+      border-left: 4px solid var(--blue-2d);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 0.69rem;
+      color: var(--ink);
+    }
+
+    .signature-box {
+      border: 1.5px dashed #9CA3AF;
+      border-radius: 6px;
+      padding: 8px 10px 8px;
+      text-align: center;
+      min-height: 106px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .sig-line {
+      border-top: 1px solid var(--ink);
+      padding-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sig-role {
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .contact-block {
+      font-size: 0.68rem;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .back-footer {
+      background: var(--crimson);
+      color: var(--white);
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.63rem;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .panel, .side-label {
+        display: none !important;
+      }
+      .cards-stage {
+        gap: 12mm;
+        justify-content: flex-start;
+        padding: 10mm;
+      }
+      .id-card {
+        width: 54mm;
+        height: 85.6mm;
+        box-shadow: none;
+        border: 0.4mm solid #9CA3AF;
+        border-radius: 3mm;
+        page-break-inside: avoid;
+      }
+      .front-header { padding: 3mm 3.2mm; border-bottom-width: 1mm; gap: 2.2mm; }
+      .logo-badge { width: 11mm; height: 11mm; }
+      .org-titles .kicker { font-size: 5.5pt; }
+      .org-titles .org-name { font-size: 8.5pt; }
+      .org-titles .org-ruc { font-size: 5.8pt; }
+      .front-body { padding: 3mm 3.2mm 2mm; }
+      .photo-frame { width: 23mm; height: 26mm; border-width: 0.7mm; }
+      .role-pill { font-size: 6.8pt; padding: 1.2mm 3.5mm; margin-top: 1.5mm; }
+      .person-name { font-size: 8.8pt; margin: 1.2mm 0; }
+      .meta-box { font-size: 6.3pt; padding: 1.5mm 2.2mm; }
+      .front-footer { padding: 1.8mm 2.5mm; }
+      .front-footer .web { font-size: 6.5pt; }
+      .front-footer .res { font-size: 5.3pt; }
+
+      .back-header { padding: 2.5mm 3mm; border-bottom-width: 1mm; }
+      .back-header .logo-mini { width: 8mm; height: 8mm; }
+      .back-header h2 { font-size: 7pt; }
+      .back-header p { font-size: 5.5pt; }
+      .back-body { padding: 2.5mm 3mm; gap: 1.5mm; }
+      .legal-block, .scope-note { font-size: 5.8pt; padding: 1.5mm 2mm; }
+      .signature-box { min-height: 17mm; padding: 1.5mm 2mm; }
+      .sig-line { font-size: 6pt; }
+      .sig-role { font-size: 5.3pt; }
+      .contact-block { font-size: 5.6pt; }
+      .back-footer { padding: 1.8mm 2mm; font-size: 5.4pt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="workspace">
+    <section class="panel" aria-label="Generador editable de credencial institucional">
+      <h1>Boceto Oficial de Credencial Institucional (Frente y Reverso)</h1>
+      <p class="desc">
+        Plantilla oficial de <strong>Fundación Manitos Que Ayudan</strong> en formato CR80 vertical (54 × 85,6 mm).
+        Completa los campos para generar la credencial de cualquier integrante, voluntario o promotor e imprimir o guardar en PDF.
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="in-name">Nombres y Apellidos</label>
+          <input id="in-name" type="text" placeholder="Ej. Nombres y Apellidos" value="NOMBRES Y APELLIDOS">
+        </div>
+        <div class="field">
+          <label for="in-ci">Cédula de Identidad (C.I.)</label>
+          <input id="in-ci" type="text" placeholder="Ej. 0000000000" value="0000000000">
+        </div>
+        <div class="field">
+          <label for="in-role">Cargo / Rol Institucional</label>
+          <input id="in-role" type="text" placeholder="Ej. Voluntario · Promotor" value="VOLUNTARIO · PROMOTOR">
+        </div>
+        <div class="field">
+          <label for="in-term">Vigencia</label>
+          <input id="in-term" type="text" placeholder="Ej. Período 2024–2029" value="Período 2024–2029">
+        </div>
+        <div class="field">
+          <label for="in-photo">Fotografía tipo carné</label>
+          <input id="in-photo" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-2d" id="btn-print">Imprimir / Guardar PDF (54 × 85,6 mm)</button>
+        <button type="button" class="btn-secondary" id="btn-reset">Limpiar campos</button>
+      </div>
+    </section>
+
+    <section class="cards-stage" aria-label="Vista previa frente y reverso del carné">
+      <!-- CARNÉ FRONTAL -->
+      <div class="card-wrapper">
+        <span class="side-label">Parte Frontal</span>
+        <article class="id-card" aria-label="Anverso de la credencial">
+          <header class="front-header">
+            <div class="logo-badge">
+              <img src="../../assets/img/logo-fundacion.jpg" alt="Logotipo Fundación Manitos Que Ayudan" width="56" height="56">
+            </div>
+            <div class="org-titles">
+              <div class="kicker">Fundación Social sin Fines de Lucro</div>
+              <div class="org-name">MANITOS QUE AYUDAN</div>
+              <div class="org-ruc">RUC: 1591727784001 · Ecuador</div>
+            </div>
+          </header>
+
+          <div class="front-body">
+            <div class="photo-frame" id="photo-box">
+              <span id="photo-placeholder">FOTOGRAFÍA<br>TITULAR</span>
+              <img id="photo-preview" alt="Fotografía de identificación institucional" hidden>
+            </div>
+
+            <div class="role-pill" id="out-role">VOLUNTARIO · PROMOTOR</div>
+            <div class="person-name" id="out-name">NOMBRES Y APELLIDOS</div>
+
+            <div class="meta-box">
+              <div class="meta-row"><strong>Cédula (C.I.):</strong> <span id="out-ci">0000000000</span></div>
+              <div class="meta-row"><strong>Vigencia:</strong> <span id="out-term">Período 2024–2029</span></div>
+              <div class="meta-row"><strong>Cobertura:</strong> <span>República del Ecuador</span></div>
+            </div>
+          </div>
+
+          <footer class="front-footer">
+            <div class="web">https://www.manitosqueayudan.org.ec/</div>
+            <div class="res">Personería Jurídica MIES · Res. Nro. 0007-2019-CZ-2-DDT-MIES</div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- CARNÉ REVERSO -->
+      <div class="card-wrapper">
+        <span class="side-label">Parte Posterior</span>
+        <article class="id-card" aria-label="Reverso de la credencial">
+          <header class="back-header">
+            <div class="logo-mini">
+              <img src="../../assets/img/logo-fundacion.jpg" alt="Logotipo institucional" width="38" height="38">
+            </div>
+            <div>
+              <h2>Credencial Institucional</h2>
+              <p>Respaldo Legal y Verificación Oficial</p>
+            </div>
+          </header>
+
+          <div class="back-body">
+            <div class="legal-block">
+              <div><strong>Entidad:</strong> FUNDACIÓN MANITOS QUE AYUDAN</div>
+              <div><strong>RUC SRI:</strong> 1591727784001 (Régimen General · Activo)</div>
+              <div><strong>Resolución MIES:</strong> Nro. 0007-2019-CZ-2-DDT-MIES</div>
+              <div><strong>Directiva Vigente:</strong> Oficio MIES-CZ-2-2024-1145-OF (2024–2029)</div>
+              <div><strong>Actividades CIIU:</strong> Q87900101 · Q87900102</div>
+            </div>
+
+            <div class="scope-note">
+              La persona titular acredita vinculación autorizada como integrante activo de <strong>Fundación Manitos Que Ayudan</strong> para promoción solidaria, brigadas y gestión institucional en el Ecuador.
+            </div>
+
+            <div class="signature-box">
+              <div class="sig-line">Carmen Cristina Rivero Reina</div>
+              <div class="sig-role">Firma y Sello Autorizado · Presidenta Nacional y Representante Legal</div>
+            </div>
+
+            <div class="contact-block">
+              <strong>Verificación Institucional:</strong><br>
+              Tel./WhatsApp: +593 98 528 8465 · 0991709144<br>
+              Correo: manitosayudan-01@hotmail.com
+            </div>
+          </div>
+
+          <footer class="back-footer">
+            Documento institucional interno e intransferible · República del Ecuador
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const inName = document.getElementById("in-name");
+      const inCi = document.getElementById("in-ci");
+      const inRole = document.getElementById("in-role");
+      const inTerm = document.getElementById("in-term");
+      const inPhoto = document.getElementById("in-photo");
+
+      const outName = document.getElementById("out-name");
+      const outCi = document.getElementById("out-ci");
+      const outRole = document.getElementById("out-role");
+      const outTerm = document.getElementById("out-term");
+      const photoPreview = document.getElementById("photo-preview");
+      const photoPlaceholder = document.getElementById("photo-placeholder");
+
+      let currentUrl = null;
+
+      function syncFields() {
+        outName.textContent = (inName.value || "NOMBRES Y APELLIDOS").trim();
+        outCi.textContent = (inCi.value || "0000000000").trim();
+        outRole.textContent = (inRole.value || "VOLUNTARIO · PROMOTOR").trim();
+        outTerm.textContent = (inTerm.value || "Período 2024–2029").trim();
+      }
+
+      [inName, inCi, inRole, inTerm].forEach((el) => el.addEventListener("input", syncFields));
+
+      inPhoto.addEventListener("change", (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        if (currentUrl) URL.revokeObjectURL(currentUrl);
+        currentUrl = URL.createObjectURL(file);
+        photoPreview.src = currentUrl;
+        photoPreview.hidden = false;
+        photoPlaceholder.hidden = true;
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        inName.value = "NOMBRES Y APELLIDOS";
+        inCi.value = "0000000000";
+        inRole.value = "VOLUNTARIO · PROMOTOR";
+        inTerm.value = "Período 2024–2029";
+        inPhoto.value = "";
+        if (currentUrl) {
+          URL.revokeObjectURL(currentUrl);
+          currentUrl = null;
+        }
+        photoPreview.removeAttribute("src");
+        photoPreview.hidden = true;
+        photoPlaceholder.hidden = false;
+        syncFields();
+      });
+    })();
+  </script>
+</body>
+</html>
