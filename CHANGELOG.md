@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.18.0] - 2026-12-28
+### Completado y Cerrado (Presupuestos Referenciales Ecuador, Metas de Diseño MIES y Desbloqueo de `01-...docx`)
+- Eliminados todos los marcadores pendientes (`[Completar...]`) en los **3 expedientes Word** y completados al 100 % ambos **libros financieros Excel** (`docs/proyectos-fondos/`) utilizando precios reales publicados en Ecuador (2025–2026), normas técnicas MIES (`Acuerdo Ministerial 058`) y el SBU oficial 2026 (`USD 482,00`, `MDT-2025-195`):
+  - `01-Proyecto-Empleo-Inclusivo-Ecuador.docx` (`71` párrafos, `13` tablas, `34.355` caracteres, desbloqueado y actualizado en disco) y `01-Presupuesto-y-Marco-Logico-Empleo.xlsx` (`5` hojas, `97` fórmulas): presupuesto cerrado en **`USD 27.400,00`** (solicitud neta alternativa para Embajada de Alemania: **`USD 20.400,00`**), punto de equilibrio referencial (`PE_Q = 300 u/mes`, `PE_$ = USD 1.200,00/mes`), flujo de caja positivo 12 meses, metas de diseño Fase 1 Zona 1 (`60` participantes / `20` kits semilla / `12` vinculaciones B2B cuota `4 %`) y hoja `Realidad Nacional Ecuador` (`INEC`, `CONADIS`, `MDT`, `SNGR`).
+  - `02-Proyecto-Centro-Dia-y-Equipamiento-Ecuador.docx` (`50` párrafos, `7` tablas) y `02-Presupuesto-Centro-Dia-Ecuador.xlsx` (`4` hojas, `72` fórmulas): **Modalidad A (Japón APC Kusanone, 0 % sueldos/IVA)** cerrada en **`USD 49.000,00` netos** (IVA referencial contraparte 15 %: `USD 7.350,00`) y **Modalidad B (MIES/GAD/UE)** cerrada en **`USD 98.422,16/año`** (`6` empleos directos con cargas legales Ecuador sobre SBU `USD 482,00` + `12` brigadas Zona 1 + comedor/botiquín; `CUAD` Fase 1 = **`USD 45,57/atención`** sobre `180` atenciones mensuales).
+  - `03-Guia-Inscripcion-Portales-y-Cooperacion.docx` (`44` párrafos, `13` tablas): actualizada auditoría técnica pre-envío (`0` placeholders pendientes) y detalle de los 4 anexos físicos externos emitidos por terceros (proformas PDF, balances CPA/SRI, certificado BanEcuador `3001704037` y códigos NCAGE/PADOR según ventanilla).
+
 ## [1.17.0] - 2026-12-28
 ### Agregado (Estudio Diagnóstico Real del Ecuador + Directorio Exacto de Envío y Plantillas)
 - Incorporado el **Estudio Diagnóstico Real de la Realidad del Ecuador y Zona 1** basado exclusivamente en cifras oficiales verificadas (`INEC ENEMDU 2025–2026`, `INEC Censo 2022 NBI y Jefatura Femenina`, `INEC Cuentas Satélite de Trabajo No Remunerado`, `CONADIS / MSP Nacional y Zona 1`, `Ministerio del Trabajo Acuerdo MDT-2025-195` SBU 2026 `USD 482,00`, y `SNGR / COE` Esmeraldas):
