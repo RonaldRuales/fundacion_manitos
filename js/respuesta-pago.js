@@ -4,7 +4,7 @@ import {
   confirmPayphoneTransaction,
   extractPayphoneReturnParams,
   isSafeHttpsUrl
-} from "./services/payment-gateways.js?v=20261227d";
+} from "./services/payment-gateways.js?v=20261228a";
 
 function appendDetailRow(list, label, value) {
   if (!value) return;

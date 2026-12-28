@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.14.0] - 2026-12-28
+### Mejorado (Patrones Scrolltide AI Studio + Trazo Documental y Paralaje Compositor)
+- Instalada `scrolltide-ai-studio` en `C:\Users\Ronald\Downloads\skills_ia\skills\scrolltide-ai-studio` y aplicados sus patrones de movimiento sin romper estética 2D ni LCP (`index.html`, `css/layout.css`, `js/main.js`):
+  - **Trazo documental auto-dibujado en `#proyecto`** (`#timeline-track` + `pathLength="1"`): ruta SVG institucional `2019–2026` con punto viajero (`getPointAtLength`), lectura tabular en tiempo real y resaltado sincronizado de hitos (`.timeline__item.is-active`).
+  - **Motor único `requestAnimationFrame` en `setupScrolltideMotionEngine()`**: paralaje suave de profundidad (`translate3d` acotado dentro de `overflow: hidden`) en `.hero__img` y `.campaign-banner-img`, desactivado automáticamente ante `prefers-reduced-motion: reduce`.
+  - **Curvas y selectores corregidos**: adoptada curva Scrolltide (`cubic-bezier(0.16, 1, 0.3, 1)`), escalonamiento progresivo `--i` (`65ms`), cifras tabulares (`tabular-nums`) y corrección de selectores de revelación (`.timeline__item`, `.area-card`, `.mv-grid > *`, `.ciiu-grid > *`, `.faq-item`), actualizando caché CDN a `?v=20261228a`.
+
 ## [1.13.0] - 2026-12-27
 ### Agregado y Optimizado (Animaciones Modernas WCAG 2.2 AA)
 - Implementadas animaciones nativas en el hilo compositor (`css/base.css`, `css/layout.css`, `index.html`, `js/main.js`) siguiendo **Modern Web Guidance**:

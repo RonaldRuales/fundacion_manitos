@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261227d";
+} from "./services/payment-gateways.js?v=20261228a";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
@@ -1032,6 +1032,29 @@ function setupGatewayDialog() {
   });
 }
 
+const REVEAL_TARGETS_SELECTOR = [
+  ".campaign-video-showcase",
+  ".campaign-context-grid > *",
+  ".campaign-visual-card",
+  ".campaign-step-card",
+  ".collage-tile",
+  ".campaign-poster-card",
+  ".mv-grid > *",
+  ".ciiu-grid > *",
+  ".timeline__item",
+  ".area-card",
+  ".faq-item",
+  ".gallery-item",
+  ".doc-card",
+  ".iso-card",
+  ".gateway-card",
+  ".donation-guide-card"
+].join(", ");
+
+const clamp01 = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+const lerpNum = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+
 function setupScrollRevealAnimations() {
   const supportsViewTimeline =
     window.CSS?.supports?.("(animation-timeline: view()) and (animation-range: entry)") ?? false;
@@ -1040,25 +1063,10 @@ function setupScrollRevealAnimations() {
     return;
   }
 
-  const targets = document.querySelectorAll(
-    [
-      ".campaign-video-showcase",
-      ".campaign-visual-card",
-      ".campaign-step-card",
-      ".collage-tile",
-      ".campaign-poster-card",
-      ".timeline-item",
-      ".area-item",
-      ".gallery-item",
-      ".doc-card",
-      ".iso-card",
-      ".gateway-card",
-      ".donation-guide-card"
-    ].join(", ")
-  );
-
+  const targets = document.querySelectorAll(REVEAL_TARGETS_SELECTOR);
   if (!targets.length) return;
 
+  const siblingCountByParent = new WeakMap();
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -1072,12 +1080,105 @@ function setupScrollRevealAnimations() {
   );
 
   targets.forEach((node) => {
+    const parent = node.parentElement;
+    if (parent) {
+      const idx = siblingCountByParent.get(parent) ?? 0;
+      siblingCountByParent.set(parent, idx + 1);
+      node.style.setProperty("--i", String(idx % 4));
+    }
     const rect = node.getBoundingClientRect();
     if (rect.top > window.innerHeight * 0.92) {
       node.classList.add("reveal-pending");
       observer.observe(node);
     }
   });
+}
+
+function setupScrolltideMotionEngine() {
+  const drawPath = document.getElementById("timeline-draw-path");
+  const rider = document.getElementById("timeline-track-rider");
+  const readoutYear = document.getElementById("timeline-readout-year");
+  const readoutLabel = document.getElementById("timeline-readout-label");
+  const timelineWrap = document.getElementById("history-timeline");
+  const timelineItems = timelineWrap ? [...timelineWrap.querySelectorAll(".timeline__item")] : [];
+  const timelineTrack = document.getElementById("timeline-track");
+
+  const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  if (prefersReduced) {
+    if (drawPath) drawPath.style.strokeDashoffset = "0";
+    if (drawPath && rider) {
+      const endPt = drawPath.getPointAtLength(drawPath.getTotalLength());
+      rider.setAttribute("transform", `translate(${endPt.x.toFixed(1)} ${endPt.y.toFixed(1)})`);
+    }
+    if (timelineItems.length) {
+      timelineItems[timelineItems.length - 1].classList.add("is-active");
+    }
+    return;
+  }
+
+  const heroImg = document.querySelector(".hero__img");
+  const bannerImg = document.querySelector(".campaign-banner-img");
+  const parallaxTargets = [
+    heroImg ? { el: heroImg, amp: 12, lastY: NaN } : null,
+    bannerImg ? { el: bannerImg, amp: 14, lastY: NaN } : null
+  ].filter(Boolean);
+
+  const pathTotalLength = drawPath ? drawPath.getTotalLength() : 0;
+  let lastDrawProgress = -1;
+  let lastActiveStep = -1;
+  let rafPending = false;
+
+  const updateScrollEffects = () => {
+    rafPending = false;
+    const vh = window.innerHeight || 800;
+
+    parallaxTargets.forEach((item) => {
+      const rect = item.el.getBoundingClientRect();
+      if (rect.bottom < -40 || rect.top > vh + 40) return;
+      const progress = clamp01((vh - rect.top) / Math.max(1, vh + rect.height));
+      const offsetY = lerpNum(-item.amp, item.amp, progress);
+      if (Math.abs(offsetY - item.lastY) < 0.15) return;
+      item.lastY = offsetY;
+      item.el.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0) scale(1.03)`;
+    });
+
+    if (drawPath && timelineTrack && pathTotalLength > 0) {
+      const rect = timelineTrack.getBoundingClientRect();
+      const raw = clamp01((vh * 0.85 - rect.top) / Math.max(1, vh * 0.5));
+      const progress = easeOutCubic(raw);
+      if (Math.abs(progress - lastDrawProgress) >= 0.002) {
+        lastDrawProgress = progress;
+        drawPath.style.strokeDashoffset = String((1 - progress).toFixed(4));
+        if (rider) {
+          const pt = drawPath.getPointAtLength(pathTotalLength * progress);
+          rider.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        }
+        if (TIMELINE_HISTORY.length) {
+          const activeIdx = Math.min(
+            TIMELINE_HISTORY.length - 1,
+            Math.max(0, Math.floor(progress * TIMELINE_HISTORY.length * 0.999))
+          );
+          if (activeIdx !== lastActiveStep) {
+            lastActiveStep = activeIdx;
+            timelineItems.forEach((card, idx) => card.classList.toggle("is-active", idx === activeIdx));
+            const current = TIMELINE_HISTORY[activeIdx];
+            if (readoutYear) readoutYear.textContent = current.date;
+            if (readoutLabel) readoutLabel.textContent = `${current.title} (${activeIdx + 1}/${TIMELINE_HISTORY.length})`;
+          }
+        }
+      }
+    }
+  };
+
+  const scheduleFrame = () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateScrollEffects);
+  };
+
+  updateScrollEffects();
+  window.addEventListener("scroll", scheduleFrame, { passive: true });
+  window.addEventListener("resize", scheduleFrame, { passive: true });
 }
 
 function setupActiveNavHighlight() {
@@ -1122,6 +1223,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupGatewayActions();
   setupGatewayDialog();
   setupScrollRevealAnimations();
+  setupScrolltideMotionEngine();
   setupActiveNavHighlight();
   checkPayphoneReturnParams();
   window.addEventListener("hashchange", () => {
