@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.19.0] - 2026-12-28
+### Refinado (Redacción Institucional Directa sin Lenguaje de Borrador ni Recomendaciones)
+- Reescritos íntegramente los expedientes Word y libros financieros Excel en voz institucional directa de **Fundación Manitos Que Ayudan** y su equipo multidisciplinario (Planificación, Asesoría Jurídica, Dirección Financiera-Contable CPA, Psicología, Fisioterapia, Trabajo Social y Promotores Territoriales), eliminando por completo notas internas, recomendaciones, encabezados de edición (`(Editar)`), filas ilustrativas y autoevaluaciones de borrador:
+  - `02-Proyecto-Centro-Dia-y-Equipamiento-Ecuador.docx` (`45` párrafos, `7` tablas) y `03-Guia-Inscripcion-Portales-y-Cooperacion.docx` (`35` párrafos, `10` tablas): transformados en documentos institucionales terminados con comunicaciones formales de presentación.
+  - `01-Presupuesto-y-Marco-Logico-Empleo.xlsx` (`5` hojas: `Presupuesto del Proyecto`, `Punto de Equilibrio y Flujo`, `Cobertura y Metas`, `Gestión Preventiva de Riesgos`, `Realidad Nacional Ecuador`; `80` fórmulas verificadas) y `02-Presupuesto-Centro-Dia-Ecuador.xlsx` (`4` hojas, `65` fórmulas verificadas): estética uniforme en blanco/gris limpio y terminología ejecutiva final.
+  - `01-Proyecto-Empleo-Inclusivo-Ecuador.docx`: versión institucional final validada en borrador de compilación temporal por bloqueo de archivo abierto en Microsoft Word del usuario; lista para reemplazo inmediato al cerrar el documento.
+
 ## [1.18.0] - 2026-12-28
 ### Completado y Cerrado (Presupuestos Referenciales Ecuador, Metas de Diseño MIES y Desbloqueo de `01-...docx`)
 - Eliminados todos los marcadores pendientes (`[Completar...]`) en los **3 expedientes Word** y completados al 100 % ambos **libros financieros Excel** (`docs/proyectos-fondos/`) utilizando precios reales publicados en Ecuador (2025–2026), normas técnicas MIES (`Acuerdo Ministerial 058`) y el SBU oficial 2026 (`USD 482,00`, `MDT-2025-195`):
