@@ -4,7 +4,7 @@ import {
   confirmPayphoneTransaction,
   extractPayphoneReturnParams,
   isSafeHttpsUrl
-} from "./services/payment-gateways.js?v=20261228a";
+} from "./services/payment-gateways.js?v=20261230a";
 
 function appendDetailRow(list, label, value) {
   if (!value) return;
@@ -63,7 +63,7 @@ async function processPayphoneReturn() {
       [
         ["ID de transacción PayPhone", txId || "N/D"],
         ["Referencia de donación", clientTxId || "N/D"],
-        ["Canal de contacto", FOUNDATION_INFO.contact.whatsappDisplay]
+        ["Canal de contacto", FOUNDATION_INFO.contact.phoneDisplay]
       ]
     );
     return;

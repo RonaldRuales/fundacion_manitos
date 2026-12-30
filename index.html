@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261228a">
-  <link rel="stylesheet" href="./css/base.css?v=20261228a">
-  <link rel="stylesheet" href="./css/layout.css?v=20261228a">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261230a">
+  <link rel="stylesheet" href="./css/base.css?v=20261230a">
+  <link rel="stylesheet" href="./css/layout.css?v=20261230a">
 
   <!-- Datos estructurados para que Google identifique la ONG con cobertura en todo Ecuador -->
   <script type="application/ld+json">
@@ -56,7 +56,7 @@
     },
     "taxID": "1591727784001",
     "foundingDate": "2019-07-29",
-    "email": "manitosayudan-01@hotmail.com",
+    "email": "ronald.ruales@manitosqueayudan.org.ec",
     "telephone": "+593985288465",
     "address": {
       "@type": "PostalAddress",
@@ -88,7 +88,7 @@
       <div class="topbar__meta">
         <a href="tel:+593985288465">Tel: +593 98 528 8465</a>
         <a href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="mailto:manitosayudan-01@hotmail.com">manitosayudan-01@hotmail.com</a>
+        <a href="mailto:ronald.ruales@manitosqueayudan.org.ec">ronald.ruales@manitosqueayudan.org.ec</a>
       </div>
     </div>
   </div>
@@ -96,7 +96,7 @@
   <!-- Header Sticky -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="#inicio" aria-label="Fundación Manitos Que Ayudan - Inicio">
+      <a class="brand" href="./index.html" aria-label="Fundación Manitos Que Ayudan - Inicio">
         <img
           class="brand__logo"
           src="./assets/img/logo-fundacion.jpg"
@@ -123,12 +123,11 @@
 
       <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="#campana-esmeraldas">Esmeraldas</a></li>
-          <li><a class="site-nav__link" href="#mision-vision">Misión y Visión</a></li>
-          <li><a class="site-nav__link" href="#presidenta">Presidenta</a></li>
-          <li><a class="site-nav__link" href="#proyecto">Centro del Día</a></li>
-          <li><a class="site-nav__link" href="#galeria">Galería</a></li>
-          <li><a class="site-nav__link" href="#documentos">Documentos</a></li>
+          <li><a class="site-nav__link" href="./index.html" aria-current="page">Inicio</a></li>
+          <li><a class="site-nav__link" href="./mision.html">Misión</a></li>
+          <li><a class="site-nav__link" href="./historia.html">Historia</a></li>
+          <li><a class="site-nav__link" href="./proyectos.html">Proyectos</a></li>
+          <li><a class="site-nav__link" href="./contacto.html">Contacto</a></li>
         </ul>
         <a class="btn-donate-2d btn-donate-2d--sm" href="#donar">Donar Ahora</a>
       </nav>
@@ -202,6 +201,39 @@
             Registro real de jornada solidaria: comunidad, equipo de voluntariado, Presidenta Carmen Cristina Rivero Reina y maqueta física del Centro del Día Manitos que Ayudan.
           </figcaption>
         </figure>
+      </div>
+
+      <div class="container">
+        <div class="hub-cards-grid" aria-label="Secciones principales de la Fundación">
+          <article class="hub-card">
+            <div>
+              <h2 class="hub-card__title">Misión y Visión</h2>
+              <p class="hub-card__desc">Objeto social oficial ante el MIES, actividades CIIU en el SRI y alcance nacional en Ecuador.</p>
+            </div>
+            <a class="btn-secondary" href="./mision.html">Ver página de Misión</a>
+          </article>
+          <article class="hub-card hub-card--blue">
+            <div>
+              <h2 class="hub-card__title">Historia y Liderazgo</h2>
+              <p class="hub-card__desc">Trayectoria documentada 2019–2026, Directiva vigente 2024–2029 y documentos PDF oficiales.</p>
+            </div>
+            <a class="btn-secondary" href="./historia.html">Ver página de Historia</a>
+          </article>
+          <article class="hub-card">
+            <div>
+              <h2 class="hub-card__title">Proyectos y Campañas</h2>
+              <p class="hub-card__desc">Proyecto Centro del Día (8 áreas), campaña Esmeraldas Nos Necesita y galería fotográfica real.</p>
+            </div>
+            <a class="btn-secondary" href="./proyectos.html">Ver página de Proyectos</a>
+          </article>
+          <article class="hub-card hub-card--blue">
+            <div>
+              <h2 class="hub-card__title">Contacto y Donaciones</h2>
+              <p class="hub-card__desc">Correo institucional dedicado, domicilios MIES/SRI, WhatsApp, PayPhone y cuentas bancarias.</p>
+            </div>
+            <a class="btn-secondary" href="./contacto.html">Ver página de Contacto</a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -792,7 +824,7 @@
             </p>
             <ol class="donation-guide-steps">
               <li>
-                <strong>Transferencias dentro de Ecuador:</strong> puedes transferir a <strong>BanEcuador</strong> (Cuenta corriente <code>3001704037</code> · Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <code>1591727784001</code>) o, si operas desde <strong>Banco Pichincha</strong>, a la <strong>Cuenta Transaccional <code>2215471373</code></strong> autorizada a nombre de nuestra Presidenta y Representante Legal <strong>Carmen Cristina Rivero Reina</strong> (<code>Oficio MIES-CZ-2-2024-1145-OF</code>). Correo de notificación: <code>manitosayudan-01@hotmail.com</code>.
+                <strong>Transferencias dentro de Ecuador:</strong> puedes transferir a <strong>BanEcuador</strong> (Cuenta corriente <code>3001704037</code> · Titular: <strong>Fundación Manitos Que Ayudan</strong> · RUC: <code>1591727784001</code>) o, si operas desde <strong>Banco Pichincha</strong>, a la <strong>Cuenta Transaccional <code>2215471373</code></strong> autorizada a nombre de nuestra Presidenta y Representante Legal <strong>Carmen Cristina Rivero Reina</strong> (<code>Oficio MIES-CZ-2-2024-1145-OF</code>). Correo de notificación: <code>ronald.ruales@manitosqueayudan.org.ec</code>.
               </li>
               <li>
                 <strong>Transferencias o remesas desde el exterior:</strong> PayPhone no procesa transferencias bancarias directas ni giros SWIFT (solo cobra con tarjetas internacionales). Si deseas enviar una <strong>transferencia internacional bancaria</strong>, escríbenos antes para entregarte las instrucciones oficiales vigentes de corresponsalía.
@@ -805,8 +837,8 @@
               <a class="btn-whatsapp btn-whatsapp--sm" href="https://wa.me/593985288465" target="_blank" rel="noopener noreferrer">
                 Solicitar datos / Enviar comprobante (+593 98 528 8465)
               </a>
-              <a class="btn-secondary-2d btn-donate-2d--sm" href="mailto:manitosayudan-01@hotmail.com">
-                Escribir a manitosayudan-01@hotmail.com
+              <a class="btn-secondary-2d btn-donate-2d--sm" href="mailto:ronald.ruales@manitosqueayudan.org.ec">
+                Escribir a ronald.ruales@manitosqueayudan.org.ec
               </a>
             </div>
           </article>
@@ -858,7 +890,14 @@
           </p>
           <p>
             <strong>Correo Institucional:</strong><br>
-            <a href="mailto:manitosayudan-01@hotmail.com">manitosayudan-01@hotmail.com</a>
+            <a href="mailto:ronald.ruales@manitosqueayudan.org.ec">ronald.ruales@manitosqueayudan.org.ec</a>
+          </p>
+          <p>
+            <strong>Secciones del Portal:</strong><br>
+            <a href="./mision.html">Misión</a> ·
+            <a href="./historia.html">Historia</a> ·
+            <a href="./proyectos.html">Proyectos</a> ·
+            <a href="./contacto.html">Contacto</a>
           </p>
           <p>
             <a href="./docs/payphone-nuvei-guide.md">Guía técnica PayPhone & Nuvei</a> ·
@@ -899,6 +938,6 @@
     <div id="gateway-dialog-body" class="dialog-body"></div>
   </dialog>
 
-  <script type="module" src="./js/main.js?v=20261228a"></script>
+  <script type="module" src="./js/main.js?v=20261230a"></script>
 </body>
 </html>

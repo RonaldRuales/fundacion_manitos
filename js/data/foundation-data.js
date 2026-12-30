@@ -28,7 +28,7 @@ export const FOUNDATION_INFO = {
     phoneDisplay: "0985288465",
     phoneInternational: "+593985288465",
     whatsappUrl: "https://wa.me/593985288465",
-    email: "manitosayudan-01@hotmail.com"
+    email: "ronald.ruales@manitosqueayudan.org.ec"
   },
   addresses: [
     {

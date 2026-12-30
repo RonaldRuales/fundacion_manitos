@@ -18,7 +18,7 @@ import {
   getGatewayCapabilities,
   isSafeHttpsUrl,
   prepareGatewayDonation
-} from "./services/payment-gateways.js?v=20261228a";
+} from "./services/payment-gateways.js?v=20261230a";
 
 const PAYPHONE_BOX_CSS_URL =
   "https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css";
@@ -429,6 +429,11 @@ function renderDonationControls() {
       opt.value = purpose;
       purposeSelect.appendChild(opt);
     });
+    const destinoParam = new URLSearchParams(window.location.search).get("destino");
+    if (destinoParam === "esmeraldas") {
+      purposeSelect.value = ESMERALDAS_CAMPAIGN.purposeLabel;
+      state.selectedPurpose = purposeSelect.value;
+    }
     purposeSelect.addEventListener("change", () => {
       state.selectedPurpose = purposeSelect.value;
     });
@@ -623,12 +628,17 @@ function renderEsmeraldasCampaign() {
 
   if (donateCta) {
     donateCta.addEventListener("click", () => {
+      const donateSection = document.getElementById("donar");
+      if (!donateSection) {
+        window.location.href = "./contacto.html?destino=esmeraldas#donar";
+        return;
+      }
       const purposeSelect = document.getElementById("donation-purpose");
       if (purposeSelect) {
         purposeSelect.value = ESMERALDAS_CAMPAIGN.purposeLabel;
         state.selectedPurpose = purposeSelect.value;
       }
-      document.getElementById("donar")?.scrollIntoView({ behavior: "smooth" });
+      donateSection.scrollIntoView({ behavior: "smooth" });
       document.getElementById("custom-amount")?.focus({ preventScroll: true });
     });
   }
@@ -1048,7 +1058,9 @@ const REVEAL_TARGETS_SELECTOR = [
   ".doc-card",
   ".iso-card",
   ".gateway-card",
-  ".donation-guide-card"
+  ".donation-guide-card",
+  ".hub-card",
+  ".contact-card"
 ].join(", ");
 
 const clamp01 = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
@@ -1182,6 +1194,7 @@ function setupScrolltideMotionEngine() {
 }
 
 function setupActiveNavHighlight() {
+  if (document.querySelector('.site-nav__link[aria-current="page"]')) return;
   const navLinks = [...document.querySelectorAll('.site-nav__link[href^="#"]')];
   if (!navLinks.length || typeof IntersectionObserver === "undefined") return;
 

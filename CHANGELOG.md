@@ -2,6 +2,16 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.21.0] - 2026-12-30
+### Agregado y Actualizado (Arquitectura Multi-Página y Correo Institucional `.org.ec` para Google Workspace for Nonprofits)
+- Convertido el portal de una sola página en una estructura **multi-página real** con navegación principal unificada (`aria-current="page"`), migas de pan accesibles y enlaces cruzados en pie de página:
+  - `mision.html`: Misión oficial, Visión institucional, actividades económicas CIIU SRI (`Q87900101` / `Q87900102`) y alcance territorial en Ecuador.
+  - `historia.html`: Línea de tiempo documentada (`2019–2026`), trayectoria y directiva de la Presidenta Nacional (`Oficio MIES-CZ-2-2024-1145-OF`), acceso a los documentos PDF oficiales y estándares ISO.
+  - `proyectos.html`: Proyecto Social Centro del Día (8 áreas), Campaña Humanitaria *"Esmeraldas Nos Necesita"* (con redirección directa `?destino=esmeraldas#donar` hacia la sección de pagos) y galería fotográfica real con visor accesible.
+  - `contacto.html`: Canales oficiales verificados, domicilios legales MIES/SRI en Tena (Napo), representación legal y pasarela completa de donaciones (`#donar`).
+- Reemplazado por completo el correo genérico previo por la dirección institucional activa en Google Workspace (`ronald.ruales@manitosqueayudan.org.ec`) en `js/data/foundation-data.js`, `index.html`, Schema.org `NGO` y todas las páginas nuevas.
+- Añadidos estilos modulares en `css/layout.css` (`.page-hero`, `.breadcrumb`, `.hub-cards-grid`, `.contact-grid`, `.footer-links-list`, `.site-nav__link[aria-current="page"]`), actualizado `js/main.js`, `js/respuesta-pago.js`, `respuesta-pago.html` (versionado CDN `?v=20261230a`) y `sitemap.xml` con las 5 URLs públicas.
+
 ## [1.20.0] - 2026-12-28
 ### Agregado (Boceto Reutilizable de Credencial Institucional — LOPDP)
 - Creada la carpeta `docs/credenciales/` con el **boceto oficial reutilizable de credencial institucional (anverso y reverso)** en formato estándar CR80 vertical (`54 × 85,6 mm`):
