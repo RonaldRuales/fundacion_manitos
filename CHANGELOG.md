@@ -2,6 +2,10 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.21.1] - 2026-12-30
+### Optimizado (Portada Ejecutiva Multi-Página en `index.html`)
+- Depurado `index.html` eliminando los bloques extensos duplicados (Misión/Visión, Línea de Tiempo, Presidenta, Centro del Día, Galería y Documentos PDF) para que vivan exclusivamente en sus páginas dedicadas (`mision.html`, `historia.html`, `proyectos.html` y `contacto.html`), dejando en portada únicamente el Hero, las 4 tarjetas de navegación por área, el llamado resumido de Campaña Activa y el canal directo de donaciones (`#donar`).
+
 ## [1.21.0] - 2026-12-30
 ### Agregado y Actualizado (Arquitectura Multi-Página y Correo Institucional `.org.ec` para Google Workspace for Nonprofits)
 - Convertido el portal de una sola página en una estructura **multi-página real** con navegación principal unificada (`aria-current="page"`), migas de pan accesibles y enlaces cruzados en pie de página:
