@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.21.2] - 2026-12-30
+### Mejorado (Visibilidad Directa de Correo ante Revisores Sin JavaScript)
+- Añadidas etiquetas oficiales `<!--email_off-->...<!--/email_off-->` en torno a las direcciones `ronald.ruales@manitosqueayudan.org.ec` y enlaces `mailto:` en `index.html`, `mision.html`, `historia.html`, `proyectos.html` y `contacto.html` para evitar que Cloudflare ofusque el correo institucional como `[email protected]` ante revisores o rastreadores automáticos.
+- Retirado el atributo `src=""` inicial de `#lightbox-image` en `proyectos.html` hasta que se abra una fotografía.
+
 ## [1.21.1] - 2026-12-30
 ### Optimizado (Portada Ejecutiva Multi-Página en `index.html`)
 - Depurado `index.html` eliminando los bloques extensos duplicados (Misión/Visión, Línea de Tiempo, Presidenta, Centro del Día, Galería y Documentos PDF) para que vivan exclusivamente en sus páginas dedicadas (`mision.html`, `historia.html`, `proyectos.html` y `contacto.html`), dejando en portada únicamente el Hero, las 4 tarjetas de navegación por área, el llamado resumido de Campaña Activa y el canal directo de donaciones (`#donar`).
