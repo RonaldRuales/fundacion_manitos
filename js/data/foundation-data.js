@@ -28,7 +28,21 @@ export const FOUNDATION_INFO = {
     phoneDisplay: "0985288465",
     phoneInternational: "+593985288465",
     whatsappUrl: "https://wa.me/593985288465",
-    email: "ronald.ruales@manitosqueayudan.org.ec"
+    email: "contacto@manitosqueayudan.org.ec",
+    institutionalEmails: [
+      {
+        label: "Contacto y Donaciones",
+        email: "contacto@manitosqueayudan.org.ec"
+      },
+      {
+        label: "Información y Proyectos",
+        email: "info@manitosqueayudan.org.ec"
+      },
+      {
+        label: "Presidencia Nacional",
+        email: "presidencia@manitosqueayudan.org.ec"
+      }
+    ]
   },
   addresses: [
     {

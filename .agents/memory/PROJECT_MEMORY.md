@@ -14,7 +14,7 @@
 - **Domicilios registrados**:
   - MIES (2024): Av. del Chofer No. 495, intersección Llanganates, barrio Vista Hermosa, Parroquia Tena, Provincia de Napo.
   - Tributario SRI: Barrio Gil Ramírez Dávalos, Calle Augusto Ruedas e intersección 12 de Febrero (diagonal a Cooperativa OSCUS), Tena, Napo.
-- **Contacto verificado**: Teléfono/WhatsApp `+593985288465` (`0985288465`, `https://wa.me/593985288465`) · Correo institucional dedicado `ronald.ruales@manitosqueayudan.org.ec` (migrado desde `manitosayudan-01@hotmail.com`).
+- **Contacto verificado**: Teléfono/WhatsApp `+593985288465` (`0985288465`, `https://wa.me/593985288465`) · Correos institucionales dedicados activos en Google Workspace for Nonprofits: `contacto@manitosqueayudan.org.ec` (principal/donaciones), `info@manitosqueayudan.org.ec` (información y proyectos) y `presidencia@manitosqueayudan.org.ec` (Presidencia Nacional).
 - **Misión literal (`1186257.jpg`)**: *"Apoyar a todos nuestros guerreros, quienes presentan enfermedades catastróficas y discapacidades, para que puedan desarrollarse dentro de un ámbito integral y de esta manera mejorar sus condiciones de vida."*
 - **Proyecto Social (`proyecto.jpg`)**: Centro del Día "Manitos que Ayudan" con 8 áreas: Psicología, Talleres, Clases para Niños, Centro Diurno, Piscina, Comedor, Espacio de Terapia Física y Bienestar & Ayuda.
 - **Repositorio GitHub Oficial**: `https://github.com/RonaldRuales/fundacion_manitos` (rama principal `main`, público).
@@ -65,6 +65,7 @@
 | MQA-19 | COMPLETADO | Reescribir los 5 archivos Word y Excel en voz institucional directa de la Fundación y su equipo multidisciplinario sin recomendaciones ni etiquetas de borrador (`locked=[]`) | `docs/proyectos-fondos/*.docx` (`01`, `02`, `03`), `docs/proyectos-fondos/*.xlsx` (`80` + `65` fórmulas), `README.md`, `CHANGELOG.md` (`1.19.0`) |
 | MQA-20 | COMPLETADO | Crear boceto oficial reutilizable de credencial institucional CR80 (frente y reverso) sin datos personales en repo y generar juego privado de credencial para Promotor | `docs/credenciales/boceto-carnet-institucional.html`, `docs/credenciales/README.md`, `CHANGELOG.md` (`1.20.0`) |
 | MQA-21 | COMPLETADO | Migrar portal a arquitectura multi-página (`mision.html`, `historia.html`, `proyectos.html`, `contacto.html`), reemplazar correo genérico por `ronald.ruales@manitosqueayudan.org.ec` y actualizar `sitemap.xml` para revisión de Google Workspace for Nonprofits | `index.html`, `mision.html`, `historia.html`, `proyectos.html`, `contacto.html`, `respuesta-pago.html`, `css/layout.css`, `js/main.js`, `js/data/foundation-data.js`, `sitemap.xml`, `CHANGELOG.md` (`1.21.0`), `DECISIONS.md` (`ADR-012`) |
+| MQA-22 | COMPLETADO | Activar Google Workspace para Organizaciones sin Fines de Lucro y publicar los tres buzones oficiales (`contacto@`, `info@`, `presidencia@manitosqueayudan.org.ec`) en todo el sitio web | `js/data/foundation-data.js`, `index.html`, `mision.html`, `historia.html`, `proyectos.html`, `contacto.html`, `respuesta-pago.html`, `CHANGELOG.md` (`1.22.0`), `DECISIONS.md` (`ADR-013`) |
 
 ## 4. Integraciones y Canales Activos / Pendientes
 - **PayPhone**:

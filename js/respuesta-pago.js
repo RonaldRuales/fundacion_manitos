@@ -1,5 +1,5 @@
 import { PAYMENTS_CONFIG } from "./config/payments.config.js";
-import { FOUNDATION_INFO } from "./data/foundation-data.js";
+import { FOUNDATION_INFO } from "./data/foundation-data.js?v=20261231a";
 import {
   confirmPayphoneTransaction,
   extractPayphoneReturnParams,

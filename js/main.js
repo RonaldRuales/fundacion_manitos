@@ -10,7 +10,7 @@ import {
   OFFICIAL_DOCUMENTS,
   GALLERY_ITEMS,
   ISO_COMPLIANCE_ITEMS
-} from "./data/foundation-data.js";
+} from "./data/foundation-data.js?v=20261231a";
 import { PAYMENTS_CONFIG } from "./config/payments.config.js";
 import {
   confirmPayphoneTransaction,

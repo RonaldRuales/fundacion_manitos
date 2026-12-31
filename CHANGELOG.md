@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes del proyecto se registran cronológicamente en este historial (solo inserciones nuevas, nunca sobrescribir entradas previas).
 
+## [1.22.0] - 2026-12-31
+### Agregado y Actualizado (Buzones Oficiales de Google Workspace for Nonprofits en el Portal)
+- Publicados los tres buzones institucionales oficiales recién creados en Google Workspace for Nonprofits (`contacto@manitosqueayudan.org.ec`, `info@manitosqueayudan.org.ec` y `presidencia@manitosqueayudan.org.ec`) en reemplazo de `ronald.ruales@manitosqueayudan.org.ec` en la vista pública:
+  - `js/data/foundation-data.js`: actualizado `contact.email` a `contacto@manitosqueayudan.org.ec` y añadido catálogo `institutionalEmails`.
+  - `index.html`, `mision.html`, `historia.html`, `proyectos.html`, `contacto.html`: actualizados encabezado, datos estructurados Schema.org, sección `#donar` y pie de página con los tres buzones protegidos por `<!--email_off-->`, incorporando además el correo directo `presidencia@manitosqueayudan.org.ec` en la ficha de la Presidenta Nacional (`historia.html`) y tarjeta ampliada de correos en `contacto.html`.
+  - Actualizado versionado CDN de scripts a `?v=20261231a` en todas las páginas HTML, `js/main.js` y `js/respuesta-pago.js`.
+
 ## [1.21.2] - 2026-12-30
 ### Mejorado (Visibilidad Directa de Correo ante Revisores Sin JavaScript)
 - Añadidas etiquetas oficiales `<!--email_off-->...<!--/email_off-->` en torno a las direcciones `ronald.ruales@manitosqueayudan.org.ec` y enlaces `mailto:` en `index.html`, `mision.html`, `historia.html`, `proyectos.html` y `contacto.html` para evitar que Cloudflare ofusque el correo institucional como `[email protected]` ante revisores o rastreadores automáticos.
